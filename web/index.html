@@ -119,6 +119,7 @@ summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; }
 .error { color: var(--bad); font-weight: 500; }
 .note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+fieldset .note { grid-column: 1 / -1; margin: 0; }
 .note a { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { button { transition: background .15s, opacity .15s; } }
 </style>
@@ -140,10 +141,12 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
       <label><input type="radio" name="load" id="load_fcl" value="FCL" checked> Full container (FCL)</label>
       <label><input type="radio" name="load" id="load_lcl" value="LCL"> Loose cargo (LCL)</label>
     </div>
-    <label>Terminal <select id="terminal"></select></label>
+    <label>Port <select id="port"></select></label>
+    <label>Terminal <small id="terminal_hint">suggested from the shipping line; change it if the arrival notice says otherwise</small><select id="terminal"></select></label>
     <label>Arrival at port <input type="date" id="arrival_date"></label>
     <label>Floor date <small>container touched the ground; blank = arrival</small><input type="date" id="floor_date"></label>
     <label>Gate-out date <small>full container or cargo leaves the port</small><input type="date" id="gate_out_date"></label>
+    <p class="note wide">Two kinds of free days: terminal storage has 7 free days from the floor date (LCL: from deconsolidation), set by the customs law. The shipping line gives demurrage free days in the booking, entered below.</p>
   </fieldset>
 
   <fieldset id="fs_fcl">
@@ -152,7 +155,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     <label>Containers <input type="number" id="containers" min="1" step="1" value="1"></label>
     <label>Shipping line <input id="line" list="dl_lines" placeholder="Maersk"></label>
     <label>Bills of lading <input type="number" id="bls" min="1" step="1" value="1"></label>
-    <label>Free days <small>from the booking; blank = line standard</small><input type="number" id="free_days" min="0" step="1"></label>
+    <label>Demurrage free days, shipping line <small>from the booking; often 21 from Asia and 14 from Europe, but check. Blank = line standard</small><input type="number" id="free_days" min="0" step="1"></label>
     <label>Move <select id="move">
       <option value="CY_PORT">CY_PORT, collected at the port</option>
       <option value="CY_RAIL">CY_RAIL</option>
@@ -227,11 +230,13 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     "Leave blank what you do not know: the result says what that changes. Dates are the day the event happens at the port. No client names here.":
       "Deje en blanco lo que no sepa: el resultado dice qué cambia. Las fechas son el día en que ocurre el evento en el puerto. Sin nombres de clientes.",
     "Shipment": "Embarque", "Container and line": "Contenedor y naviera", "Loose cargo": "Carga suelta", "Weight and conditions": "Peso y condiciones", "Inspections and extras": "Inspecciones y extras",
-    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal",
+    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal", "Port": "Puerto", "suggested from the shipping line; change it if the arrival notice says otherwise": "sugerida por la naviera; cámbiela si el aviso de llegada dice otra cosa",
+    "Usual terminal of": "Terminal habitual de", "at": "en", "certainty": "certeza", "LOW": "BAJA", "MEDIUM": "MEDIA", "HIGH": "ALTA", "Change it if the arrival notice says otherwise.": "Cámbiela si el aviso de llegada dice otra cosa.", "No usual terminal on file for this line at this port: choose it.": "No hay terminal habitual registrada para esta naviera en este puerto: elíjala.",
     "Arrival at port": "Llegada al puerto", "Floor date": "Fecha de piso", "container touched the ground; blank = arrival": "el contenedor tocó piso; vacío = llegada",
     "Gate-out date": "Fecha de salida", "full container or cargo leaves the port": "el contenedor lleno o la carga sale del puerto",
     "Container type": "Tipo de contenedor", "Containers": "Contenedores", "Shipping line": "Naviera", "Bills of lading": "Bills of lading (BL)",
-    "Free days": "Días libres", "from the booking; blank = line standard": "del booking; vacío = estándar de la naviera", "Move": "Movimiento", "CY_PORT, collected at the port": "CY_PORT, se recoge en el puerto",
+    "Free days": "Días libres", "Demurrage free days, shipping line": "Días libres de demoras, naviera", "from the booking; often 21 from Asia and 14 from Europe, but check. Blank = line standard": "del booking; suelen ser 21 desde Asia y 14 desde Europa, pero verifique. Vacío = estándar de la naviera",
+    "Two kinds of free days: terminal storage has 7 free days from the floor date (LCL: from deconsolidation), set by the customs law. The shipping line gives demurrage free days in the booking, entered below.": "Hay dos tipos de días libres: el almacenaje en terminal tiene 7 días libres desde la fecha de piso (LCL: desde la desconsolidación), fijados por la Ley Aduanera. La naviera da días libres de demoras en el booking, que se capturan abajo.", "Move": "Movimiento", "CY_PORT, collected at the port": "CY_PORT, se recoge en el puerto",
     "Empty return date": "Fecha de devolución del vacío", "the line receives the empty": "la naviera recibe el vacío",
     "Delivery date": "Fecha de entrega", "only if return date unknown: return = delivery + 1": "solo si no se sabe la devolución: devolución = entrega + 1",
     "Empty return yard": "Patio de devolución", "only if the return instruction names it": "solo si la instrucción de devolución lo nombra",
@@ -262,7 +267,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     "Show breakdown": "Ver desglose", "Copy summary": "Copiar resumen", "Copy full result": "Copiar resultado completo",
     "Totals": "Totales", "Subtotal before IVA": "Subtotal antes de IVA", "Total with IVA": "Total con IVA", "All in MXN at": "Todo en MXN a", "With the reference rates, before IVA": "Con las tarifas de referencia, antes de IVA",
     "Days": "Días", "Count": "Conteo", "Day 1": "Día 1", "Last free day": "Último día libre", "Until": "Hasta", "Days charged": "Días cobrados",
-    "Terminal storage": "Almacenaje en terminal", "Line demurrage": "Demoras de la naviera", "Billable quantity": "Cantidad facturable",
+    "Terminal storage": "Almacenaje en terminal", "Line demurrage": "Demoras de la naviera", "Terminal storage, free days set by law": "Almacenaje en terminal, días libres por ley", "Line demurrage, free days from the shipping line": "Demoras de la naviera, días libres de la naviera", "Billable quantity": "Cantidad facturable",
     "Rates to confirm": "Tarifas por confirmar", "Notes and assumptions": "Notas y supuestos", "Full calculator output": "Resultado completo de la calculadora",
     "Possible extra, not in the totals": "Posible extra, fuera de los totales", "Missing rates": "Tarifas faltantes", "Rate missing": "Tarifa faltante", "Highest on file, for reference": "Más alta registrada, como referencia",
     "Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.": "Junto a cada una, la tarifa más cara de la misma categoría registrada. Es una referencia, no una cotización, y no está en los totales.",
@@ -309,6 +314,21 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
   // --- form setup
   $("built").textContent = window.MX_BUILT;
   for (const t of O.terminals) $("terminal").append(new Option(t, t));
+  for (const port of Object.keys(O.ports)) $("port").append(new Option(port, port));
+  if (O.ports.Manzanillo) $("port").value = "Manzanillo";
+  const portOf = (terminal) => Object.keys(O.ports).find((p) => O.ports[p].includes(terminal));
+  let terminalManual = false;
+  function suggest() {
+    const port = $("port").value, line = $("line").value.trim().toLowerCase(), hint = $("terminal_hint");
+    if (load() === "LCL" || !line) { hint.textContent = t("suggested from the shipping line; change it if the arrival notice says otherwise"); return; }
+    const row = O.line_terminals.find(([p, l]) => p === port && l.toLowerCase() === line);
+    if (!row) { hint.textContent = t("No usual terminal on file for this line at this port: choose it."); return; }
+    if (!terminalManual) { $("terminal").value = row[2]; fillExtras(); }
+    hint.textContent = `${t("Usual terminal of")} ${row[1]} ${t("at")} ${port}, ${t("certainty")} ${t(row[3])}. ${t("Change it if the arrival notice says otherwise.")}`;
+  }
+  $("port").addEventListener("change", () => { terminalManual = false; refresh(); suggest(); });
+  $("line").addEventListener("input", () => { terminalManual = false; suggest(); });
+  $("terminal").addEventListener("change", () => { terminalManual = true; });
   for (const l of O.lines) $("dl_lines").append(new Option(l));
   for (const y of O.yard_names) $("dl_yards").append(new Option(y));
 
@@ -327,12 +347,14 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     const ocupa = $("terminal").value === "OCUPA" && !lcl;
     $("lbl_floor_time").style.display = ocupa ? "" : "none";
     $("lbl_gate_out_time").style.display = ocupa ? "" : "none";
-    const sel = $("terminal");
+    const sel = $("terminal"), here = O.ports[$("port").value] || O.terminals;
     for (const opt of sel.options) {
       const has = !lcl || O.lcl_terminals.includes(opt.value);
-      opt.disabled = !has;
+      opt.disabled = !has || !here.includes(opt.value);
+      opt.hidden = !here.includes(opt.value);
       opt.textContent = has ? opt.value : opt.value + t(" (no LCL rates)");
     }
+    if (sel.selectedOptions[0]?.hidden) sel.value = here.find((x) => !lcl || O.lcl_terminals.includes(x)) || "";
     fillExtras();
   }
   $("load_fcl").addEventListener("change", refresh);
@@ -353,8 +375,11 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
       if (el.type === "checkbox") el.checked = v === "yes";
       else el.value = v;
     }
-    if (!values.terminal) $("terminal").selectedIndex = 0;
+    if (values.terminal) { $("port").value = portOf(values.terminal) || $("port").value; terminalManual = true; }
+    else { terminalManual = false; }
     refresh();
+    if (!values.terminal) $("terminal").value = (O.ports[$("port").value] || O.terminals)[0];
+    fillExtras(); suggest();
   }
   $("ex_fcl").addEventListener("click", () => { setValues(EXAMPLES.fcl); example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days"; calculate(); });
   $("ex_lcl").addEventListener("click", () => { setValues(EXAMPLES.lcl); example = "LCL at OCUPA, 2 t, 5 pieces"; calculate(); });
@@ -525,11 +550,12 @@ def run(text):
     if (r.refs.length && (r.ref_mxn || r.ref_usd)) html += `<tr class="ref"><td>${t("With the reference rates, before IVA")}</td><td class="num">${money(m.before + r.ref_mxn)}</td><td class="num">${money(u.before + r.ref_usd)}</td></tr>`;
     return html + "</tbody></table>";
   }
+  const DAYS_LABEL = { "Terminal storage": "Terminal storage, free days set by law", "Line demurrage": "Line demurrage, free days from the shipping line" };
   function daysTable(r) {
     if (!r.days.length) return "";
     const head = ["Count", "Day 1", "Free days", "Last free day", "Until", "Days charged"];
     return `<table class="days"><thead><tr>${head.map((h, i) => `<th class="${i === 2 || i === 5 ? "num" : ""}">${t(h)}</th>`).join("")}</tr></thead><tbody>` +
-      r.days.map((d) => `<tr>${d.map((v, i) => `<td class="${i === 2 || i === 5 ? "num" : ""}">${esc(i === 0 ? t(v) : v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+      r.days.map((d) => `<tr>${d.map((v, i) => `<td class="${i === 2 || i === 5 ? "num" : ""}">${esc(i === 0 ? t(DAYS_LABEL[v] || v) : v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
   }
   function render(r) {
     const box = $("result"); box.className = "";

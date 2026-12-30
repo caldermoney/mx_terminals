@@ -7,11 +7,11 @@ To calculate a shipment, use [shipments/CONTEXT.md](shipments/CONTEXT.md): a scr
 | Input | Needed for |
 |---|---|
 | Shipping line | Everything at the line, and the empty-return yard |
-| Port and terminal | Terminal costs. The line decides the terminal |
+| Port and terminal | Terminal costs. The line decides the terminal: if the user gives the line and port but not the terminal, suggest the usual one from `terminal-costs/data/line_terminals.csv` with its certainty |
 | Container type, size and quantity | Everything. 40 HC counts as 40 |
 | Dangerous, oversized or refrigerated cargo | Surcharges |
 | Move: `CY_PORT`, `CY_RAIL`, `DOOR_TRUCK` or `DOOR_RAIL` | Demurrage. Use `CY_PORT` if collected at the port |
-| Free days in the booking confirmation | Demurrage |
+| Free days in the booking confirmation | Demurrage. These are the shipping line's days, often 21 from Asia and 14 from Europe, but not always: read the booking. The 7 storage free days are separate, fixed by the customs law |
 | Floor date: the day the container touched the ground | Both day counts |
 | Planned gate-out date | Storage |
 | Planned empty-return date | Demurrage. If unknown, use delivery date + 1 day |

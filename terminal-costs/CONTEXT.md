@@ -16,6 +16,7 @@ Load only when needed:
 - `data/extras.csv` for inspections, cleaning, appointment changes and reefer connection
 - `data/equipment_surcharges.csv` for dangerous, oversized or refrigerated cargo, special equipment, Sundays and holidays
 - `data/lcl_charges.csv` and `lcl.md` for loose cargo
+- `data/line_terminals.csv` when the user names the line but not the terminal: the line's usual terminal at that port, with its certainty. Suggest it, say the certainty, and let the user correct it. `LOW` rows are a draft from general knowledge, not from invoices
 
 In long files, read only the rows of the terminal you need.
 

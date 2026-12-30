@@ -26,6 +26,9 @@ def main():
     files = {p: (ROOT / p).read_text(encoding="utf-8") for p in FILES}
     options = {
         "terminals": sorted({r["terminal"] for r in rows("terminal-costs/data/standard_charges.csv")}),
+        "ports": {p: sorted({r["terminal"] for r in rows("terminal-costs/data/standard_charges.csv") if r["port"] == p})
+                  for p in sorted({r["port"] for r in rows("terminal-costs/data/standard_charges.csv")})},
+        "line_terminals": [[r["port"], r["line"], r["terminal"], r["certainty"]] for r in rows("terminal-costs/data/line_terminals.csv")],
         "lcl_terminals": sorted({r["terminal"] for r in rows("terminal-costs/data/lcl_charges.csv")}),
         "lines": sorted({r["line"] for r in rows("line-costs/data/line_rules.csv")} | {r["line"] for r in rows("line-costs/data/local_charges.csv")}),
         "yards": [f"{r['yard']} ({r['port']})" for r in rows("terminal-costs/data/empty_return_by_yard.csv")],

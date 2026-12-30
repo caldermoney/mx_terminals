@@ -16,7 +16,7 @@ Dates are YYYY-MM-DD. Do not write client names here. Text after ` #` is ignored
 - containers: 1
 - line:                      # Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE, COSCO, Evergreen...
 - bls: 1
-- free_days:                 # demurrage free days in the booking. Blank = the line's published standard, if any
+- free_days:                 # demurrage free days from the shipping line, in the booking: often 21 from Asia and 14 from Europe, but check. Not the 7 storage free days, which the law fixes. Blank = the line's published standard, if any
 - move: CY_PORT              # CY_PORT, CY_RAIL, DOOR_TRUCK or DOOR_RAIL
 - delivery_date:             # used only if empty_return_date is blank: return = delivery + 1 day
 - empty_return_date:         # the line receives the empty

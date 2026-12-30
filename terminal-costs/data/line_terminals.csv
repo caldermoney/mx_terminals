@@ -1,0 +1,28 @@
+port,line,terminal,certainty,note
+Manzanillo,Maersk,SSA,MEDIUM,Seen on shipments in this workspace. Draft list of 30 December 2026: confirm each row against arrival notices
+Manzanillo,Hapag-Lloyd,SSA,LOW,Draft from general knowledge
+Manzanillo,ZIM,SSA,LOW,Draft from general knowledge
+Manzanillo,MSC,CONTECON,LOW,Draft from general knowledge
+Manzanillo,CMA CGM,CONTECON,LOW,Draft from general knowledge
+Manzanillo,COSCO,CONTECON,LOW,Draft from general knowledge; sometimes TIMSA
+Manzanillo,Evergreen,CONTECON,LOW,Draft from general knowledge
+Manzanillo,ONE,CONTECON,LOW,Draft from general knowledge
+Manzanillo,Yang Ming,CONTECON,LOW,Draft from general knowledge
+Manzanillo,Wan Hai,CONTECON,LOW,Draft from general knowledge
+Manzanillo,HMM,CONTECON,LOW,Draft from general knowledge
+Manzanillo,PIL,CONTECON,LOW,Draft from general knowledge
+Manzanillo,T.S. Lines,OCUPA,LOW,Draft from general knowledge
+Manzanillo,Emirates (ESL),OCUPA,LOW,Draft from general knowledge
+Lazaro Cardenas,Maersk,APM,LOW,Draft from general knowledge
+Lazaro Cardenas,Hapag-Lloyd,APM,LOW,Draft from general knowledge
+Lazaro Cardenas,MSC,LCT,LOW,Draft from general knowledge
+Lazaro Cardenas,CMA CGM,LCT,LOW,Draft from general knowledge
+Lazaro Cardenas,COSCO,LCT,LOW,Draft from general knowledge
+Altamira,Maersk,ATP,LOW,Draft from general knowledge
+Altamira,Hapag-Lloyd,ATP,LOW,Draft from general knowledge
+Altamira,MSC,IPM,LOW,Draft from general knowledge
+Altamira,CMA CGM,IPM,LOW,Draft from general knowledge
+Veracruz,Maersk,ICAVE,LOW,Only terminal on file at Veracruz
+Veracruz,MSC,ICAVE,LOW,Only terminal on file at Veracruz
+Veracruz,Hapag-Lloyd,ICAVE,LOW,Only terminal on file at Veracruz
+Veracruz,CMA CGM,ICAVE,LOW,Only terminal on file at Veracruz
