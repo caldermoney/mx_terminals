@@ -1,0 +1,51 @@
+port,terminal,charge,name_on_invoice,size_ft,basis,rate_mxn,applies,status,since,last_billed,note
+Manzanillo,SSA,VESSEL_TO_YARD,Muelle - patio,ANY,CONTAINER,4600.45,ALWAYS,BILLED,2026-07-08,2026-12-14,
+Manzanillo,SSA,YARD_TO_TRUCK,"Entrega lleno, camion",ANY,CONTAINER,4010.97,ALWAYS,BILLED,2026-07-08,2026-12-14,
+Manzanillo,SSA,DOCUMENTATION,Control electronico y documental,ANY,CONTAINER,950.0,ALWAYS,BILLED,2025-10-09,2026-12-14,
+Manzanillo,SSA,PORT_SECURITY,Recargo seguridad (ISPS/PBIP),ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-12-14,
+Manzanillo,SSA,WHARFAGE,Muellaje importacion 20,20,CONTAINER,307.46,ALWAYS,BILLED,2026-07-08,2026-11-02,
+Manzanillo,SSA,WHARFAGE,Muellaje importacion 40,40,CONTAINER,340.23,ALWAYS,BILLED,2026-07-08,2026-12-14,
+Manzanillo,SSA,ADMIN_FEE,Servicio de Administracion y Control 0-9999 DI,ANY,CONTAINER,4869.92,IF_STORAGE,BILLED,2026-07-24,2026-12-14,Once per container when at least 1 storage day is paid
+Manzanillo,OCUPA,VESSEL_TO_YARD,Muelle-patio lleno,ANY,CONTAINER,4949.3,ALWAYS,BILLED,2026-07-08,2026-12-14,Doubled on Sundays and holidays; see extras.csv
+Manzanillo,OCUPA,YARD_TO_TRUCK,Entrega impo lleno,ANY,CONTAINER,3778.86,ALWAYS,BILLED,2026-07-08,2026-12-14,
+Manzanillo,OCUPA,DOCUMENTATION,Control electronico y documental,ANY,CONTAINER,950.0,ALWAYS,BILLED,2026-02-11,2026-12-14,
+Manzanillo,OCUPA,PORT_SECURITY,Codigo seguridad portuaria,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-12-14,
+Manzanillo,OCUPA,WHARFAGE,Muellaje 20s,20,CONTAINER,168.7,ALWAYS,BILLED,2026-07-08,2026-12-14,
+Manzanillo,OCUPA,WHARFAGE,Muellaje 40s,40,CONTAINER,186.68,ALWAYS,BILLED,2026-07-08,2026-12-01,
+Manzanillo,OCUPA,ADMIN_FEE,Serv de admon y control contenedores llenos,ANY,CONTAINER,2865.51,IF_STORAGE,BILLED,2026-05-21,2026-12-15,Rule printed in the tariff: one charge for the whole stay after the free period; charged again if the container re-enters
+Manzanillo,CONTECON,VESSEL_TO_YARD,Traslado Muelle a Patio Contenedor Lleno,ANY,CONTAINER,4632.82,ALWAYS,BILLED,2026-07-14,2026-11-17,
+Manzanillo,CONTECON,YARD_TO_TRUCK,Entrega Contenedor Lleno - Piso a Camion,ANY,CONTAINER,4052.38,ALWAYS,BILLED,2026-07-14,2026-11-17,
+Manzanillo,CONTECON,DOCUMENTATION,Control Documental y de Informacion Electronica,ANY,CONTAINER,858.01,ALWAYS,BILLED,2026-07-14,2026-11-17,
+Manzanillo,CONTECON,PORT_SECURITY,Seguridad Portuaria,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-11-17,
+Manzanillo,CONTECON,WHARFAGE,Muellaje Contenedor 20,20,CONTAINER,261.4,ALWAYS,BILLED,2026-07-14,2026-11-17,
+Manzanillo,CONTECON,WHARFAGE,Muellaje Contenedor 40,40,CONTAINER,289.26,ALWAYS,BILLED,2026-07-29,2026-09-29,
+Manzanillo,CONTECON,ADMIN_FEE,Servicio de Administracion y Control,ANY,CONTAINER,5367.11,IF_STORAGE,BILLED,2026-07-14,2026-11-17,Once per container when at least 1 storage day is paid
+Manzanillo,TIMSA,YARD_TO_TRUCK,Carga de contenedor lleno a camion,ANY,CONTAINER,3685.0,ALWAYS,BILLED,2026-02,2026-11-28,2026-27 public guide prints 4010
+Manzanillo,TIMSA,TRUCK_TO_YARD,Descarga de contenedor lleno de camion a patio,ANY,CONTAINER,2400.0,ALWAYS,BILLED,2025-03,2026-11-28,On every release invoice; the 2026-27 public guide prints 2665
+Manzanillo,TIMSA,TERMINAL_HAULAGE,Acarreo contenedor lleno,ANY,CONTAINER,1750.0,ALWAYS,BILLED,2026-02,2026-11-28,2026-27 public guide prints 1930
+Manzanillo,TIMSA,DOCUMENTATION,Servicios de control de la informacion,ANY,CONTAINER,1000.0,ALWAYS,BILLED,2026-02,2026-11-28,2026-27 public guide prints 1100
+Manzanillo,TIMSA,PORT_SECURITY,Cobro por seguridad portuaria,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-11-28,
+Manzanillo,TIMSA,YARD_STACKING,Estibas de contenedor durante su estadia,ANY,CONTAINER,3650.0,IF_STORAGE,BILLED,2026-02,2026-11-28,"Inferred: on all 4 release invoices with storage in 2026, absent from the 1 without. Guide prints 4300"
+Altamira,ATP,RELEASE_PACKAGE,Tarifa Integrada de Importacion (Paq. E),ANY,CONTAINER,4732.0,ALWAYS,BILLED,2026-04-18,2026-10-13,Covers vessel-to-yard and yard-to-truck
+Altamira,ATP,PORT_SECURITY,Codigo de Seguridad PBIP (ISPS) Importacion,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-10-13,
+Altamira,ATP,WHARFAGE,Muellaje de Importacion,ANY,TON,13.29,ALWAYS,BILLED,2026-09-01,2026-10-13,Times cargo weight in tonnes; a surcharge of a few pesos is billed beside it
+Altamira,IPM,VESSEL_TO_YARD,"Maniobras a bordo, de costado de buque a patio (120-A)",ANY,CONTAINER,2944.0,ALWAYS,TARIFF,2026-05-11,,"Billed at 2764 until 2026-05-05, before the new registration"
+Altamira,IPM,YARD_TO_TRUCK,"Maniobras en tierra, de patio a vehiculo (200-A)",ANY,CONTAINER,2167.0,ALWAYS,TARIFF,2026-05-11,,"Billed at 2035 until 2026-05-05, before the new registration"
+Altamira,IPM,PORT_SECURITY,Tarifa de seguridad codigo PBIP importacion (1012),ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-05-04,
+Altamira,IPM,WHARFAGE,Ingreso de muellaje importacion (1002),ANY,TON,13.29,ALWAYS,CHECK,2026-09-01,,Taken from ATP: both terminals showed the same wharfage in 2024 and 2025. Last billed by IPM at 12.82
+Veracruz,ICAVE,RELEASE_PACKAGE,Paquete C - carga a camion / acarreo (2) de contenedor,40,CONTAINER,11110.53,ALWAYS,CHECK,2026-09,2026-09-15,Only 2 invoices seen. Two haulage moves suggest an inspection is included; ask which package applies
+Veracruz,ICAVE,DOCUMENTATION,Control electronico y documental de la informacion,ANY,CONTAINER,990.0,ALWAYS,BILLED,2026-09,2026-09-15,
+Veracruz,ICAVE,PORT_SECURITY,Cobro por implementacion de codigo ISPS,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-09-15,"The tariff prints 190, which is this figure with IVA"
+Veracruz,ICAVE,WHARFAGE,Muellaje,ANY,TON,11.18,ALWAYS,BILLED,2026-09,2026-09-15,Times cargo weight in tonnes
+Veracruz,ICAVE,YARD_STACKING,Estiba de contenedor,ANY,CONTAINER,3340.0,IF_STORAGE,CHECK,2026-09,2026-09-15,On both invoices seen; both also paid storage
+Lazaro Cardenas,LCT,RELEASE_PACKAGE,"Servicio integrado E: acarreo costado a patio + carga a camion, sin inspeccion",ANY,CONTAINER,6514.0,ALWAYS,CHECK,2025-05-26,,2025 promotional price. LCT charges billed in Oct 2026 were 15% to 40% above the 2025 guide
+Lazaro Cardenas,LCT,TRUCK_SCHEDULING,Programacion clasica de contenedor a camion,ANY,CONTAINER,819.0,ALWAYS,BILLED,2026-10,2026-10-02,One shipment seen
+Lazaro Cardenas,LCT,DOCUMENTATION,Control electronico de la informacion,ANY,CONTAINER,922.0,ALWAYS,BILLED,2026-10,2026-10-02,
+Lazaro Cardenas,LCT,PORT_SECURITY,Cobro por implementacion de codigo ISPS,ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-10-02,
+Lazaro Cardenas,LCT,WHARFAGE,Muellaje,ANY,CONTAINER,236.0,ALWAYS,BILLED,2026-10,2026-10-02,Size of the container on the invoice is not known
+Lazaro Cardenas,APM,VESSEL_TO_YARD,THC / Traslado de costado de muelle a patio,ANY,CONTAINER,4348.0,ALWAYS,TARIFF,2026-09-28,,
+Lazaro Cardenas,APM,YARD_TO_TRUCK,"Entrega a servicio publico federal, lleno",ANY,CONTAINER,3393.0,ALWAYS,TARIFF,2026-09-28,,
+Lazaro Cardenas,APM,DOCUMENTATION,Control electronico y documental de la informacion,ANY,CONTAINER,700.0,ALWAYS,TARIFF,2026-09-28,,
+Lazaro Cardenas,APM,PORT_SECURITY,Codigo PBIP,ANY,CONTAINER,163.79,ALWAYS,TARIFF,2026-09-28,,
+Lazaro Cardenas,APM,WHARFAGE,Muellaje 20,20,CONTAINER,241.0,ALWAYS,TARIFF,2026-09-28,,
+Lazaro Cardenas,APM,WHARFAGE,Muellaje 40,40,CONTAINER,266.0,ALWAYS,TARIFF,2026-09-28,,

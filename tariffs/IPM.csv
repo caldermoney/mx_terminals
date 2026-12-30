@@ -1,0 +1,67 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+1289,CURRENT,YARD_HANDLING_TRANSFER,"Reacomodos, en la misma línea de trabajo de la grúa - Llenos",,full,,,per container,,,,,2126.00,,16
+1290,CURRENT,YARD_HANDLING_TRANSFER,"Reacomodos, en la misma línea de trabajo de la grúa - Vacíos",,empty,,,per container,,,,,1377.00,,16
+1291,CURRENT,YARD_HANDLING_TRANSFER,"Reacomodos, en diferente línea de trabajo de la grúa - Llenos",,full,,,per container,,,,,6075.00,,16
+1292,CURRENT,YARD_HANDLING_TRANSFER,"Reacomodos, en diferente línea de trabajo de la grúa - Vacíos",,empty,,,per container,,,,,3814.00,,16
+1293,CURRENT,THC_QUAY_YARD_TRANSFER,Maniobras de costado de buque a patio o viceversa: De costado a patio o viceversa (M2) - Llenos (THC),,full,,,per container,,,,,2944.00,,16
+1294,CURRENT,THC_QUAY_YARD_TRANSFER,Maniobras de costado de buque a patio o viceversa: De costado a patio o viceversa (M2) - Vacios,,empty,,,per container,,,,,2944.00,,16
+1295,CURRENT,GATE_DELIVERY_RECEPTION,Maniobras de Entrega/Recepción: De patio a vehículo o viceversa (M3) - Llenos,,full,,truck,per container,,,,,2167.00,,16
+1296,CURRENT,GATE_DELIVERY_RECEPTION,Maniobras de Entrega/Recepción: De patio a vehículo o viceversa (M3) - Vacíos,,empty,,truck,per container,,,,,853.00,,16
+1297,CURRENT,GATE_DELIVERY_RECEPTION,Maniobras de Entrega/Recepción: De patio a plataforma de ferrocarril o viceversa - Llenos,,full,,rail,per container,,,,,2276.00,,16
+1298,CURRENT,GATE_DELIVERY_RECEPTION,Maniobras de Entrega/Recepción: De patio a plataforma de ferrocarril o viceversa - Vacíos,,empty,,rail,per container,,,,,915.00,,16
+1300,CURRENT,STUFFING_UNSTUFFING,Consolidación/Desconsolidación (Llenado/Vaciado) por tonelada movida: De contenedor a área de almacenamiento o viceversa,,,,,"per metric ton or m3 (or fraction), whichever is greater",10,,,,305.00,,17
+1301,CURRENT,STUFFING_UNSTUFFING,Consolidación/Desconsolidación (Llenado/Vaciado) por tonelada movida: De contenedor a transporte terrestre o viceversa (directa),,,,,"per metric ton or m3 (or fraction), whichever is greater",10,,,,356.00,,17
+1302,CURRENT,INSPECTION_PREVIO,Revisiones y/o Previos: Ocular por contenedor,,,,,per container,,,,,3037.00,,17
+1303,CURRENT,INSPECTION_PREVIO,Revisiones y/o Previos: Desconsolidación y consolidación por tonelada desconsolidada y consolidada,,,,,"per metric ton or m3 (or fraction), whichever is greater",,,,,305.00,,17
+1304,CURRENT,INSPECTION_PREVIO,Revisiones y/o Previos: Desconsolidación a piso y de piso a transporte foráneo por tonelada desconsolidada,,,,,"per metric ton or m3 (or fraction), whichever is greater",,,,,356.00,,17
+1305,CURRENT,REEFER,"Servicio de consolas para contenedores refrigerados, por contenedor: Llenos - Contenedor de 20 pies",20,full,reefer,,per container per day or fraction (includes connection/reconnection),,,,,1517.00,,17
+1306,CURRENT,REEFER,"Servicio de consolas para contenedores refrigerados, por contenedor: Llenos - Contenedor de 40 pies",40,full,reefer,,per container per day or fraction (includes connection/reconnection),,,,,1829.00,,17
+1307,CURRENT,REEFER,"Servicio de consolas para contenedores refrigerados, por contenedor: Vacíos - Contenedor de 20 pies",20,empty,reefer,,"per container per hour or fraction (connection, disconnection and energy)",,,,,69.00,,17
+1308,CURRENT,REEFER,"Servicio de consolas para contenedores refrigerados, por contenedor: Vacíos - Contenedor de 40 pies",40,empty,reefer,,"per container per hour or fraction (connection, disconnection and energy)",,,,,81.00,,17
+1309,CURRENT,STORAGE,"Almacenaje: Por contenedor de 20 o 40 pies - Los primeros quince días naturales, por día",20/40,,,,per container per day,,1,15,calendar day of storage,1022.00,,17
+1310,CURRENT,STORAGE,"Almacenaje: Por contenedor de 20 o 40 pies - Los siguientes treinta días naturales, por dia",20/40,,,,per container per day,,16,45,calendar day of storage,1636.00,,17
+1311,CURRENT,STORAGE,"Almacenaje: Por contenedor de 20 o 40 pies - El tiempo que transcurre después de vencido el plazo, por día",20/40,,,,per container per day,,46,,calendar day of storage,2316.00,,17
+1312,CURRENT,DOCUMENTATION_ADMIN,Otros servicios: Control electrónico y documental de la información,,,,,per container,,,,,881.00,,17
+1313,CURRENT,TRUCK_OVERNIGHT,"Otros servicios: Estadía/pernocta, por plataforma por noche",,,,,per unit per night,,,,,785.00,,17
+1314,CURRENT,OTHER,Otros servicios: Toma de fotografías (envío por correo electrónico) set de 4 fotos,,,,,per container,,,,,474.00,,17
+1315,CURRENT,OTHER,Otros servicios: Asignación previa de contenedores vacíos,,empty,,,per container,,,,,799.00,,17
+1316,CURRENT,YARD_HANDLING_TRANSFER,Otros servicios: Lavado simple de contenedor vacío de 20 pies (no incluye maniobra interna),20,empty,,,per container,,,,,600.00,,17
+1317,CURRENT,YARD_HANDLING_TRANSFER,Otros servicios: Lavado simple de contenedor vacío de 40 pies (no incluye maniobra interna),40,empty,,,per container,,,,,1000.00,,17
+1318,CURRENT,INSPECTION_PREVIO,"Otros servicios: Reconocimiento previo desconsolidación/consolidación, por tonelada o fracción (cobro mínimo 5 toneladas; verify minimum in source)",,,,,"per metric ton or m3 (or fraction), whichever is greater",5,,,,305.00,,17
+1319,CURRENT,THC_QUAY_YARD_TRANSFER,Reglas de aplicación - cargos adicionales: Movimiento adicional de contenedor de costado a patio dentro de la terminal (lleno o vacío) - ver reglas,,full or empty,,,per container,,,,,2944.00,,19
+1320,CURRENT,INSPECTION_PREVIO,Reglas de aplicación - cargos adicionales: Previo solicitado por autoridad - cobro mínimo (incluye maniobras),,,,,per container (minimum charge),,,,,3037.00,,20
+1321,CURRENT,STUFFING_UNSTUFFING,Reglas de aplicación - cargos adicionales: Barredura de contenedor tras desconsolidación/entrega a transporte terrestre,,,,,per container,,,,,515.00,,20
+1322,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Reglas de aplicación - cargos adicionales: Cargo por contenedor - ver reglas de aplicación p.20 (concepto no identificado con certeza en OCR),,,,,per container,,,,,2885.00,,20
+1323,CURRENT,TRUCK_OVERNIGHT,Reglas de aplicación - cargos adicionales: Estadía/pernocta de plataforma no retirada a las 08:00 horas (contenedores),,,,,per platform (see rules p.21),,,,,785.00,,21
+1325,CURRENT,LABOR_EQUIPMENT,Reglas de aplicación - cargos adicionales: Personal adicional - de 08:00 a 23:00 horas,,,,,per man-hour,,,,,132.00,,23
+1326,CURRENT,LABOR_EQUIPMENT,Reglas de aplicación - cargos adicionales: Personal adicional - de 23:00 a 08:00 horas,,,,,per man-hour,,,,,213.00,,23
+1327,CURRENT,LABOR_EQUIPMENT,Reglas de aplicación - cargos adicionales: Personal adicional - domingos y días festivos,,,,,per man-hour,,,,,238.00,,23
+1328,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Reglas de aplicación - cargos adicionales: Cargo por contenedor con mercancía peligrosa (disposición OMI) - ver reglas p.24,,,hazardous,,per container,,,,,587.00,,24
+1329,CURRENT,INSPECTION_PREVIO,Reglas de aplicación - cargos adicionales: Cargo por contenedor previo a embarque vía marítima o terrestre - ver reglas p.24,,,,,per container,,,,,850.00,,24
+1330,CURRENT,YARD_HANDLING_TRANSFER,Reglas de aplicación - cargos adicionales: Traslado de contenedores para embarque - llenos (ver reglas p.24),,full,,,per container,,,,,1512.00,,24
+1331,CURRENT,YARD_HANDLING_TRANSFER,Reglas de aplicación - cargos adicionales: Traslado de contenedores para embarque - vacíos (ver reglas p.24),,empty,,,per container,,,,,853.00,,24
+1332,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Reglas de aplicación - cargos adicionales: Cargo por maniobras interrumpidas o suspendidas imputables al usuario (contenedores),,,,,per gang per hour or fraction over 15 minutes,,,,,4849.00,,25
+1333,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Reglas de aplicación - cargos adicionales: Cargo por espera/no inicio de servicios imputable al usuario (contenedores),,,,,per gang per hour or fraction over 15 minutes,,,,,1305.00,,26
+1334,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Reglas de aplicación - cargos adicionales: Cobro por cambio de datos o cancelación de visita,,,,,per event,,,,,56.00,,26
+1335,CURRENT,YARD_HANDLING_TRANSFER,Reglas de aplicación - cargos adicionales: Movimiento por cambio de buque o puerto,,,,,per container,,,,,3352.00,,27
+1336,CURRENT,YARD_HANDLING_TRANSFER,Reglas de aplicación - cargos adicionales: Movimiento por peso incorrecto,,,,,per container,,,,,1718.00,,27
+1337,CURRENT,WEIGHING_VGM,Reglas de aplicación - cargos adicionales: Servicio de pesaje de contenedor (sujeto a disponibilidad),,,,,per container,,,,,2471.00,,27
+1338,CURRENT,DOCUMENTATION_ADMIN,Reglas de aplicación - cargos adicionales: Impresión de recibo de intercambio de equipo (EIR),,,,,per printed EIR,,,,,206.00,,27
+1339,CURRENT,DOCUMENTATION_ADMIN,Reglas de aplicación - cargos adicionales: Cobro por documento (ver reglas p.27),,,,,per document,,,,,500.00,,27
+1340,CHECK,PACKAGE,Paquete 1 Ocular Express: apertura del contenedor por IPM sobre la plataforma de la unidad de transporte SPF; revisión ocular por el Agente Aduanal no más de 10 min,,full,,truck,per container,,,,,5220.00,,1
+1341,CHECK,PACKAGE,"Paquete 2 Ocular: se posiciona en área de revisión, se abre y cierra en presencia de la Agencia Aduanal sin movimiento de mercancía (entrega a autotransporte)",,full,,truck,per container,,,,,5745.00,,1
+1342,CHECK,PACKAGE,Paquete 2 Ocular con entrega a FFCC,,full,,rail,per container,,,,,6032.00,,3
+1343,CHECK,PACKAGE,Paquete 3 Vaciado-Llenado de mercancía paletizada (contenedor lleno de importación con hasta 15 toneladas),,full,,truck,per container,,0,15,tons (unstuffed + stuffed),9503.00,,1
+1344,CHECK,PACKAGE,Paquete 3 Vaciado-Llenado de mercancía paletizada (hasta 15 ton) con entrega a FFCC,,full,,rail,per container,,0,15,tons (unstuffed + stuffed),9975.00,,4
+1345,CHECK,PACKAGE,Paquete 3.A Vaciado-Llenado de mercancía paletizada (contenedor lleno de importación más de 15 toneladas),,full,,truck,per container,,15.01,,tons (unstuffed + stuffed),11500.00,,1
+1346,CHECK,PACKAGE,Paquete 3.A Vaciado-Llenado de mercancía paletizada (más de 15 ton) con entrega a FFCC,,full,,rail,per container,,15.01,,tons (unstuffed + stuffed),11240.00,,4
+1347,CHECK,PACKAGE,Paquete 4 Vaciado-Llenado de mercancía No paletizada,,full,,truck,per container,,,,,13053.00,,1
+1348,CHECK,PACKAGE,Paquete 4 Vaciado-Llenado de mercancía No paletizada con entrega a FFCC,,full,,rail,per container,,,,,13705.00,,5
+1351,CHECK,OTHER,"Cargo adicional por exceder vigencia de 2 días del paquete (paquetes 2, 3, 4)",,full,,,per container,,,,,952.00,,6
+1352,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cancelación de paquete especial o de servicios fuera de horario: Paquete 1,,full,,,per container,,,,,1770.00,,7
+1353,CHECK,INSPECTION_PREVIO,Cancelación de paquete especial o de servicios fuera de horario: Paquete 2 / Previo Ocular,,full,,,per container,,,,,2852.00,,7
+1354,CHECK,INSPECTION_PREVIO,Cancelación de paquete especial o de servicios fuera de horario: Paquete 3 / Previo Físico / Consolidación-Desconsolidación de mercancía paletizada,,full,,,per container,,,,,4844.00,,7
+1355,CHECK,INSPECTION_PREVIO,Cancelación de paquete especial o de servicios fuera de horario: Paquete 4 / Previo Físico / Consolidación-Desconsolidación de mercancía NO paletizada,,full,,,per container,,,,,6828.00,,7
+1356,CHECK,INSPECTION_PREVIO,Reprogramación de paquete especial o de servicios: Paquete 2 / Previo Ocular,,full,,,per container,,,,,992.00,Allowed only if container has not been opened and terminal space permits.,7
+1357,CHECK,INSPECTION_PREVIO,Reprogramación de paquete especial o de servicios: Paquete 3 / Previo Físico / Consolidación-Desconsolidación de mercancía paletizada,,full,,,per container,,,,,1984.00,Allowed only if container has not been opened and terminal space permits.,7
+1358,CHECK,INSPECTION_PREVIO,Reprogramación de paquete especial o de servicios: Paquete 4 / Previo Físico / Consolidación-Desconsolidación de mercancía NO paletizada,,full,,,per container,,,,,3968.00,Allowed only if container has not been opened and terminal space permits.,7

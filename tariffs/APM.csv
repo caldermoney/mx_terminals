@@ -1,0 +1,76 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+722,CURRENT,PACKAGE,Paquete Morelia: Movimiento Muelle-Patio + Movimiento a área de previos + Previo ocular + Entrega a camión,,,,truck,per container,,,,,10450.00,,1
+723,CURRENT,PACKAGE,Paquete Morelia: Movimiento Muelle-Patio + Movimiento a área de previos + Previo ocular + Entrega a ferrocarril,,,,rail,per container,,,,,11040.00,,1
+724,CURRENT,PACKAGE,Paquete Uruapan: Movimiento Muelle-Patio + Movimiento a área de previos + DESyCON Refrigerado + Entrega a camión,,,reefer,truck,per container,,,,,21071.00,Package applies only when all concepts are invoiced to one company and the container is released directly with APM Terminals LZC; containers in transfer outside APMT commercial agreements do not qualify.,1
+725,CURRENT,PACKAGE,Paquete Uruapan: Movimiento Muelle-Patio + Movimiento a área de previos + DESyCON Refrigerado + Entrega a ferrocarril,,,reefer,rail,per container,,,,,21411.00,Package applies only when all concepts are invoiced to one company and the container is released directly with APM Terminals LZC; containers in transfer outside APMT commercial agreements do not qualify.,1
+726,CURRENT,PACKAGE,"Paquete Previo Rojo: Movimiento a área de previos + DESyCON Total, operador externo",,,,,per container,,,,,5466.00,,1
+727,CURRENT,PACKAGE,"Paquete Previo Rojo: Movimiento a área de previos + DESyCON Total, operado por APM Terminals",,,,,per container,,,,,6302.00,,1
+728,CURRENT,THC_QUAY_YARD_TRANSFER,THC / Traslado de costado de muelle a patio,,,,,per container,,,,,4348.00,,1
+729,CURRENT,GATE_DELIVERY_RECEPTION,Entrega/Recepción a servicio público federal lleno,,full,,truck,per container,,,,,3393.00,,1
+730,CURRENT,GATE_DELIVERY_RECEPTION,Entrega/Recepción a servicio público federal vacío,,empty,,truck,per container,,,,,2884.00,,1
+731,CURRENT,GATE_DELIVERY_RECEPTION,Entrega/Recepción a ferrocarril lleno,,full,,rail,per container,,,,,3733.00,,1
+732,CURRENT,GATE_DELIVERY_RECEPTION,Entrega/Recepción a ferrocarril vacío,,empty,,rail,per container,,,,,3546.00,,1
+733,CURRENT,GATE_DELIVERY_RECEPTION,Posicionamiento de contenedor en estiba baja en góndola de ferrocarril,,,,rail,per container,,,,,2477.00,,1
+734,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Entrega exprés de importación a servicio público federal lleno,,full,,,per container,,,,,1809.00,"Additional to the regular delivery rate. Same-day pickup requested Mon-Fri 08:00-13:00, Sat 08:00-10:00, for cargo not pre-scheduled the previous day. Not applicable to oversized containers.",1
+735,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Cancelación de entrega de contenedor a SPF,,,,,per container,,,,,1062.00,Applies when pickup pre-schedule is cancelled later than 8 hours before the scheduled time.,1
+736,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Servicio no realizado de maniobra de carga de contenedor a servicio público federal,,,,,per container,,,,,2035.00,Applies to pre-scheduled import containers not picked up or cancelled on the scheduled day.,1
+737,CURRENT,STORAGE,"Almacenaje por contenedor 20', días 1-10 posteriores a los días libres de ley",20,,,,per container per day or fraction,,1,10,day after free period,2148.00,"Storage per day or fraction, after legal free days. 100% surcharge on storage for oversized and hazardous containers; 200% surcharge on storage for damaged containers or those that cannot be stacked upon.",1
+738,CURRENT,STORAGE,"Almacenaje por contenedor 40'/45', días 1-10 posteriores a los días libres de ley",40/45,,,,per container per day or fraction,,1,10,day after free period,2393.00,"Storage per day or fraction, after legal free days. 100% surcharge on storage for oversized and hazardous containers; 200% surcharge on storage for damaged containers or those that cannot be stacked upon.",1
+739,CURRENT,STORAGE,"Almacenaje por contenedor 20', día 11 en adelante posterior a los días libres de ley",20,,,,per container per day or fraction,,11,,day after free period,2586.00,"Storage per day or fraction, after legal free days. 100% surcharge on storage for oversized and hazardous containers; 200% surcharge on storage for damaged containers or those that cannot be stacked upon.",1
+740,CURRENT,STORAGE,"Almacenaje por contenedor 40'/45', día 11 en adelante posterior a los días libres de ley",40/45,,,,per container per day or fraction,,11,,day after free period,2766.00,"Storage per day or fraction, after legal free days. 100% surcharge on storage for oversized and hazardous containers; 200% surcharge on storage for damaged containers or those that cannot be stacked upon.",1
+741,CURRENT,STORAGE,"Almacenaje de carga suelta bajo techo, días 1-10 posteriores a los días libres de ley",,,,,per ton or fraction per day or fraction,,1,10,day after free period,119.00,Loose cargo stored outdoors that cannot be stacked upon: minimum charge 2 tons.,1
+742,CURRENT,STORAGE,"Almacenaje de carga suelta bajo techo, día 11 en adelante posterior a los días libres de ley",,,,,per ton or fraction per day or fraction,,11,,day after free period,229.00,Loose cargo stored outdoors that cannot be stacked upon: minimum charge 2 tons.,1
+743,CURRENT,INSPECTION_PREVIO,Movimiento al área de previos y regreso,,,,,per container,,,,,2122.00,,2
+744,CURRENT,INSPECTION_PREVIO,Previo ocular,,,,,per container,,,,,1587.00,,2
+745,CURRENT,INSPECTION_PREVIO,"Previo DESyCON, por tonelada o fracción (mínimo 9 toneladas)",,,,,per ton or fraction,9,,,,418.00,,2
+746,CURRENT,INSPECTION_PREVIO,Previo exprés,,,,,per container,,,,,1963.00,,2
+747,CURRENT,SEALS_LABELS_REPAIRS,"Etiquetado con personal de la terminal (por persona, por turno)",,,,,per person per shift,,,,,1441.00,,2
+748,CURRENT,SEALS_LABELS_REPAIRS,"Etiquetado con personal ajeno a la terminal (por persona, por turno)",,,,,per person per shift,,,,,237.00,,2
+749,CURRENT,STUFFING_UNSTUFFING,"Traspaleo de contenedor a almacén o viceversa, por tonelada o fracción",,,,,per ton or fraction,,,,,454.00,,2
+750,CURRENT,STUFFING_UNSTUFFING,"Traspaleo directo de contenedor a caja seca o viceversa, por tonelada o fracción",,,,,per ton or fraction,,,,,775.00,,2
+751,CURRENT,LABOR_EQUIPMENT,"Personal adicional, por turno",,,,,per person per shift,,,,,1340.00,,2
+752,CURRENT,INSPECTION_PREVIO,Servicio de inspecciones urgente (día siguiente),,,,,per container,,,,,1999.00,"Requested one day before via commercial platform, Mon-Fri 08:30-16:00, Sat 09:00-13:00; subject to availability.",2
+753,CURRENT,INSPECTION_PREVIO,Traslado de contenedor para escaneo,,,,,per container,,,,,2122.00,,2
+754,CURRENT,INSPECTION_PREVIO,Apertura tardía de servicios de previo,,,,,per event,,,,,939.00,From application conditions: late opening 09:00-10:00 (1st shift) / 15:00-16:00 (2nd shift).,2
+755,CURRENT,INSPECTION_PREVIO,Cancelación de servicio de previo (hasta las 16:00 del día anterior),,,,,per event,,,,,1999.00,From application conditions; after that time it is charged as previo en falso (100% of requested service).,2
+756,CURRENT,REEFER,"Conexión de contenedor reefer 20"", por día o fracción",20,,reefer,,per container per day or fraction,,,,,1729.00,,2
+757,CURRENT,REEFER,"Conexión de contenedor reefer 40"", por día o fracción",40,,reefer,,per container per day or fraction,,,,,1973.00,,2
+758,CURRENT,INSPECTION_PREVIO,Previo DesyCon para mercancía perecedera,,,reefer,,per container,,,,,14330.00,,2
+759,CURRENT,YARD_HANDLING_TRANSFER,Movimiento de contenedor a solicitud de cualquier usuario (libramiento por movimiento),,,,,per move,,,,,1225.00,,3
+760,CURRENT,YARD_HANDLING_TRANSFER,Traslado de contenedor dentro de la terminal,,,,,per container,,,,,1305.00,,3
+761,CURRENT,YARD_HANDLING_TRANSFER,Transferencia entre terminales - por evento,,,,,per event,,,,,4867.00,,3
+762,CURRENT,SEALS_LABELS_REPAIRS,Colocación de sellos a contenedor,,,,,per container,,,,,25.00,,3
+763,CURRENT,SEALS_LABELS_REPAIRS,Sello proporcionado por la terminal,,,,,per seal,,,,,355.00,,3
+764,CURRENT,SEALS_LABELS_REPAIRS,"Colocación / Remoción de etiquetas a contenedor, por etiqueta",,,,,per label,,,,,243.00,,3
+765,CURRENT,WEIGHING_VGM,"Pesaje y certificado VGM, programado antes del ingreso",,,,,per container,,,,,1768.00,,3
+766,CURRENT,WEIGHING_VGM,"Pesaje y certificado VGM, programado después del ingreso",,,,,per container,,,,,3424.00,,3
+767,CURRENT,WEIGHING_VGM,Pesaje (por contenedor),,,,,per container,,,,,1043.00,,3
+768,CURRENT,CLEANING,Barrido de contenedor,,,,,per container,,,,,118.00,,3
+769,CURRENT,CLEANING,Lavado de contenedor,,,,,per container,,,,,463.00,,3
+770,CURRENT,CLEANING,Lavado especial de contenedor,,,,,per container,,,,,1441.00,,3
+771,CURRENT,TRUCK_OVERNIGHT,Resguardo de camión sencillo,,,,,per truck,,,,,2079.00,,3
+772,CURRENT,TRUCK_OVERNIGHT,Resguardo de camión doble,,,,,per truck,,,,,2280.00,,3
+773,CURRENT,OTHER,Uso de dique para contención de derrames por día,,,,,per day,,,,,3552.00,,3
+774,CURRENT,OTHER,Uso de tina para contención de derrames por día,,,,,per day,,,,,2368.00,,3
+775,CURRENT,DOCUMENTATION_ADMIN,"Cambio documental (carril, puerto, peso, buque o modalidad), por contenedor",,,,,per container,,,,,3394.00,Applies on direct request of the shipping line made later than 48 hours after container arrival.,3
+776,CURRENT,DOCUMENTATION_ADMIN,"Cambio documental administrativo (modalidad, pedimento), reimpresión por contenedor",,,,,per container,,,,,791.00,"Applies to changes in exit modality per pedimento (clave 3, 6 or 7) and pedimento changes by rectification not due to modality change.",3
+778,CURRENT,DOCUMENTATION_ADMIN,"Liberación en día inhábil (domingos, días festivos o servicios extraordinarios) o reimpresión, por contenedor",,,,,per container,,,,,487.00,,3
+779,CURRENT,DOCUMENTATION_ADMIN,Servicio administrativo para la solicitud de tiempo extraordinario con control aduanero,,,,,per request,,,,,487.00,,3
+780,CURRENT,DOCUMENTATION_ADMIN,Copia de EIR,,,,,per document,,,,,426.00,,3
+783,CURRENT,DOCUMENTATION_ADMIN,Código PBIP (Código Internacional para la Protección de los buques y de las Instalaciones Portuarias),,,,,per container,,,,,163.79,,3
+784,CURRENT,DOCUMENTATION_ADMIN,Control electrónico y documental de la información,,,,,per container,,,,,700.00,,3
+785,CURRENT,DOCUMENTATION_ADMIN,Credenciales (nuevas o reposición),,,,,per credential,,,,,609.00,,3
+786,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Cancelación de factura o emisión de nota de crédito del mismo mes,,,,,per invoice,,,,,625.00,,3
+787,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Cancelación de factura o emisión de nota de crédito de meses anteriores,,,,,per invoice,,,,,1039.00,,3
+788,CURRENT,PACKAGE,Previo especial doble,,,,,per container,,,,,17241.00,,4
+789,CURRENT,PACKAGE,Previo especial sencillo,,,,,per container,,,,,13672.00,,4
+790,CURRENT,PACKAGE,Previo doble,,,,,per container,,,,,15218.00,,4
+791,CURRENT,PACKAGE,Previo especial etiquetado doble,,,,,per container,,,,,15591.00,,4
+792,CURRENT,PACKAGE,Previo especial etiquetado sencillo,,,,,per container,,,,,12022.00,,4
+793,CURRENT,PACKAGE,Previo especial doble (extensión a segundo turno),,,,,per container,,,,,8202.00,,4
+794,CURRENT,PACKAGE,Previo especial sencillo (extensión a segundo turno),,,,,per container,,,,,5694.00,,4
+795,CURRENT,PACKAGE,Previo doble (extensión a segundo turno),,,,,per container,,,,,7696.00,,4
+796,CURRENT,PACKAGE,Previo especial etiquetado doble (extensión a segundo turno),,,,,per container,,,,,7898.00,,4
+797,CURRENT,PACKAGE,Previo especial etiquetado sencillo (extensión a segundo turno),,,,,per container,,,,,5390.00,,4
+798,CURRENT,PACKAGE,Previo especial doble mercancía no sensible,,,,,per container,,,,,12219.00,,4
+799,CURRENT,PACKAGE,Extensión de previo especial doble mercancía no sensible a segundo turno,,,,,per container,,,,,7696.00,,4

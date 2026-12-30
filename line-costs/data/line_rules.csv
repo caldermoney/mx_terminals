@@ -1,0 +1,16 @@
+line,demurrage_quote,standard_free_days,day_1_is,demurrage_iva_pct,demurrage_dispute_or_late_rule,container_guarantee,note
+Maersk,YES,"7 (dry, CY port)",discharge,0,Dispute within 7 days of issue,USD 1000 per container,Can deduct unpaid demurrage from the guarantee
+Hapag-Lloyd,YES,"7 (dry, CY port)",day after discharge,0,Pay within 14 days of issue,ASK,
+ONE,YES,"10 (dry, CY)",day after arrival,ASK,ASK,ASK,No ONE demurrage invoice seen
+Emirates (ESL),YES,7,discharge,16,ASK,USD 1000 dry; 2500 special or reefer,Adds a USD 10 + IVA bank fee per USD payment
+PIL,CONFIRM,10,ASK,0,ASK,Required; amount ASK,
+MSC,CONFIRM,ASK (team notes say 7),arrival date,0,Dispute within 10 days of issue; late payment interest,USD 1000 per container,USD 75 + IVA to reissue the invoice to another company
+CMA CGM,CONFIRM,ASK,discharge,0,Late fee of USD 150 if unpaid 10 calendar days after issue,"MXN 22000 dry; 66000 reefer, dangerous or special",May ask for demurrage up to a future date before release
+ZIM,CONFIRM,ASK,discharge,0,ASK,ASK,
+Yang Ming,CONFIRM,ASK,discharge,0,ASK,USD 1000 per container,Its agent says the count runs until the balance is paid
+COSCO,CONFIRM,ASK,arrival date,ASK,ASK,MXN 20000 per container,"Needs the EIR to close the count. IVA of 16% inferred, not confirmed"
+Sinotrans,CONFIRM,ASK,discharge,ASK,ASK,ASK,
+Evergreen,ASK_LINE,ASK,discharge,ASK,ASK,ASK,No daily rate on file
+T.S. Lines,ASK_LINE,ASK,ASK,ASK,ASK,USD 1000 dry; 1500 reefer,No daily rate on file
+Wan Hai,ASK_LINE,ASK,ASK,ASK,ASK,MXN 20000 dry; 30000 special or reefer,No daily rate on file
+HMM,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No daily rate on file

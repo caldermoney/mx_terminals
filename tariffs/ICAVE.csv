@@ -1,0 +1,66 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+905,CHECK,THC_QUAY_YARD_TRANSFER,Acarreo de costado de muelle a patio de almacenamiento - contenedor lleno o vacío,,full or empty,,,per container,,,,,7599.00,,1
+906,CHECK,THC_QUAY_YARD_TRANSFER,Acarreo de patio de almacenamiento a costado de muelle - contenedor lleno o vacío,,full or empty,,,per container,,,,,7599.00,,1
+907,CHECK,GATE_DELIVERY_RECEPTION,"Carga a camión de contenedor lleno o vacío (SPF), por contenedor",,full or empty,,truck,per container,,,,,5119.00,,1
+908,CHECK,GATE_DELIVERY_RECEPTION,"Carga a góndola de ferrocarril de contenedor lleno o vacío (FFCC), por contenedor",,full or empty,,rail,per container,,,,,5562.00,,1
+909,CHECK,GATE_DELIVERY_RECEPTION,"Descarga de camión de contenedor lleno o vacío (SPF), por contenedor",,full or empty,,truck,per container,,,,,5119.00,,1
+910,CHECK,GATE_DELIVERY_RECEPTION,"Descarga de góndola de ferrocarril de contenedor lleno o vacío (FFCC), por contenedor",,full or empty,,rail,per container,,,,,5562.00,,1
+911,CHECK,YARD_HANDLING_TRANSFER,"Estiba de contenedor en patio a solicitud de cualquier usuario, por contenedor lleno o vacío, por evento",,full or empty,,,per container per event,,,,,1108.00,,1
+912,CHECK,YARD_HANDLING_TRANSFER,"Acarreo de contenedor dentro de la terminal a solicitud de cualquier usuario, por contenedor lleno o vacío, por evento",,full or empty,,,per container per event,,,,,5776.00,,2
+913,CHECK,INSPECTION_PREVIO,"Acarreo de mercancía (contenedor) a patio para su inspección por el usuario (no incluye la carga a transporte terrestre), por contenedor lleno o vacío, por evento",,full or empty,,,per container per event,,,,,5161.00,Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA. Service performed in VIP area or special area for dry containers: 100% surcharge.,2
+914,CHECK,YARD_HANDLING_TRANSFER,Acarreo de mercancía de contenedor a distinto contenedor,,,,,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,258.00,,2
+915,CHECK,GATE_DELIVERY_RECEPTION,Acarreo de mercancía de contenedor a medio de transporte SPF o patio (cobertizo),,,,truck,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,258.00,,2
+916,CHECK,GATE_DELIVERY_RECEPTION,Acarreo de mercancía de SPF o patio (cobertizo) a contenedor,,,,truck,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,258.00,,2
+917,CHECK,REEFER,"Conexión/desconexión de contenedor refrigerado, por día o fracción (monitoreo cada 4 horas) - contenedor de 20 pies",20,,reefer,,per container per day or fraction,,,,,3293.00,,2
+918,CHECK,REEFER,"Conexión/desconexión de contenedor refrigerado, por día o fracción (monitoreo cada 4 horas) - contenedor de 40, 45, 53 pies",40/45/53,,reefer,,per container per day or fraction,,,,,3680.00,,2
+919,CHECK,INSPECTION_PREVIO,"Posicionamiento de contenedor en área estratégica para su inspección, por contenedor lleno o vacío, por evento",,full or empty,,,per container per event,,,,,1232.00,,2
+920,CHECK,STORAGE,Almacenaje contenedor lleno de 20 pies - día 1 al 15,20,full,,,per container per day or fraction,,1,15,day after free period,2054.00,After free storage period (per Ley Aduanera). Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.,2
+921,CHECK,STORAGE,Almacenaje contenedor lleno de 20 pies - día 16 en adelante,20,full,,,per container per day or fraction,,16,,day after free period,2464.00,After free storage period (per Ley Aduanera). Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.,2
+922,CHECK,STORAGE,"Almacenaje contenedor lleno de 40, 45, 53 pies - día 1 al 15",40/45/53,full,,,per container per day or fraction,,1,15,day after free period,3080.00,After free storage period (per Ley Aduanera). Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.,2
+923,CHECK,STORAGE,"Almacenaje contenedor lleno de 40, 45, 53 pies - día 16 en adelante",40/45/53,full,,,per container per day or fraction,,16,,day after free period,3696.00,After free storage period (per Ley Aduanera). Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.,2
+924,CHECK,STORAGE,Almacenaje contenedores especiales (peligrosos y/o sobredimensionados) - día 1 al 15,,full,hazardous/oversized,,per container per day or fraction,,1,15,day after free period,4721.00,After free storage period (per Ley Aduanera).,3
+925,CHECK,STORAGE,Almacenaje contenedores especiales (peligrosos y/o sobredimensionados) - día 16 en adelante,,full,hazardous/oversized,,per container per day or fraction,,16,,day after free period,5666.00,After free storage period (per Ley Aduanera).,3
+928,CHECK,STORAGE,"Almacenaje contenedores vacíos, por día o fracción después del tiempo libre - por TEU",,empty,,,per TEU per day or fraction,,,,,136.00,Free period 1 calendar day.,3
+929,CHECK,STORAGE,Almacenaje carga suelta después del período libre - día 1 a 20,,,,,"per 500 kg or fraction / half m3 or fraction, whichever is greater, per day or fraction",10,1,20,day after free period,114.00,"After free storage period (per Ley Aduanera). Minimum charge basis 10 tons/m3; minimum charge per partida/remesa $2,280. Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.",3
+930,CHECK,STORAGE,Almacenaje carga suelta después del período libre - día 21 en adelante,,,,,"per 500 kg or fraction / half m3 or fraction, whichever is greater, per day or fraction",10,21,,day after free period,342.00,"After free storage period (per Ley Aduanera). Minimum charge basis 10 tons/m3; minimum charge per partida/remesa $2,280. Special cargo or IMDG-classified dangerous goods: 100% surcharge. All rates plus IVA.",3
+931,CHECK,STORAGE,Almacenaje carga suelta - cargo mínimo por cada partida o remesa manejada (10 toneladas/m3),,,,,minimum charge per partida/remesa,,,,,2280.00,,3
+932,CHECK,DOCUMENTATION_ADMIN,"Control electrónico y documental de la información (contenedores y mercancías sueltas), una sola ocasión durante su estadía",,,,,"per full container / per loose-cargo remesa, once per stay",,,,,1011.00,Applied to all full import and export containers and to each import/export loose-cargo remesa.,3
+933,CHECK,INSPECTION_PREVIO,"Elaboración de EIR (inspección de contenedores para su reparación), por inspección (no incluye acarreo)",,,,,per inspection,,,,,297.00,,3
+934,CHECK,YARD_HANDLING_TRANSFER,"Instalación de sellos a contenedores vacíos o llenos a petición del usuario, por contenedor (no incluye acarreo ni sello)",,full or empty,,,per container,,,,,36.00,,3
+935,CHECK,YARD_HANDLING_TRANSFER,"Remover/colocar etiquetas a contenedores, por etiqueta (no incluye acarreo ni etiquetas)",,,,,per label,,,,,371.00,,3
+936,CHECK,CLEANING,Servicio de limpieza a petición del usuario por contenedor - barrido,,,,,per container,,,,,177.00,,3
+937,CHECK,CLEANING,Servicio de limpieza a petición del usuario por contenedor - lavado (simple),,,,,per container,,,,,703.00,,3
+938,CHECK,YARD_HANDLING_TRANSFER,Acarreo de contenedor para etiquetado o marbeteo de mercancía (no incluye etiquetas o marbetes),,,,,per container,,,,,5161.00,,4
+939,CHECK,DOCUMENTATION_ADMIN,Cobro por implementación código ISPS (printed as 190 with IVA),,full,,,per container,,,,,163.79,Applied to all full import and export containers.,4
+940,CHECK,YARD_HANDLING_TRANSFER,"Remover/colocar lonas a contenedores, por lona / por contenedor (no incluye acarreo)",,,,,per tarp per container,,,,,1292.00,,4
+943,CHECK,WEIGHING_VGM,"Reexpedición de constancia de certificación VGM, por contenedor / por evento",,,,,per container per event,,,,,1568.00,,4
+944,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Servicio Plus para maniobras urgentes, por maniobra / por contenedor",,,,,per maneuver per container,,,,,3526.00,,4
+945,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Reservación de maniobra, por maniobra / por contenedor",,,,,per maneuver per container,,,,,3526.00,,4
+946,CHECK,CARGO_CONDITIONING_PACKAGING,"Destrucción de embalaje no manifestado, por embalaje",,,,,per packaging unit,,,,,3198.00,,4
+947,CHECK,INSPECTION_PREVIO,"Recargo por estiba, por contenedor / por evento (cargo único si al programar acarreo para inspección no existe preaviso)",,,,,per container per event,,,,,4032.00,,5
+948,CHECK,YARD_HANDLING_TRANSFER,"Acarreo de contenedor entre recintos, por contenedor lleno o vacío / por evento",,full or empty,,,per container per event,,,,,5040.00,,5
+949,CHECK,GATE_DELIVERY_RECEPTION,Carga de mercancía suelta a vehículo de servicio público federal,,,,truck,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,258.00,,5
+950,CHECK,GATE_DELIVERY_RECEPTION,Descarga de mercancía suelta a vehículo de servicio público federal,,,,truck,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,258.00,,5
+951,CHECK,OTHER,Cargo mínimo por cada partida o remesa manejada (10 toneladas/m3) - carga/descarga de mercancía suelta,,,,,minimum charge per partida/remesa,10,,,,2580.00,,5
+952,CHECK,INSPECTION_PREVIO,"Acarreo de mercancía suelta para su inspección por agente aduanal, autoridad o línea naviera",,,,,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,423.00,,5
+953,CHECK,INSPECTION_PREVIO,Cargo mínimo por cada partida o remesa manejada (10 toneladas/m3) - acarreo para inspección,,,,,minimum charge per partida/remesa,10,,,,4230.00,,5
+954,CHECK,INSPECTION_PREVIO,"Acarreo de mercancía suelta para retorno a la posición dentro del cobertizo, posterior a la inspección, en caso de no retirarse el mismo día",,,,,"per ton or fraction / m3 or fraction, whichever is greater",10,,,,423.00,,5
+955,CHECK,INSPECTION_PREVIO,"Estiba en patio por reubicación de contenedor tras inspección/servicio similar, por contenedor",,,,,per container,,,,,3344.00,,8
+956,CHECK,INSPECTION_PREVIO,Desconsolidación tras interrumpir inspección - acarreo por contenedor (adicional),,,,,per container,,,,,5776.00,,8
+957,CHECK,INSPECTION_PREVIO,Desconsolidación tras interrumpir inspección - acarreo de carga suelta por tonelada o fracción/m3 (el que sea mayor),,,,,"per ton or fraction / m3 or fraction, whichever is greater",,,,,258.00,,8
+958,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Modificación o cambio de tamaño y/o sobredimensión,,,,,per container,,,,,5092.00,,9
+959,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Contenedor sin y/o con cambio de información,,,,,per container,,,,,5092.00,,9
+960,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Estiba por cambio de posición en patio (cambio de carril),,,,,per container,,,,,5092.00,,9
+961,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Estiba por cambio de buque,,,,,per container,,,,,5092.00,,9
+962,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Estiba por cambio de puerto de descarga (puerto mal declarado),,,,,per container,,,,,5092.00,,9
+963,CHECK,SURCHARGE_PENALTY_SCHEDULING,Cargo por cambio de información: Cambio de línea naviera,,,,,per container,,,,,5092.00,,9
+967,CHECK,LABOR_EQUIPMENT,Grúa de patio (por hora o fracción),,,,,per hour or fraction,,,,,8390.00,,11
+968,CHECK,LABOR_EQUIPMENT,Arrendamiento de montacargas (por turno o fracción),,,,,per shift or fraction,,,,,1440.00,,11
+969,CHECK,GATE_DELIVERY_RECEPTION,Vía de ferrocarril (por metro de vía / por turno o fracción),,,,rail,per meter of track per shift or fraction,,,,,177.00,,11
+970,CHECK,SURCHARGE_PENALTY_SCHEDULING,Servicio de cancelación/refacturación por factura (causas ajenas a la Terminal),,,,,per invoice,,,,,320.00,,14
+971,CHECK,SURCHARGE_PENALTY_SCHEDULING,Servicio de cancelación/refacturación por factura con más de 60 días de su elaboración,,,,,per invoice,,,,,3049.00,,14
+972,CHECK,STUFFING_UNSTUFFING,Cargo por desfase en liquidación/liberación de maniobras de desconsolidación (por cada día o fracción),,,,,per day or fraction,,,,,136.00,,14
+973,CHECK,DOCUMENTATION_ADMIN,Servicios adicionales por extravío o daño de material (credenciales o tarjetones),,,,,per item,,,,,217.00,,15
+974,CHECK,OTHER,"Administración de vacíos para líneas navieras, por contenedor / por evento",,empty,,,per container per event,,,,,2709.00,,15
+975,CHECK,OTHER,"Administración de vacíos - cobro de extra TEU, por día, por TEU",,empty,,,per TEU per day,,,,,755.00,,15
+1052,CHECK,DOCUMENTATION_ADMIN,"Servicio de validación electrónica de datos por BL House, por HBL o partida",,,,,per House BL or partida,,,,,1524.00,,19

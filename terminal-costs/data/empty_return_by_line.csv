@@ -1,0 +1,21 @@
+port,line,usual_yard,quote_low_mxn,quote_high_mxn,cases_seen,certainty
+Manzanillo,MSC,MEDLOG,5600,5600,9 of 9,HIGH
+Manzanillo,ZIM,SSA,5000,5000,13 of 13,HIGH
+Manzanillo,Hapag-Lloyd,SSA,5000,5000,9 of 9,HIGH
+Manzanillo,Emirates (ESL),OCUPA,5000,5000,4 of 4,MEDIUM
+Manzanillo,Maersk,SSA; sometimes CIMA,5000,5750,"11 SSA, 4 CIMA",MEDIUM
+Manzanillo,COSCO,CIMA; lately TIMSA or PTD,5000,5750,"20 CIMA, 4 TIMSA, 2 PTD",MEDIUM
+Manzanillo,Yang Ming,Impala; sometimes PTD,5300,5450,"11 Impala, 4 PTD",MEDIUM
+Manzanillo,CMA CGM,PTD; varies,5450,5450,"6 PTD, 4 others",MEDIUM
+Manzanillo,T.S. Lines,"OCUPA; also ALMAN, EDUANG",5000,5200,"7 OCUPA, 3 ALMAN, 2 EDUANG",MEDIUM
+Manzanillo,Evergreen,no pattern,5750,5750,"4 cases, 4 yards",LOW
+Manzanillo,ONE,unknown,5450,5450,1 or 2,LOW
+Manzanillo,HMM,unknown,5450,5450,1 or 2,LOW
+Manzanillo,Wan Hai,unknown,5450,5450,1 or 2,LOW
+Manzanillo,PIL,unknown,5450,5450,1 or 2,LOW
+Manzanillo,LINE_NOT_KNOWN,unknown,5500,5500,,LOW
+Altamira,Hapag-Lloyd,Altaport or Altamira Multimodal,2400,3000,,MEDIUM
+Altamira,Maersk,Altaport,2400,2400,,MEDIUM
+Altamira,CMA CGM,Altamira Multimodal,3000,3000,,MEDIUM
+Altamira,MSC,MEDLOG,4050,4050,,MEDIUM
+Altamira,LINE_NOT_KNOWN,unknown,2400,4050,,LOW

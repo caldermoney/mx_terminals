@@ -1,0 +1,16 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+1,CURRENT,GATE_DELIVERY_RECEPTION,Delivery of empty container to truck,,empty,,truck,per container,,,,,5000.00,,1
+2,CURRENT,GATE_DELIVERY_RECEPTION,Reception of empty container with basic cleaning (off-dock),,empty,dry,,per container,,,,,5679.00,,1
+3,CURRENT,REEFER,Reception of empty reefer container with basic cleaning (off-dock),,empty,reefer,,per container,,,,,6556.00,,1
+4,CURRENT,CLEANING,Basic cleaning of containers - Dry container,,empty,dry,,per container,,,,,679.00,,1
+5,CURRENT,REEFER,Basic cleaning of containers - Reefer container,,empty,reefer,,per container,,,,,1556.00,,1
+6,CURRENT,CLEANING,Special cleaning of dry container,,empty,dry,,per container,,,,,1314.00,,1
+7,CURRENT,CLEANING,Special cleaning of infested dry containers,,empty,dry,,per container,,,,,2702.64,,1
+8,CURRENT,CLEANING,Cleaning of empty container due to excess residues - Minimum residue excess (up to 15 kg),,empty,,,per container,,0,15,kg of residue,800.00,,1
+9,CURRENT,CLEANING,Cleaning of empty container due to excess residues - Medium residue excess (16-25 kg),,empty,,,per container,,16,25,kg of residue,1200.00,,1
+10,CURRENT,CLEANING,Cleaning of empty container due to excess residues - Moderate residue excess (26-35 kg),,empty,,,per container,,26,35,kg of residue,2000.00,,1
+11,CURRENT,CLEANING,Cleaning of empty container due to excess residues - High residue excess (36-50 kg),,empty,,,per container,,36,50,kg of residue,3200.00,Above 50 kg of residue: special quotation.,1
+12,CURRENT,REEFER,Service call (technical inspection of empty reefer container),,empty,reefer,,per container,,,,,800.00,,1
+13,CURRENT,REEFER,Reefer empty container interrogation,,empty,reefer,,per container,,,,,740.00,,1
+14,CURRENT,SEALS_LABELS_REPAIRS,"Placement or removal of dangerous goods label per container, per label",,empty,hazardous,,per label,,,,,304.48,,1
+15,CURRENT,LABOR_EQUIPMENT,Man-hour,,empty,,,per man-hour,,,,,400.00,50% surcharge when the service relates to empty containers intended for refrigerated cargo.,1

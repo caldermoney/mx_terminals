@@ -1,0 +1,97 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+572,CURRENT,YARD_HANDLING_TRANSFER,De muelle a patio de almacenamiento o viceversa,,,,,per container,,,,,4632.82,,1
+573,CURRENT,GATE_DELIVERY_RECEPTION,De patio de almacenamiento a vehículo de Servicio Público Federal o viceversa,,,,truck,per container,,,,,4052.38,,1
+574,CURRENT,GATE_DELIVERY_RECEPTION,De patio de almacenamiento a plataforma de ferrocarril o viceversa,,,,rail,per container,,,,,6956.00,,1
+575,CURRENT,YARD_HANDLING_TRANSFER,"De patio de almacenamiento a plataforma de acarreo o viceversa, para transferencia entre recintos fiscalizados",,,,,per container,,,,,4121.15,,1
+576,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Recargo a recepción tardía de contenedor después de cierre de buque,,,,,per container,,,,,2048.90,,1
+577,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Despacho Express,,,,,per container,,,,,4455.66,,1
+578,CURRENT,STORAGE,"Contenedor lleno de 20 pies, por día o fracción, después de aplicar el período libre de almacenamiento",20,full,,,per container per calendar day or fraction,,,,,2534.57,,1
+579,CURRENT,STORAGE,"Contenedor lleno de 40 o 45 pies, por día o fracción, después de aplicar el período libre de almacenamiento",40/45,full,,,per container per calendar day or fraction,,,,,3036.92,,1
+580,CURRENT,STORAGE,"Contenedor vacío de 20 pies, por día o fracción, después de aplicar el período libre de almacenamiento",20,empty,,,per container per calendar day or fraction,,,,,309.79,,1
+581,CURRENT,STORAGE,"Contenedor vacío de 40 o 45 pies, por día o fracción, después de aplicar el período libre de almacenamiento",40/45,empty,,,per container per calendar day or fraction,,,,,309.79,,1
+582,CURRENT,DOCUMENTATION_ADMIN,Por contenedor,,,,,per container,,,,,5367.11,,2
+583,CURRENT,DOCUMENTATION_ADMIN,Portonelada métrica o fracción de mercancía (mínimo 9 m3/ tonelada),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,294.71,,2
+584,CURRENT,INSPECTION_PREVIO,Previo ocular,,,,,per event/service,,,,,3746.12,,2
+585,CURRENT,INSPECTION_PREVIO,Previo ocular a contenedor en ruta,,,,,per container,,,,,3405.39,,2
+586,CURRENT,GATE_DELIVERY_RECEPTION,Cambio de sello a contenedor en SPF,,,,truck,per container,,,,,1445.10,,2
+587,CURRENT,STUFFING_UNSTUFFING,Llenado/Vaciado de contenedor al almacén CFS o viceversa,,,,,per container,,,,,3040.13,,2
+588,CURRENT,STUFFING_UNSTUFFING,Desconsolidación y consolidación en un mismo contenedor,,,,,per container,,,,,7730.78,,2
+589,CURRENT,STUFFING_UNSTUFFING,Desconsolidación y consolidacion en un mismo contenedor de cargas de difícil manejo,,,,,per container,,,,,10118.09,,2
+590,CURRENT,REEFER,Desconsolidación y consolidación en un mismo contenedor de cargas refrigeradas / congeladas,,,reefer,,per container per calendar day or fraction,,,,,14222.76,,2
+591,CURRENT,REEFER,Previo Desycon en cámara refrigerada,,,reefer,,per event/service,,,,,11477.14,,2
+592,CURRENT,REEFER,Previo ocular en cámara refrigerada,,,reefer,,per event/service,,,,,8270.76,,2
+593,CURRENT,REEFER,Desconsolidación de contenedor a camión en cámara refrigerada,,,reefer,,per container per calendar day or fraction,,,,,13662.62,,2
+594,CURRENT,REEFER,Servicio de control y envío de muestras,,,,,per event/service,,,,,2639.96,,2
+595,CURRENT,CARGO_CONDITIONING_PACKAGING,Paletizado con tarima,,,,,per event/service,,,,,1086.06,,2
+596,CURRENT,CARGO_CONDITIONING_PACKAGING,Paletizado sin tarima,,,,,per event/service,,,,,543.03,,2
+597,CURRENT,REEFER,Toma de temperatura,,,,,per event/service,,,,,3475.38,,2
+598,CURRENT,REEFER,Aligeramiento,,,,,per event/service,,,,,3023.58,,2
+599,CURRENT,REEFER,Termograficador,,,,,per event/service,,,,,918.98,,2
+600,CURRENT,REEFER,SERVICIOS EN CAMARA REFRIGERADA (CON AUTORIDAD),,,reefer,,per event/service,,,,,257.81,,2
+601,CURRENT,REEFER,Contenedor 20 pies,20,,,,per container per calendar day or fraction,,,,,2168.35,,2
+602,CURRENT,REEFER,Contenedores 40 y 45 pies,,,,,per container per calendar day or fraction,,,,,2619.10,,2
+603,CURRENT,YARD_HANDLING_TRANSFER,Utilización de Rack,,,,,per container,,,,,1060.87,,2
+604,CURRENT,INSPECTION_PREVIO,Previo Desycon (Granel - Saquería),,,,,per event/service,,,,,11771.97,,3
+605,CURRENT,INSPECTION_PREVIO,Previo Desycon (Pallet),,,,,per event/service,,,,,11771.97,,3
+606,CURRENT,INSPECTION_PREVIO,Previo Ocular,,,,,per event/service,,,,,6631.82,,3
+607,CURRENT,INSPECTION_PREVIO,Previo Fumigación,,,,,per event/service,,,,,7291.03,,3
+608,CURRENT,GATE_DELIVERY_RECEPTION,Entrega / Recepción de carga suelta en transferencia por tonelada (mínimo 9 tons.),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,683.54,,3
+609,CURRENT,INSPECTION_PREVIO,Previo de carga suelta en punto de inspección por tonelada (mínimo 9 tons.),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,683.54,,3
+610,CURRENT,CLEANING,Limpieza especial de tarimas,,,,,per event/service,,,,,837.25,,3
+611,CURRENT,YARD_HANDLING_TRANSFER,Reacomodo de contenedor en una misma línea de trabajo de la grúa,,,,,per container,,,,,2539.71,,3
+612,CURRENT,YARD_HANDLING_TRANSFER,Reacomodo de contenedor en diferente línea de trabajo de la grúa,,,,,per container,,,,,3168.26,,3
+613,CURRENT,YARD_HANDLING_TRANSFER,Movimiento de contenedor en patio,,,,,per container,,,,,2660.65,,3
+614,CURRENT,YARD_HANDLING_TRANSFER,Transferencia de contenedor de un recinto fiscalizado a otro,,,,,per container,,,,,5516.52,,3
+615,CURRENT,INSPECTION_PREVIO,Servicio de inspección a contenedor,,,,,per container,,,,,84.86,,3
+616,CURRENT,CLEANING,Barredura de contenedor,,,,,per container,,,,,163.38,,3
+617,CURRENT,CLEANING,Lavado de contenedor,,,,,per container,,,,,485.89,,3
+618,CURRENT,YARD_HANDLING_TRANSFER,Abatir Flat Rack,,,,,per container,,,,,4037.15,,3
+619,CURRENT,YARD_HANDLING_TRANSFER,Armado de atado de contenedor Flat Rack,,,,,per container,,,,,5230.09,,3
+620,CURRENT,SEALS_LABELS_REPAIRS,Colocación o retiro de etiquetas de carga peligrosa (por etiqueta),,,hazardous,,per label,,,,,364.55,,3
+621,CURRENT,SEALS_LABELS_REPAIRS,Etiquetado de mercancías por etiqueta,,,,,per label,,,,,11.69,,3
+622,CURRENT,SEALS_LABELS_REPAIRS,Soldar o desoldar placa de acero a la puerta del contenedor,,,,,per container,,,,,499.95,,3
+623,CURRENT,CLEANING,"Retirar clavos, tornillos, basura, por contenedor",,,,,per container,,,,,593.72,,3
+624,CURRENT,YARD_HANDLING_TRANSFER,"Tomar fotografías de sellos, contenedores, mercancías, incluye envío por correo electrónico, no incluye desplazamiento",,,,,per container,,,,,729.12,,3
+625,CURRENT,SEALS_LABELS_REPAIRS,Colocación de sello de alta seguridad para contenedor lleno,,full,,,per container,,,,,249.99,,3
+626,CURRENT,SEALS_LABELS_REPAIRS,Colocación de sellos para contenedores vacíos,,empty,,,per container,,,,,83.33,,3
+627,CURRENT,SEALS_LABELS_REPAIRS,Servicio de colocación de parche térmico ARAL,,,,,per container,,,,,3408.64,,3
+628,CURRENT,SEALS_LABELS_REPAIRS,Colocación de lona para contenedores open top,,,,,per container,,,,,2335.87,,4
+629,CURRENT,OTHER,Contención / atención de derrame de contenedor,,,,,per container,,,,,12021.90,,4
+630,CURRENT,WEIGHING_VGM,Pesaje de contenedor (solicitado antes del ingreso a la Terminal),,,,,per container,,,,,1566.47,,4
+631,CURRENT,WEIGHING_VGM,Pesaje de contenedor (solicitado cuando el contenedor ya está dentro de la Terminal),,,,,per container,,,,,3519.96,,4
+632,CURRENT,DOCUMENTATION_ADMIN,Control electrónico y documental de la información,,,,,per container,,,,,858.01,,4
+633,CURRENT,YARD_HANDLING_TRANSFER,"Destrucción de embalajes en mal estado, sobrantes por cambio de cartón, plástico, papel, etc., por evento (no incluye desplazamiento)",,,,,per container,,,,,3250.58,,4
+634,CURRENT,LABOR_EQUIPMENT,Ingreso de proveedores externos,,,,,per container,,,,,2961.98,,4
+635,CURRENT,OTHER,Consulta y Trazabilidad de la Carga Contenerizada,,,,,per container,,,,,127.00,,4
+638,CURRENT,INSPECTION_PREVIO,Entrega / Recepción de carga suelta en almacén CFS para servicio de inspección previa por tonelada métrica o fracción (mínimo 9 tons.),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,622.38,,4
+639,CURRENT,INSPECTION_PREVIO,Movimiento de mercancía en almacén para servicio de inspección previa por tonelada métrica o fracción (mínimo 9 tons.),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,622.38,,4
+640,CURRENT,STORAGE,Almacenaje de carga suelta por tonelada métrica o fracción (mínimo 9 tons.),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,171.53,,4
+641,CURRENT,WEIGHING_VGM,Pesaje de carga suelta (hasta 2.5 toneladas por partida),,,,,"per metric ton or m3 (or fraction), whichever is greater",,,,,367.91,,4
+642,CURRENT,CLEANING,"Retirar clavos, tornillos, basura en servicio a mercancía de carga general, no contenerizada",,,,,per event/service,,,,,163.38,,4
+643,CURRENT,REEFER,Consumo de energía eléctrica en almacén CFS,,,,,per event/service,,,,,101.65,,4
+644,CURRENT,CARGO_CONDITIONING_PACKAGING,Emplayado con tarima,,,,,per event/service,,,,,1086.06,,4
+645,CURRENT,CARGO_CONDITIONING_PACKAGING,Emplayado sin tarima,,,,,per event/service,,,,,543.03,,4
+646,CURRENT,CARGO_CONDITIONING_PACKAGING,Flejado sin tarima,,,,,per event/service,,,,,544.55,,4
+647,CURRENT,CARGO_CONDITIONING_PACKAGING,Flejado con tarima,,,,,per event/service,,,,,904.69,,4
+648,CURRENT,CARGO_CONDITIONING_PACKAGING,Flejado con tarima y emplaye,,,,,per event/service,,,,,1097.72,,4
+649,CURRENT,DOCUMENTATION_ADMIN,Control documental y de información electrónica,,,,,per event/service,,,,,759.48,,4
+650,CURRENT,OTHER,Banda con Matraca,,,,,per event/service,,,,,1139.23,,4
+651,CURRENT,TRUCK_OVERNIGHT,Sencillo o Camioneta,,,,,per truck per night,,,,,2153.47,,5
+652,CURRENT,TRUCK_OVERNIGHT,Doble o Low Boy,,,,,per truck per night,,,,,3598.39,,5
+653,CURRENT,DOCUMENTATION_ADMIN,Cambio de información,,,,,per event/service,,,,,4334.44,,5
+654,CURRENT,LABOR_EQUIPMENT,Primer turno,,,,,per shift,,,,,1578.07,,5
+655,CURRENT,LABOR_EQUIPMENT,Segundo turno,,,,,per shift,,,,,1717.87,,5
+656,CURRENT,LABOR_EQUIPMENT,Tercer turno,,,,,per shift,,,,,1741.01,,5
+657,CURRENT,LABOR_EQUIPMENT,Controlador,,,,,per event/service,,,,,1842.24,,5
+658,CURRENT,LABOR_EQUIPMENT,Supervisor,,,,,per event/service,,,,,3072.04,,5
+659,CURRENT,LABOR_EQUIPMENT,"Montacargas 6,000 Ibs",,,,,per event/service,,,,,795.31,,5
+660,CURRENT,LABOR_EQUIPMENT,"Montacargas 15,000 lbs",,,,,per event/service,,,,,1487.94,,5
+661,CURRENT,LABOR_EQUIPMENT,"Montacargas 55,000 lbs",,,,,per event/service,,,,,1890.25,,5
+662,CURRENT,YARD_HANDLING_TRANSFER,Tractoplanas,,,,,per event/service,,,,,1399.38,,5
+663,CURRENT,LABOR_EQUIPMENT,Empty Handler,,empty,,,per event/service,,,,,2093.51,,5
+664,CURRENT,LABOR_EQUIPMENT,Reach Stacker,,,,,per event/service,,,,,6741.30,,5
+665,CURRENT,LABOR_EQUIPMENT,RTG,,,,,per event/service,,,,,6103.25,,5
+666,CURRENT,LABOR_EQUIPMENT,QC (Grúa Pórtico),,,,,per event/service,,,,,12159.71,,5
+667,CURRENT,DOCUMENTATION_ADMIN,Mes en curso,,,,,per invoice,,,,,1298.15,,5
+668,CURRENT,DOCUMENTATION_ADMIN,Diferente mes,,,,,per invoice,,,,,1672.67,,5
+669,CURRENT,DOCUMENTATION_ADMIN,Reimpresión de documento A AE,,,,,per event/service,,,,,759.16,,5

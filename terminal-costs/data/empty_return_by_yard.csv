@@ -1,0 +1,18 @@
+port,yard,rate_mxn,status,since,note
+Manzanillo,SSA,5000,BILLED,2026-04,"Off-dock tariff of 2026-03-17 also lists reception with basic cleaning at 5679 dry, 6556 reefer"
+Manzanillo,OCUPA off dock,5000,BILLED,2026-05,
+Manzanillo,OCUPA inside the terminal,3778.86,BILLED,2026-07,
+Manzanillo,MEDLOG,5600,BILLED,2026-11,
+Manzanillo,CIMA,5750,BILLED,2026-03,
+Manzanillo,PTD,5450,BILLED,2026-07,
+Manzanillo,Impala,5300,BILLED,2026-05,
+Manzanillo,ALMAN,5200,BILLED,2026-05,
+Manzanillo,EDUANG,5200,BILLED,2026-11,
+Manzanillo,TIMSA external yard,4990,BILLED,2026-04,2026-27 public guide prints 5500
+Altamira,Altaport,2400,BILLED,2026,
+Altamira,ALPASA,2950,BILLED,2026,
+Altamira,Altamira Terminal Multimodal,3000,BILLED,2026,
+Altamira,MEDLOG,4050,BILLED,2026,
+Altamira,IPM,853,TARIFF,2026-05-11,Billed at 801 in 2025
+Altamira,ATP,891,TARIFF,2025-11-19,Never billed to us
+Lazaro Cardenas,APM,2884,TARIFF,2026-09-28,Never billed to us

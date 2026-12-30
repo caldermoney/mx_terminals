@@ -1,0 +1,60 @@
+line,charge,basis,equipment,usd,iva_pct,applies,confidence,since,last_billed,note
+Maersk,"Documentation, destination",BL,ANY,90,0,ALWAYS,BILLED,2025-01,2026-12-27,
+Maersk,"Terminal handling, destination",CONTAINER,ANY,120,0,ALWAYS,BILLED,2026-10,2026-12-27,"Was 140 from Dec 2025 to Sept 2026, and 120 before that"
+Maersk,Container Protect Essential,CONTAINER,ANY,25,0,ALWAYS,BILLED,2025-01,2026-12-27,"Missing on one invoice, Nov 2025"
+Maersk,Equipment Handling Import,CONTAINER,ANY,30,0,SOMETIMES,BILLED,2025-01,2026-10-19,On 12 of 21 import invoices in 2026; no pattern found. Quote it as a possible extra
+MSC,Release fee,BL,ANY,70,16,ALWAYS,BILLED,2025-01,2026-12-28,
+MSC,Basic cleaning,CONTAINER,ANY,35,16,ALWAYS,BILLED,2025-07,2026-12-28,
+MSC,Merchant haulage admin fee,CONTAINER,ANY,30,16,ALWAYS,BILLED,2026-12,2026-12-28,Was 20 until Oct 2026
+MSC,Container protection fee,CONTAINER,ANY,30,16,ALWAYS,BILLED,2026-07,2026-12-28,
+MSC,Manifest corrector,BL,ANY,125,16,IF_EVENT,BILLED,2025-01,2025-01-21,
+MSC,Invoice reissue,BL,ANY,75,16,IF_EVENT,BILLED,2025-12,2025-12-23,
+CMA CGM,"Documentation, destination",BL,ANY,50,0,ALWAYS,BILLED,2026-02,2026-11-23,Was 45 in 2025
+CMA CGM,Container inspection and survey,CONTAINER,ANY,90,0,ALWAYS,BILLED,2026-11,2026-11-23,"Was 85 until July 2026. The line's notice calls it a release fee per BL, but every invoice charges it per container"
+CMA CGM,Serenity premium container guarantee,CONTAINER,NOT_REEFER,39,0,ALWAYS,BILLED,2025-01,2026-11-23,
+CMA CGM,Serenity premium container guarantee,CONTAINER,REEFER,59,0,ALWAYS,NOTICE,2026-11,,
+CMA CGM,Local terminal recovery,CONTAINER,ANY,9,0,ALWAYS,BILLED,2026-11,2026-11-23,New in Nov 2026
+CMA CGM,"Empty handling, Veracruz only",CONTAINER,ANY,120,ASK,IF_PORT_VERACRUZ,NOTICE,2026-11,,
+CMA CGM,"Empty handling, Altamira only",CONTAINER,ANY,35,ASK,IF_PORT_ALTAMIRA,NOTICE,2026-11,,
+CMA CGM,Invoice amendment,BL,ANY,75,0,IF_EVENT,BILLED,2025-01,2026-08-07,
+CMA CGM,Late payment,BL,ANY,150,0,IF_EVENT,BILLED,2025-08,2026-12-09,Local charge invoices: 5 calendar days after issue
+Hapag-Lloyd,Cargo release fee,BL,ANY,60,0,ALWAYS,BILLED,2025-06,2026-09-10,
+Hapag-Lloyd,"Inspection fee, destination",CONTAINER,ANY,29,0,ALWAYS,BILLED,2025-03,2026-09-10,
+Hapag-Lloyd,"Equipment transfer, destination",CONTAINER,ANY,30,0,ALWAYS,BILLED,2025-03,2026-09-10,
+Hapag-Lloyd,Container Premium,CONTAINER,ANY,47,0,OPTIONAL,BILLED,2026-03,2026-03-18,Was 40 in 2025
+Hapag-Lloyd,Carrier security,CONTAINER,ANY,15,ASK,SOMETIMES,NOTICE,2026-08,,In the published list; not on our import invoices
+Hapag-Lloyd,Release amendment,BL,ANY,290,ASK,IF_EVENT,NOTICE,2026-08,,
+ONE,Container service charge,CONTAINER,ANY,45,0,ALWAYS,BILLED,2025-07,2025-07-18,
+ONE,Per-BL charge,BL,ANY,80,ASK,ALWAYS,OLD_LIST,2026-06,,Only in an internal list from June 2026. Confirm
+Evergreen,Release fee,BL,ANY,70,16,ALWAYS,BILLED,2026-01,2026-12-17,
+Evergreen,Cleaning fee,CONTAINER,ANY,40,16,ALWAYS,BILLED,2026-01,2026-12-17,
+Yang Ming,Release (revalidacion),BL,ANY,80,16,ALWAYS,BILLED,2025-08,2026-11-20,Billed in MXN at the day's rate
+Yang Ming,Container handling,CONTAINER,ANY,40,16,ALWAYS,BILLED,2025-08,2026-11-20,
+Yang Ming,Container cleaning,CONTAINER,ANY,40,16,ALWAYS,BILLED,2026-10-05,2026-11-20,
+PIL,Release (revalidacion),BL,ANY,80,16,ALWAYS,BILLED,2025-06,2025-11-21,Billed in MXN at the day's rate
+PIL,Container handling,CONTAINER,ANY,35,16,ALWAYS,BILLED,2025-06,2025-11-21,
+PIL,"Port security (ISD), collected on the BL",CONTAINER,ANY,45,ASK,ALWAYS,NOTICE,2025-11,,
+COSCO,Local charge,CONTAINER,ANY,50,ASK,ALWAYS,NOTICE,2026-12,,
+COSCO,Charges collected on the BL,BL,ANY,82,ASK,ALWAYS,NOTICE,2026-12,,Varies by shipment: 62 with 1 container and 106 with 3 in Jan 2026. Read it from the BL
+COSCO,"Late release, from business day 8",BL,ANY,42,ASK,IF_EVENT,NOTICE,2025-07,,
+COSCO,"Late release, from business day 15",BL,ANY,83,ASK,IF_EVENT,NOTICE,2025-07,,
+ZIM,Delivery order,BL,ANY,60,ASK,ALWAYS,BILLED,2026-05,2026-05-11,Whether per BL or per container is a guess; the total for 1 x 20 ft was 175
+ZIM,EDI,BL,ANY,30,ASK,ALWAYS,BILLED,2026-05,2026-05-11,Whether per BL or per container is a guess; the total for 1 x 20 ft was 175
+ZIM,Service,CONTAINER,ANY,30,ASK,ALWAYS,BILLED,2026-05,2026-05-11,Whether per BL or per container is a guess; the total for 1 x 20 ft was 175
+ZIM,Container insurance,CONTAINER,ANY,35,ASK,ALWAYS,BILLED,2026-05,2026-05-11,Whether per BL or per container is a guess; the total for 1 x 20 ft was 175
+ZIM,Import container management,CONTAINER,ANY,20,ASK,ALWAYS,BILLED,2026-05,2026-05-11,Whether per BL or per container is a guess; the total for 1 x 20 ft was 175
+Wan Hai,Release,BL,ANY,85,ASK,ALWAYS,NOTICE,2026-09,,
+Wan Hai,Container damage cover,CONTAINER,DRY,70,ASK,ALWAYS,NOTICE,2026-09,,
+Wan Hai,Container damage cover,CONTAINER,REEFER|OPEN_TOP,95,ASK,ALWAYS,NOTICE,2026-09,,
+Wan Hai,"ISPS, collected on the BL",CONTAINER,ANY,12,ASK,ALWAYS,NOTICE,2026-09,,
+T.S. Lines,Documentation,BL,ANY,60,ASK,ALWAYS,NOTICE,2026-10,,
+T.S. Lines,Release,BL,ANY,80,ASK,ALWAYS,NOTICE,2026-10,,
+T.S. Lines,Container protection,CONTAINER,NOT_REEFER,75,ASK,ALWAYS,NOTICE,2026-10,,
+T.S. Lines,"Container protection, 40 ft reefer",CONTAINER,REEFER,105,ASK,ALWAYS,NOTICE,2026-10,,
+T.S. Lines,Cleaning,CONTAINER,ANY,35,ASK,ALWAYS,NOTICE,2026-10,,
+T.S. Lines,"ISPS, collected on the BL",CONTAINER,ANY,12,ASK,ALWAYS,NOTICE,2026-01,,
+Emirates (ESL),Local charges,BL,ANY,78.97,16,ALWAYS,NOTICE,2026-06,,Notice states 91.60 with IVA
+Emirates (ESL),Handling,CONTAINER,ANY,25,16,ALWAYS,NOTICE,2026-06,,Notice states 29 with IVA
+Emirates (ESL),CPC,CONTAINER,ANY,55,ASK,ALWAYS,NOTICE,2026-06-16,,
+HMM,Per-BL charge,BL,ANY,70,ASK,ALWAYS,OLD_LIST,2026-06,,Internal list from June 2026. Confirm
+HMM,Per-container charge,CONTAINER,ANY,70,ASK,ALWAYS,OLD_LIST,2026-06,,Internal list from June 2026. Confirm

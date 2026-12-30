@@ -1,0 +1,76 @@
+terminal,group,charge,basis,rate_mxn,min_units,status,last_billed,when
+SSA,INSPECTION,"DESYCON requested by the broker, with moves",CONTAINER,14647.08,,BILLED,2026-10-02,Full unload and reload
+SSA,INSPECTION,DESYCON ordered by another authority,CONTAINER,12520.15,,CHECK,2025-12-08,Price of 2025; the broker version rose 17% since
+SSA,INSPECTION,Previo (visual) with moves,CONTAINER,8823.74,,CHECK,2026-01-08,Before the July 2026 increase
+SSA,INSPECTION,Previo in special area,CONTAINER,14526.82,,BILLED,2026-07-27,
+SSA,INSPECTION,Fumigation inspection,CONTAINER,20396.66,,BILLED,2026-07-24,
+SSA,INSPECTION,"Extra labour, first shift",PERSON_SHIFT,1488.91,,BILLED,2026-10-02,
+SSA,EXTRA,Electronic data validation,EVENT,988.11,,BILLED,2026-07-01,Data correction
+SSA,EXTRA,"Reefer connection, 40 ft",CONTAINER_DAY,2094.84,,CHECK,2025,One case; unit is probably days
+SSA,CLEANING,"Simple cleaning, dry",CONTAINER,679.0,,BILLED,2026-08-17,Depends on condition of the empty
+SSA,CLEANING,"Special cleaning, dry",CONTAINER,1314.0,,BILLED,2026-07-24,
+SSA,CLEANING,"Cleaning, 40 ft reefer",CONTAINER,1556.0,,BILLED,2025-09-27,
+OCUPA,INSPECTION,DESYCON,CONTAINER,7876.05,,BILLED,2026-11-25,Add one terminal move (next row)
+OCUPA,INSPECTION,Terminal move for inspection,CONTAINER,3730.68,,BILLED,2026-11-25,Billed with DESYCON and with previo
+OCUPA,INSPECTION,Previo ocular (visual),CONTAINER,4699.77,,BILLED,2026-08-27,Add one terminal move
+OCUPA,INSPECTION,Fumigation inspection,CONTAINER,18799.1,,BILLED,2026-08-26,
+OCUPA,INSPECTION,"Extra labour, first shift",PERSON_SHIFT,1491.99,,BILLED,2026-08-27,
+OCUPA,EXTRA,Sunday surcharge on vessel-to-yard,CONTAINER,4949.3,,BILLED,2026-12-01,Move done on a Sunday; equals the base move. Holidays the same per tariff
+OCUPA,EXTRA,Holiday surcharge on delivery,CONTAINER,3778.86,,TARIFF,,Delivery on a public holiday; equals the base delivery
+OCUPA,EXTRA,"Appointment changed, cancelled or missed",CONTAINER,3778.86,,TARIFF,2026-05-20,100% of the delivery rate; billed at 3615 before July 2026
+OCUPA,EXTRA,Electronic data validation,EVENT,1600.0,,BILLED,2026-08-28,Data correction
+OCUPA,EXTRA,Outside contractor entry,EVENT,2387.19,,BILLED,2026-08-26,
+OCUPA,EXTRA,Wrapping and material,EVENT,1606.2,,BILLED,2026-05-11,After inspection
+OCUPA,CLEANING,"Simple cleaning, dry",CONTAINER,679.0,,BILLED,2026-12-10,
+OCUPA,CLEANING,"Special cleaning, dry",CONTAINER,1314.0,,BILLED,2026-09-10,
+CONTECON,INSPECTION,DESYCON,CONTAINER,7730.78,,BILLED,2026-11-17,Same price for 20 and 40 ft; it was 7027.98 before July 2026
+CONTECON,INSPECTION,"DESYCON, difficult cargo",CONTAINER,10118.09,,TARIFF,,
+CONTECON,INSPECTION,"DESYCON, refrigerated or frozen",CONTAINER,14222.76,,TARIFF,,
+CONTECON,INSPECTION,Previo ocular (visual),CONTAINER,3746.12,,TARIFF,,Billed at 3405.56 before July 2026
+CONTECON,INSPECTION,DESYCON at the border inspection point (PIF),CONTAINER,11211.4,,CHECK,2025,Before the July 2026 increase
+CONTECON,INSPECTION,"Extra labour, first shift",PERSON_SHIFT,1578.07,,BILLED,2026-11-17,
+CONTECON,EXTRA,Express release,CONTAINER,4455.66,,TARIFF,,Billed at 4041.42 in 2025
+CONTECON,EXTRA,Outside contractor entry,CONTAINER,2961.98,,TARIFF,,
+CONTECON,EXTRA,Data change,EVENT,4334.44,,TARIFF,,
+TIMSA,INSPECTION,"Package A: DESYCON, all moves included",CONTAINER,14800.0,,TARIFF,,Replaces the standard charges it lists
+TIMSA,INSPECTION,"Package B: visual, all moves included",CONTAINER,11200.0,,TARIFF,,Replaces the standard charges it lists
+TIMSA,INSPECTION,"Package C: express visual on the truck, all moves included",CONTAINER,7850.0,,TARIFF,,Replaces the standard charges it lists
+TIMSA,EXTRA,Stacking surcharge,CONTAINER,3450.0,,BILLED,2026-06-04,Guide prints 3700
+TIMSA,EXTRA,Missed or cancelled appointment,CONTAINER,3900.0,,TARIFF,,
+TIMSA,EXTRA,Reefer connection,CONTAINER_DAY,2150.0,,TARIFF,,
+ATP,INSPECTION,DESYCON: unload line,TON,256.0,,BILLED,2026-10-02,"Billed twice: one unload line and one reload line, same rate and tonnes. Billed at actual tonnes, 10 to 20"
+ATP,INSPECTION,DESYCON: reload line,TON,256.0,,BILLED,2026-10-02,See the unload line
+ATP,INSPECTION,Express visual package,CONTAINER,5479.0,,BILLED,2026-09-01,Replaces the 4732 release package
+ATP,INSPECTION,Previo ocular (visual),CONTAINER,2306.0,,TARIFF,,Billed at 2176 in 2025
+ATP,INSPECTION,Partial physical review in module,CONTAINER,1050.0,,BILLED,2026-05-06,
+ATP,EXTRA,Yard labour,MAN_HOUR,153.0,,BILLED,2026-10-02,
+ATP,EXTRA,Reefer power,CONTAINER_DAY,1496.0,,CHECK,,Confirm the time unit
+IPM,INSPECTION,Previo ocular (visual),CONTAINER,3037.0,,TARIFF,,Billed at 2852 before the May 2026 registration
+IPM,INSPECTION,"DESYCON, unload and reload",TON,305.0,5,TARIFF,,Billed at 286 in 2025
+IPM,INSPECTION,Express visual package,CONTAINER,5220.0,,BILLED,2025-12-01,March 2025 package list
+IPM,EXTRA,"Yard labour, daytime",MAN_HOUR,132.0,,TARIFF,,Billed at 124 before
+IPM,EXTRA,Dangerous goods charge,CONTAINER,587.0,,TARIFF,,
+IPM,EXTRA,"Reefer connection, 20 ft",CONTAINER_DAY,1517.0,,TARIFF,,
+IPM,EXTRA,"Reefer connection, 40 ft",CONTAINER_DAY,1829.0,,TARIFF,,
+APM,INSPECTION,Move to inspection area and back,CONTAINER,2122.0,,TARIFF,,Add to any inspection below
+APM,INSPECTION,Previo ocular (visual),CONTAINER,1587.0,,TARIFF,,
+APM,INSPECTION,DESYCON,TON,418.0,9,TARIFF,,
+APM,INSPECTION,"Morelia package: vessel-to-yard, visual inspection and truck delivery",CONTAINER,10450.0,,TARIFF,,Dry containers only. Replaces those standard charges
+APM,EXTRA,"Reefer connection, 20 ft",CONTAINER_DAY,1729.0,,TARIFF,,
+APM,EXTRA,"Reefer connection, 40 ft",CONTAINER_DAY,1973.0,,TARIFF,,
+APM,EXTRA,"Express delivery, same day",CONTAINER,1809.0,,TARIFF,,On top of normal delivery; not for oversized
+LCT,INSPECTION,Package C-DESYCON with truck delivery,CONTAINER,17523.0,,BILLED,2026-10-02,Replaces the release package
+LCT,INSPECTION,"Package A: visual on the truck, with delivery",CONTAINER,6514.0,,CHECK,,2025 guide. Replaces the release package
+LCT,EXTRA,Extra gate clerk (portalonero),EVENT,1397.0,,BILLED,2026-10-02,
+LCT,EXTRA,Covered special area,EVENT,1357.0,,BILLED,2026-10-02,
+ICAVE,EXTRA,Extra gate clerk (portalonero),EVENT,1103.95,,BILLED,2026-09-15,
+ICAVE,EXTRA,Lashing material,EVENT,141.57,,BILLED,2026-09-15,Was 311.45 in January 2026; varies by material
+ICAVE,EXTRA,Forklift rental,EVENT,811.43,,BILLED,2026-09-15,
+ICAVE,EXTRA,"Reefer connection, 20 ft",CONTAINER_DAY,3293.0,,CHECK,,Undated tariff
+ICAVE,EXTRA,"Reefer connection, 40 ft",CONTAINER_DAY,3680.0,,CHECK,,Undated tariff
+DEPOT,CLEANING,"CIMA wash, normal",CONTAINER,600.0,,BILLED,2026,
+DEPOT,CLEANING,"CIMA wash, special",CONTAINER,1200.0,,BILLED,2026,
+DEPOT,CLEANING,"PTD wash, normal",CONTAINER,950.0,,BILLED,2026,
+DEPOT,CLEANING,"Impala wash, from",CONTAINER,1250.0,,BILLED,2026,Up to 1550
+DEPOT,CLEANING,ALMAN special wash,CONTAINER,1243.58,,BILLED,2026,
+DEPOT,CLEANING,Container Care ICAVE special wash,CONTAINER,1906.0,,BILLED,2026,

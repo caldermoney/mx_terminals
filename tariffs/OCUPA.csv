@@ -1,0 +1,93 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+390,CURRENT,THC_QUAY_YARD_TRANSFER,Traslado de costado de buque a patio de contenedores o viceversa,,,,,per container,,,,,4949.30,,2
+394,CURRENT,GATE_DELIVERY_RECEPTION,De patio de contenedores a vehículo de transporte terrestre o viceversa,,,,truck,per container,,,,,3778.86,,2
+395,CURRENT,GATE_DELIVERY_RECEPTION,"De patio de contenedores a vehículo de transporte terrestre/plataforma de acarreo o viceversa, para transferencia entre recintos fiscalizados",,,,truck,per container,,,,,3778.86,,2
+396,CURRENT,GATE_DELIVERY_RECEPTION,De patio de contenedores a góndola de ferrocarril o viceversa,,,,rail,per container,,,,,3993.65,,2
+398,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Entrega/ Recepción Express,,,,,per container,,,,,4000.00,,2
+399,CURRENT,LABOR_EQUIPMENT,"Para cargas no contenerizadas, utilizando la grúa móvil. Por TM o M3, lo que sea mayor (mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,2459.12,,2
+400,CURRENT,YARD_HANDLING_TRANSFER,Utilización del Mafi para movimiento de mercancía break bulk o sobredimensionada,,,,,per event/service,,,,,7000.00,,2
+401,CURRENT,YARD_HANDLING_TRANSFER,Uso del Mafi a partir del segundo día,,,,,per event/service,,,,,6000.00,,2
+403,CURRENT,GATE_DELIVERY_RECEPTION,"Carga no contenerizada por TM o M3, lo que sea mayor (Mínimo 9 TM o M3) hasta 35 TM",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,698.69,,2
+404,CURRENT,LABOR_EQUIPMENT,"Para cargas no contenerizadas, utilizando la grúa móvil o grúas de marco. Por TM o M3, lo que sea mayor (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,2459.12,,2
+405,CURRENT,LABOR_EQUIPMENT,Renta de grúa por hora con un mínimo de 4 horas,,,,,per hour,,,,,16838.60,,2
+406,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 1 al día 3,20,full,,,per container per calendar day or fraction,,1,3,day after free period,2453.93,,2
+407,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 4 al día 8,20,full,,,per container per calendar day or fraction,,4,8,day after free period,3376.20,,2
+408,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 9 en adelante,20,full,,,per container per calendar day or fraction,,9,,day after free period,3528.00,,2
+409,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 1 al día 3,40,full,,,per container per calendar day or fraction,,1,3,day after free period,2828.35,,2
+410,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 4 al día 8,40,full,,,per container per calendar day or fraction,,4,8,day after free period,4145.88,,2
+411,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 9 en adelante,40,full,,,per container per calendar day or fraction,,9,,day after free period,4549.51,,3
+412,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 1 al día 3,41+,full,,,per container per calendar day or fraction,,1,3,day after free period,3729.98,,3
+413,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 4 al día 8,41+,full,,,per container per calendar day or fraction,,4,8,day after free period,5211.16,,3
+414,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 9 en adelante,41+,full,,,per container per calendar day or fraction,,9,,day after free period,5443.31,,3
+415,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 1 al día 3,20,empty,,,per container per calendar day or fraction,,1,3,day after free period,505.48,,3
+416,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 4 al día 8,20,empty,,,per container per calendar day or fraction,,4,8,day after free period,538.17,,3
+417,CURRENT,STORAGE,Contenedor de hasta 20 pies - Del día 9 en adelante,20,empty,,,per container per calendar day or fraction,,9,,day after free period,579.49,,3
+418,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 1 al día 3,40,empty,,,per container per calendar day or fraction,,1,3,day after free period,581.30,,3
+419,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 4 al día 8,40,empty,,,per container per calendar day or fraction,,4,8,day after free period,613.99,,3
+420,CURRENT,STORAGE,Contenedor a partir de 21 hasta 40 pies - Del día 9 en adelante,40,empty,,,per container per calendar day or fraction,,9,,day after free period,655.31,,3
+421,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 1 al día 3,41+,empty,,,per container per calendar day or fraction,,1,3,day after free period,659.05,,3
+422,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 4 al día 8,41+,empty,,,per container per calendar day or fraction,,4,8,day after free period,691.74,,3
+423,CURRENT,STORAGE,Contenedor a partir de 41 pies en adelante - Del día 9 en adelante,41+,empty,,,per container per calendar day or fraction,,9,,day after free period,733.06,,3
+424,CURRENT,STORAGE,Carga suelta - Del día 1 al 15:,,,,,"per metric ton or m3 (or fraction), whichever is greater",9,1,15,day after free period,179.85,,3
+425,CURRENT,STORAGE,Carga suelta - Del día 16 al 45:,,,,,"per metric ton or m3 (or fraction), whichever is greater",9,16,45,day after free period,196.04,,3
+426,CURRENT,STORAGE,Carga suelta - Del día 46 en adelante,,,,,"per metric ton or m3 (or fraction), whichever is greater",9,46,,day after free period,213.68,,3
+427,CURRENT,DOCUMENTATION_ADMIN,Servicio de administración y control de contenedores llenos,,full,,,per container,,,,,2865.51,,3
+428,CURRENT,DOCUMENTATION_ADMIN,"Servicio de administración y control de carga no contenerizada por cada TM, M3, o fracción, lo que sea mayor (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,135.16,,3
+429,CURRENT,DOCUMENTATION_ADMIN,Monitoreo de contenedores,,,,,per container,,,,,97.00,,3
+430,CURRENT,DOCUMENTATION_ADMIN,"Monitoreo para carga suelta por cada TM, M3, o fracción, lo que sea mayor (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,21.57,,3
+431,CURRENT,TRUCK_OVERNIGHT,Servicio de pernoctaje de camión sencillo o camioneta para carga suelta,,,,,per truck per night,,,,,1894.57,,3
+432,CURRENT,TRUCK_OVERNIGHT,"Servicio de pernoctaje de camión doble, camioneta de carga suelta de grandes dimensiones o low boy",,,,,per truck per night,,,,,3178.20,,4
+433,CURRENT,STUFFING_UNSTUFFING,Maniobra de contenedor al almacén o viceversa por partida y por TM o M3 (Mínimo 9 TM o M3) lo que sea mayor. No incluye desplazamientos,,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,260.20,,4
+434,CURRENT,STUFFING_UNSTUFFING,Desconsolidación y consolidación,,,,,per container,,,,,7876.05,,4
+435,CURRENT,STUFFING_UNSTUFFING,Traspaleo de contenedor a contenedor,,,,,per container,,,,,9551.06,,4
+436,CURRENT,INSPECTION_PREVIO,Traslado del contenedor al área de inspección indicada por la Aduana o autoridades,,,,,per container,,,,,13438.22,,4
+437,CURRENT,INSPECTION_PREVIO,Previo Ocular,,,,,per container,,,,,4699.77,,4
+438,CURRENT,INSPECTION_PREVIO,Previo en Ruta,,,,,per container,,,,,2805.20,,4
+439,CURRENT,INSPECTION_PREVIO,Previo para Fumigación,,,,,per container,,,,,9399.55,,4
+440,CURRENT,YARD_HANDLING_TRANSFER,Uso de Rack,,,,,per container,,,,,5000.00,,4
+441,CURRENT,INSPECTION_PREVIO,"Inspección de mercancía por cada TM, M3, o fracción, lo que sea mayor (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,698.69,,4
+442,CURRENT,WEIGHING_VGM,"Pesaje de carga suelta solicitado antes del ingreso a Terminal hasta 4 TM por bulto, por partida según corresponda",,,,,per event/service,,,,,427.41,,4
+443,CURRENT,WEIGHING_VGM,"Pesaje de carga suelta después del ingreso a Terminal hasta 4 TM por bulto, por partida según corresponda",,,,,per event/service,,,,,1278.98,,4
+444,CURRENT,CARGO_CONDITIONING_PACKAGING,"Mano de obra para los servicios de desflejado, despaletizado o retiro de emplaye",,,,,per event/service,,,,,1707.51,,4
+445,CURRENT,CARGO_CONDITIONING_PACKAGING,Mano de obra y material para el servicio flejado o emplayado,,,,,per event/service,,,,,1606.20,,4
+446,CURRENT,CARGO_CONDITIONING_PACKAGING,"Mano de obra para los servicios de desflejado, despaletizado o retiro de emplaye y la mano de obra y material para el servicio flejado o emplayado",,,,,per event/service,,,,,3446.33,,4
+447,CURRENT,CARGO_CONDITIONING_PACKAGING,Mano de obra y material para cambio de pallet,,,,,per event/service,,,,,4103.13,,4
+448,CURRENT,REEFER,Contenedor hasta 20 pies,20,,,,per container per calendar day or fraction,,,,,2108.78,,4
+449,CURRENT,REEFER,Contenedor a partir de 21 pies,40/45,,,,per container per calendar day or fraction,,,,,2269.19,,4
+450,CURRENT,DOCUMENTATION_ADMIN,Cambio de información de contenedor,,,,,per container,,,,,3518.10,,4
+451,CURRENT,YARD_HANDLING_TRANSFER,Reacomodo de contenedor en el patio,,,,,per container,,,,,1865.34,,4
+452,CURRENT,YARD_HANDLING_TRANSFER,Desplazamiento de contenedor en el patio,,,,,per container,,,,,1865.34,,4
+453,CURRENT,DOCUMENTATION_ADMIN,"Cambio de información de la carga no contenerizada por partida y por TM o M3, o fracción (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,4
+454,CURRENT,YARD_HANDLING_TRANSFER,"Reacomodo de la carga no contenerizada por partida y por TM o M3, o fracción (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,5
+455,CURRENT,YARD_HANDLING_TRANSFER,"Desplazamiento de la carga no contenerizada por partida y por TM o M3, o fracción (Mínimo 9 TM o M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,5
+456,CURRENT,WEIGHING_VGM,Pesaje de contenedor (solicitado antes del ingreso por camión a las instalaciones Terminal Multipropósito (OCUPA)),,,,,per container,,,,,1437.36,,5
+457,CURRENT,WEIGHING_VGM,Pesaje de contenedor (solicitado antes del ingreso por tren a las instalaciones Terminal Multipropósito (OCUPA)),,,,,per container,,,,,3302.70,,5
+458,CURRENT,WEIGHING_VGM,"Pesaje de contenedor (solicitado después del ingreso del contenedor por camión, tren o buque a las instalaciones de Terminal Multipropósito (OCUPA)",,,,,per container,,,,,5168.05,,5
+459,CURRENT,YARD_HANDLING_TRANSFER,Abatir Flat Rack,,,,,per container,,,,,2797.33,,5
+460,CURRENT,YARD_HANDLING_TRANSFER,Armado de atado de contenedor Flat Rack,,,,,per container,,,,,4027.66,,5
+461,CURRENT,SEALS_LABELS_REPAIRS,"Colocación de etiqueta de carga peligrosa, incluyendo etiqueta",,,hazardous,,per event/service,,,,,280.39,,5
+462,CURRENT,SEALS_LABELS_REPAIRS,Colocación o retiro de etiqueta de carga peligrosa por etiqueta,,,hazardous,,per label,,,,,160.87,,5
+463,CURRENT,SEALS_LABELS_REPAIRS,Soldar o desoldar placa de acero a la puerta del contenedor,,,,,per container,,,,,441.79,,5
+464,CURRENT,CLEANING,"Retirar clavos, tornillos y/o basura, barredura del contenedor",,,,,per container,,,,,594.06,,5
+465,CURRENT,SEALS_LABELS_REPAIRS,"Toma de fotografías a sellos, contenedores o mercancía. Incluye el envío por correo electrónico por contenedor o partida, según corresponda",,,,,per container,,,,,716.72,,5
+466,CURRENT,SEALS_LABELS_REPAIRS,Colocación de parche metálico 100 x 30 cm,,,,,per event/service,,,,,1776.51,,5
+467,CURRENT,INSPECTION_PREVIO,Uso de tina por día para atención a derrames,,,,,per day,,,,,10591.86,,5
+468,CURRENT,LABOR_EQUIPMENT,Ingreso de proveedores externos,,,,,per event/service,,,,,2387.19,,5
+469,CURRENT,CARGO_CONDITIONING_PACKAGING,"Destrucción de embalajes, sobrantes por cambio de cartón, plástico, papel etc., por evento",,,,,per event/service,,,,,3219.71,,5
+470,CURRENT,GATE_DELIVERY_RECEPTION,"Uso de tractoplana para transferencia/traslado de contenedores de Terminal Multipropósito (OCUPA) a otro recinto o viceversa - Utilizando equipo de transporte del prestador de servicio, por contenedor. No incluye el evento de entrega/recepción",,,,,per container,,,,,1426.40,,5
+471,CURRENT,SEALS_LABELS_REPAIRS,"Etiquetado de mercancías, por etiqueta",,,,,per label,,,,,11.00,,5
+472,CURRENT,SEALS_LABELS_REPAIRS,Sello de seguridad - Sello de alta seguridad a contenedores llenos,,full,,,per container,,,,,237.81,,5
+473,CURRENT,SEALS_LABELS_REPAIRS,Sello de seguridad - Sello de plástico para contenedores vacíos,,empty,,,per container,,,,,80.13,,5
+474,CURRENT,LABOR_EQUIPMENT,Personal adicional - Primer turno: de 08:00 a 16:00 hrs,,,,,per shift,,,,,1491.99,,5
+475,CURRENT,LABOR_EQUIPMENT,Personal adicional - Segundo turno: de 16:00 a 24:00 hrs,,,,,per shift,,,,,1728.65,,5
+476,CURRENT,LABOR_EQUIPMENT,Personal adicional - Tercer turno: de 24:00 a 08:00 hrs,,,,,per shift,,,,,1862.42,,5
+477,CURRENT,DOCUMENTATION_ADMIN,Facturación - Mes en curso,,,,,per invoice,,,,,1130.56,,6
+478,CURRENT,DOCUMENTATION_ADMIN,Facturación - Diferente mes,,,,,per invoice,,,,,1619.90,,6
+479,CURRENT,DOCUMENTATION_ADMIN,Impresión o envío electrónico de documentos,,,,,per event/service,,,,,489.00,,6
+480,CURRENT,SURCHARGE_PENALTY_SCHEDULING,"Cargos por no iniciación, interrupción o suspensión de maniobras imputables al usuario - Primer turno: de 08:00 a 16:00 hrs",,,,,per shift,,,,,3198.78,,6
+481,CURRENT,SURCHARGE_PENALTY_SCHEDULING,"Cargos por no iniciación, interrupción o suspensión de maniobras imputables al usuario - Segundo turno: de 16:00 a 24:00 hrs",,,,,per shift,,,,,3776.28,,6
+482,CURRENT,SURCHARGE_PENALTY_SCHEDULING,"Cargos por no iniciación, interrupción o suspensión de maniobras imputables al usuario - Tercer turno: de 24:00 a 08:00 hrs",,,,,per shift,,,,,4355.07,,6
+483,CURRENT,DOCUMENTATION_ADMIN,Control electrónico y documental de la inf. del contenedor,,,,,per container,,,,,950.00,,6
+484,CURRENT,SURCHARGE_PENALTY_SCHEDULING,Cargo por incidencia operativa,,,,,per event/service,,,,,4070.01,,6
+485,CURRENT,DOCUMENTATION_ADMIN,Cargo administrativo,,,,,per event/service,,,,,595.00,,6
+486,CURRENT,DOCUMENTATION_ADMIN,Control electrónico y documental de la inf. de la carga suelta,,,,,per event/service,,,,,599.50,,6

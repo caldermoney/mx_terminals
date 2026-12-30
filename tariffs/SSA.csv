@@ -1,0 +1,76 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+126,CHECK,YARD_HANDLING_TRANSFER,Rehandle of containers in the same work line bay/bay,,,,,per container,,,,,2442.17,,2
+127,CHECK,YARD_HANDLING_TRANSFER,Rehandle of containers in a different work line bay/dock/bay,,,,,per container,,,,,6525.60,,2
+129,CHECK,GATE_DELIVERY_RECEPTION,"From container yard to land transport vehicle or viceversa, for intra terminal transfers",,,,truck,per container,,,,,3935.22,,2
+130,CHECK,GATE_DELIVERY_RECEPTION,From container yard to rail or vice versa,,,,rail,per container,,,,,3689.05,,2
+132,CHECK,SURCHARGE_PENALTY_SCHEDULING,Express delivery/reception,,,,,per container,,,,,4000.00,,2
+134,CHECK,YARD_HANDLING_TRANSFER,Use of Mafi for break bulk cargo or OOG,,,,,per event/service,,,,,7481.38,,2
+135,CHECK,YARD_HANDLING_TRANSFER,Use of Mafi as from the second day,,,,,per event/service,,,,,6775.59,,2
+139,CHECK,LABOR_EQUIPMENT,"Crane rental, per hour, with a minimum of 4 hours",,,,,per hour,4,,,,18392.07,,2
+149,CHECK,STORAGE,Containers up to 20 feet - From day 1 to 3,20,empty,,,per container per calendar day or fraction,,1,3,day after free period,329.65,,2
+150,CHECK,STORAGE,Containers up to 20 feet - From day 04 to 8,20,empty,,,per container per calendar day or fraction,,4,8,day after free period,329.65,,3
+151,CHECK,STORAGE,Containers up to 20 feet - From day 9 and more,20,empty,,,per container per calendar day or fraction,,9,,day after free period,329.65,,3
+152,CHECK,STORAGE,Containers beginning at 20 feet and up to 40 feet - From day 1 to 3,40,empty,,,per container per calendar day or fraction,,1,3,day after free period,374.58,,3
+153,CHECK,STORAGE,Containers beginning at 20 feet and up to 40 feet - From day 04 to 8,40,empty,,,per container per calendar day or fraction,,4,8,day after free period,374.58,,3
+154,CHECK,STORAGE,Containers beginning at 20 feet and up to 40 feet - From day 9 and more,40,empty,,,per container per calendar day or fraction,,9,,day after free period,374.58,,3
+155,CHECK,STORAGE,Containers up to 41 feet - From day 1 to 3,41+,empty,,,per container per calendar day or fraction,,1,3,day after free period,503.75,,3
+156,CHECK,STORAGE,Containers up to 41 feet - From day 04 to 8,41+,empty,,,per container per calendar day or fraction,,4,8,day after free period,503.75,,3
+157,CHECK,STORAGE,Containers up to 41 feet - From day 9 and more,41+,empty,,,per container per calendar day or fraction,,9,,day after free period,503.75,,3
+161,CHECK,DOCUMENTATION_ADMIN,Container monitoring,,,,,per container,,,,,97.05,,3
+162,CHECK,DOCUMENTATION_ADMIN,"Break Bulk/LCL cargo monitoring per MT or M3 or fraction, whichever is higher (with a minimum of 9 MT or M3)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,21.57,,3
+163,CHECK,TRUCK_OVERNIGHT,Overnight stay for a single truck,,,,,per truck per night,,,,,1923.98,,3
+164,CHECK,TRUCK_OVERNIGHT,"Overnight stay for large truck, double trailer or low boy",,,,,per truck per night,,,,,3100.29,,3
+165,CHECK,STUFFING_UNSTUFFING,"Moving cargo from the container to the warehouse or vice versa. Per MT or M3 (with a minimum of 9 MT or M3), whichever is higher (does not include container movements)",,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,286.29,,3
+166,CHECK,INSPECTION_PREVIO,Unstuff and stuff cargo from the container for inspection,,,,,per container,,,,,6813.69,,3
+167,CHECK,STUFFING_UNSTUFFING,Transferring cargo from the container to a truck or viceversa,,,,,per container,,,,,6813.69,,3
+168,CHECK,STUFFING_UNSTUFFING,Transferring cargo from one container to another container,,,,,per container,,,,,8290.40,,3
+169,CHECK,INSPECTION_PREVIO,Drayage of container to inspection area determined by authorities,,,,,per container,,,,,13603.99,,3
+170,CHECK,INSPECTION_PREVIO,Ocular Inspection,,,,,per container,,,,,3117.28,,3
+171,CHECK,INSPECTION_PREVIO,On-Route Inspection,,,,,per container,,,,,2755.68,,3
+172,CHECK,INSPECTION_PREVIO,Ocular inspection for fumigation,,,,,per container,,,,,5789.42,,3
+173,CHECK,YARD_HANDLING_TRANSFER,Use of rack,,,,,per container,,,,,5316.27,,3
+175,CHECK,WEIGHING_VGM,Weighing of LCL cargo requested before entering the Terminal. Up to 4 MT per package,,,,,per event/service,,,,,427.41,,3
+176,CHECK,WEIGHING_VGM,Weighing of LCL cargo requested after entering the Terminal. Up to 4 MT per package,,,,,per event/service,,,,,1278.90,,3
+177,CHECK,CARGO_CONDITIONING_PACKAGING,"Labor for the services of deflection, depalletizing or plastic film removal",,,,,per event/service,,,,,1577.27,,3
+178,CHECK,CARGO_CONDITIONING_PACKAGING,Labor and material for strapping and placement of plastic film,,,,,per event/service,,,,,1606.20,,3
+179,CHECK,CARGO_CONDITIONING_PACKAGING,"Labor for the services of deflection, depalletizing or plastic film removal and labor and material for deflection or plastic film placement",,,,,per event/service,,,,,3183.48,,3
+180,CHECK,CARGO_CONDITIONING_PACKAGING,Labor and material for pallet change,,,,,per event/service,,,,,4103.13,,3
+181,CHECK,REEFER,Containers up to 20 feet,20,,,,per container per calendar day or fraction,,,,,1939.37,,3
+182,CHECK,REEFER,Containers beginning at 20 feet,40/45,,,,per container per calendar day or fraction,,,,,2094.84,,3
+183,CHECK,DOCUMENTATION_ADMIN,Change of information for containers,,,,,per container,,,,,2907.36,,4
+184,CHECK,YARD_HANDLING_TRANSFER,Yard rehandle for containers,,,,,per container,,,,,2658.14,,4
+185,CHECK,YARD_HANDLING_TRANSFER,Drayage of containers in the yard,,,,,per container,,,,,2853.23,,4
+186,CHECK,DOCUMENTATION_ADMIN,Change of information for Break bulk/LCL cargo per package and per MT and M3 or fraction (with a minimum of 9 MT or M3),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,4
+187,CHECK,YARD_HANDLING_TRANSFER,Rehandling Break bulk/LCL cargo per package and per MT and M3 or fraction (with a minimum of 9 MT or M3),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,4
+188,CHECK,YARD_HANDLING_TRANSFER,Drayage of of Break bulk/LCL cargo per package and per MT and M3 or fraction (with a minimum of 9 MT or M3),,,,,"per metric ton or m3 (or fraction), whichever is greater",9,,,,389.04,,4
+189,CHECK,WEIGHING_VGM,Weighing of a container (requested before entering SSA installations by truck),,,,,per container,,,,,1329.06,,4
+190,CHECK,WEIGHING_VGM,Weighing of a container (requested before entering SSA installations by rail),,,,rail,per container,,,,,6645.35,,4
+191,CHECK,WEIGHING_VGM,"Weighing of a container (requested after entering SSA installations by truck, rail or vessel)",,,,rail,per container,,,,,7974.41,,4
+192,CHECK,YARD_HANDLING_TRANSFER,Collapsing flat rack,,,,,per container,,,,,2566.36,,4
+193,CHECK,YARD_HANDLING_TRANSFER,Bundle flat racks,,,,,per container,,,,,3695.10,,4
+194,CHECK,SEALS_LABELS_REPAIRS,Adding or removing dangerous cargo label. Includes label (cost per label),,,hazardous,,per label,,,,,304.48,,4
+195,CHECK,SEALS_LABELS_REPAIRS,"Adding or removing dangerous cargo label, cost per label (labor)",,,hazardous,,per label,,,,,147.59,,4
+196,CHECK,OTHER,Welding or removing steel plaque from container door,,,,,per container,,,,,405.31,,4
+197,CHECK,CLEANING,"Removing nails, screws and/or trash from the container, sweeping of contaienr",,,,,per container,,,,,545.01,,4
+198,CHECK,GATE_DELIVERY_RECEPTION,"Taking of photography of seals, containers and/or cargo. Includes email delivery (does not include container movement)",,,,,per container,,,,,657.54,,4
+199,CHECK,SEALS_LABELS_REPAIRS,Metallic patch placement 100 x 30 cm minimum charge (does not Include container movement),,,,,per container,,,,,1629.83,,4
+200,CHECK,YARD_HANDLING_TRANSFER,Local tracking service,,,,,per event/service,,,,,2046.38,,4
+201,CHECK,YARD_HANDLING_TRANSFER,Direct last mile tracking service,,,,,per event/service,,,,,2046.38,,4
+202,CHECK,YARD_HANDLING_TRANSFER,Direct last mile and local tracking service,,,,,per event/service,,,,,2631.05,,4
+203,CHECK,OTHER,"Use of tub for spill care, cost per day",,,,,per day,,,,,10529.10,,4
+204,CHECK,OTHER,Entry to external suppliers,,,,,per event/service,,,,,2658.14,,4
+205,CHECK,OTHER,Electronic validation of LCL cargo data,,,,,per event/service,,,,,988.11,,4
+206,CHECK,CARGO_CONDITIONING_PACKAGING,"Destruction of packaging, leftovers due to change of cardboard, plastic, paper, etc., per event",,,,,per event/service,,,,,2948.37,,4
+207,CHECK,GATE_DELIVERY_RECEPTION,"USE OF EQUIPMENT FOR CONTAINER TRANSFERS FROM SSA MEXICO TO OTHER TERMINALS OR VICEVERSA - Using SSAM transportation equipment of the service provider, cost per container (does not include the delivery/reception cost)",,,,,per container,,,,,1456.52,,4
+208,CHECK,SEALS_LABELS_REPAIRS,"LABELING OF MERCHANDISE, COST PER LABEL",,,,,per label,,,,,10.95,,4
+209,CHECK,SEALS_LABELS_REPAIRS,SECURITY SEAL - High security seal for full containers,,full,,,per container,,,,,219.67,,4
+210,CHECK,SEALS_LABELS_REPAIRS,SECURITY SEAL - Plastic seal for empty containers,,empty,,,per container,,,,,74.02,,4
+211,CHECK,LABOR_EQUIPMENT,EXTRA LABOR - 1st shift,,,,,per shift,,,,,1261.79,,4
+212,CHECK,LABOR_EQUIPMENT,EXTRA LABOR - 2nd Shift,,,,,per shift,,,,,1493.08,,4
+213,CHECK,LABOR_EQUIPMENT,EXTRA LABOR - 3rd shift,,,,,per shift,,,,,1577.27,,4
+214,CHECK,DOCUMENTATION_ADMIN,RE-INVOICING - Same month,,,,,per invoice,,,,,1227.83,,4
+215,CHECK,DOCUMENTATION_ADMIN,RE-INVOICING - Different month,,,,,per invoice,,,,,1587.18,,4
+216,CHECK,DOCUMENTATION_ADMIN,PRINTING OR SENDING ELECTRONIC DOCUMENTATION,,,,,per event/service,,,,,451.71,,5
+217,CHECK,SURCHARGE_PENALTY_SCHEDULING,DETENTIONS AND STAND BY - 2nd Shift from 16:00 to 24:00 hours,,,,,per shift,,,,,6626.20,,5
+218,CHECK,SURCHARGE_PENALTY_SCHEDULING,DETENTIONS AND STAND BY - 3rd shift from 24:00 hours to 08:00 hours,,,,,per shift,,,,,8176.78,,5
+224,CHECK,OTHER,ELECTRONIC AND DOCUMENTARY CONTROLS - ELECTRONIC AND DOCUMENTARY CONTROLS ARE NOT INCLUDED IN THE OFFICIAL TARIFF,,,,,per event/service,,,,,757.55,,5

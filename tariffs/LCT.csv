@@ -1,0 +1,89 @@
+id,use,category,service,size_ft,full_or_empty,cargo,truck_or_rail,unit,min_units,tier_from,tier_to,tier_unit,rate_mxn,conditions,source_page
+800,CHECK,PACKAGE,Servicio integrado A: Acarreo costado de buque a patio + inspección ocular sobre plataforma + carga a transporte (camión),,,,truck,per container,,,,,6514.00,,1
+801,CHECK,PACKAGE,Servicio integrado B-Ocular: Acarreo costado de buque a patio + acarreo para desconsolidación/consolidación + previo ocular + carga/descarga a transporte (camión),,,,truck,per container,,,,,8941.00,,1
+802,CHECK,PACKAGE,Servicio integrado B-Ocular (FFCC): idem con carga/descarga a ferrocarril,,,,rail,per container,,,,,10189.00,,1
+803,CHECK,PACKAGE,Servicio integrado C-Desycon: Acarreo costado de buque a patio + acarreo para desconsolidación/consolidación + previo Desycon + carga/descarga a transporte (camión),,,,truck,per container,,,,,14159.00,,1
+804,CHECK,PACKAGE,Servicio integrado C-Desycon (FFCC),,,,rail,per container,,,,,14571.00,,1
+805,CHECK,PACKAGE,Servicio integrado C-Desycon Saquería (camión),,,bagged cargo (saquería),truck,per container,,,,,18211.00,,1
+806,CHECK,PACKAGE,Servicio integrado C-Desycon Saquería (FFCC),,,bagged cargo (saquería),rail,per container,,,,,18623.00,,1
+807,CHECK,PACKAGE,Servicio integrado D-Desycon: solo acarreo para desconsolidación/consolidación + previo Desycon (sin acarreo de buque ni carga a transporte),,,,,per container,,,,,8950.00,,1
+808,CHECK,PACKAGE,Servicio integrado D-Desycon Saquería: solo acarreo + previo Desycon saquería,,,bagged cargo (saquería),,per container,,,,,13163.00,,1
+809,CHECK,PACKAGE,Servicio integrado D-Desycon AD: acarreo + Desycon solicitado por autoridad aduanera (posicionamiento),,,,,per container,,,,,7160.00,,1
+810,CHECK,PACKAGE,"Servicio integrado E: Acarreo costado de buque a patio + carga/descarga a transporte, sin inspección (camión)",,,,truck,per container,,,,,6514.00,,1
+811,CHECK,PACKAGE,"Servicio integrado E: Acarreo costado de buque a patio + carga/descarga a transporte, sin inspección (FFCC)",,,,rail,per container,,,,,6926.00,,1
+812,CHECK,PACKAGE,"Complemento Bajo techo para servicios integrados B, C, D",,,,,per container,,,,,1186.00,"Add-on to integrated services B-Ocular, C and D variants; N/A for A and E.",1
+813,CHECK,PACKAGE,"Complemento Área exclusiva (SADER) para servicios integrados B, C, D",,,,,per container,,,,,813.00,"Add-on to integrated services B-Ocular, C and D variants; N/A for A and E.",1
+814,CHECK,PACKAGE,Diferencial por pesaje agregado a servicio integrado (excepto A),,,,,per container,,,,,937.00,Added to invoice when weighing service is performed with an integrated service; included in service A.,1
+815,CHECK,PACKAGE,Servicio de reconocimiento: acarreo a área de reconocimiento + carga en patio + descarga en patio,,,,,per container,,,,,5603.00,Applies to import and export.,1
+816,CHECK,PACKAGE,G - Desconsolidación total directa a transporte: acarreo costado de buque a patio + acarreo de contenedor para desconsolidación + movimiento de contenedor vacío a patio (sin maniobra de desconsolidación),,empty,,,per container,,,,,7066.00,"Plus $573.00 per ton per consecutivo (whichever greater, minimum 9 ton) for loading/unloading loose cargo to/from transport / direct deconsolidation.",2
+817,CHECK,PACKAGE,G - Desconsolidación total a almacén CFS / Consolidación total desde almacén CFS / Consolidación directa de camión a contenedor - mercancía NORMAL,,,,truck,per container,,,,,12943.00,"Includes haulage vessel-yard, haulage for deconsolidation, empty move to yard and deconsolidation/consolidation. Only one service per integrated service G, per event.",2
+818,CHECK,PACKAGE,G - Desconsolidación total a almacén CFS / Consolidación total desde almacén CFS / Consolidación directa de camión a contenedor - mercancía en SACOS,,,bagged cargo (sacos),truck,per container,,,,,17135.00,"Includes haulage vessel-yard, haulage for deconsolidation, empty move to yard and deconsolidation/consolidation. Only one service per integrated service G, per event.",2
+819,CHECK,PACKAGE,Carga/descarga de mercancía suelta de/a transporte - desconsolidación/consolidación directa de/a transporte (complemento de G directa),,,,,per ton per consecutivo (whichever is greater),9,,,,573.00,,2
+820,CHECK,PACKAGE,H-Reefer: acarreo costado de buque a patio + acarreo para desconsolidación/consolidación + DesyCon refrigerado + carga/descarga a transporte,,,reefer,,per container,,,,,15292.00,,2
+821,CHECK,PACKAGE,I-Reefer: acarreo para desconsolidación/consolidación + DesyCon refrigerado (sin acarreo de buque ni carga a transporte),,,reefer,,per container,,,,,9756.00,,2
+824,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Programación Básica (boleta activa, liberación concluida)",,,,truck,per container,,,,,0.00,No extra cost. Includes free cancellation same day as scheduling only.,3
+825,CHECK,SURCHARGE_PENALTY_SCHEDULING,Programación Clásica (boleta activa) - adicional,,,,truck,per container,,,,,595.00,Adds cancellation on day of service and no-show coverage.,3
+826,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Programación Flex (boleta inactiva, sin proceso de liberación) - adicional",,,,truck,per container,,,,,1000.00,Scheduling without release process; same-day-of-service cancellation and no-show NOT covered.,3
+827,CHECK,SURCHARGE_PENALTY_SCHEDULING,Programación Super Flex (boleta inactiva) - adicional,,,,truck,per container,,,,,1595.00,Scheduling without release process; includes cancellation on day of service and no-show coverage.,3
+828,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Cancelación de maniobra de carga de CNTR a SPF, por contenedor por evento (fuera del horario de cancelación sin costo)",,,,truck,per container per event,,,,,1012.00,,4
+829,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Servicio no realizado de maniobra de carga de CNTR a SPF (no show), por contenedor por evento",,,,truck,per container per event,,,,,2598.00,,4
+830,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Programación ascenso, por contenedor, por evento",,,,truck,per container per event,,,,,714.00,"Complementary to Básica or Flex; with Ascenso, cancellation and no-show have no additional cost.",4
+831,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Programación para carga urgente a SPF, por contenedor, por evento (no incluye la maniobra de entrega a camión)",,,,truck,per container per event,,,,,2598.00,,4
+832,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Programación para carga urgente a SPF mercancía suelta, por consecutivo, por evento (no incluye la maniobra de entrega a camión)",,,,truck,per consecutivo per event,,,,,2598.00,,4
+833,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Recargo por cambio de fecha en la maniobra de carga a SPF, por contenedor, por evento (no incluye entrega a camión); aplica también al adelantar cita SPF",,,,truck,per container per event,,,,,2598.00,,4
+834,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Recargo por maniobra de carga a SPF fuera del horario registro asignado, por contenedor, por evento",,,,truck,per container per event,,,,,2598.00,,4
+835,CHECK,SURCHARGE_PENALTY_SCHEDULING,"Recargo por estiba para realización de carga a camión fuera de horario, por contenedor, por evento",,,,truck,per container per event,,,,,1500.00,,4
+836,CHECK,INSPECTION_PREVIO,Programación y realización del servicio previo ocular y/o desycon en el mismo día (no incluye el servicio previo),,,,,per container,,,,,1909.00,,4
+837,CHECK,INSPECTION_PREVIO,Programación flexible de servicio previo ocular y/o desycon (no incluye el servicio previo),,,,,per container,,,,,924.00,,4
+838,CHECK,GATE_DELIVERY_RECEPTION,Posicionamiento de contenedor en estiba baja en góndola de ferrocarril,,,,rail,per container,,,,,2145.00,,4
+839,CHECK,INSPECTION_PREVIO,Área especial Zona Premium (VIP) (no incluye el servicio previo),,,,,per container,,,,,1587.00,,4
+840,CHECK,INSPECTION_PREVIO,"Posicionamiento de contenedor en área estratégica para su inspección (por contenedor, por evento)",,,,,per container,,,,,798.00,,4
+841,CHECK,THC_QUAY_YARD_TRANSFER,Acarreo de costado de muelle a patio de contenedores o viceversa,,,,,per container,,,,,3967.00,,5
+842,CHECK,GATE_DELIVERY_RECEPTION,Carga a camión de contenedor lleno (SPF) / Descarga de camión de contenedor lleno (SPF),,full,,truck,per container,,,,,3265.00,,5
+843,CHECK,GATE_DELIVERY_RECEPTION,Carga a góndola de ferrocarril de contenedor lleno / Descarga de góndola de ferrocarril de contenedor lleno (FFCC),,full,,rail,per container,,,,,3824.00,,5
+844,CHECK,GATE_DELIVERY_RECEPTION,Carga a camión de contenedor vacío (SPF) / Descarga de camión de contenedor vacío (SPF),,empty,,truck,per container,,,,,2233.00,,5
+845,CHECK,GATE_DELIVERY_RECEPTION,Carga a góndola de ferrocarril de contenedor vacío / Descarga de góndola de ferrocarril de contenedor vacío (FFCC),,empty,,rail,per container,,,,,3165.00,,5
+846,CHECK,INSPECTION_PREVIO,"Acarreo de mercancía (contenedor) para su inspección ocular por AA, Autoridad o Línea Naviera",,,,,per container,,,,,3472.00,,5
+847,CHECK,STUFFING_UNSTUFFING,"Acarreo de contenedor para su desconsolidación/consolidación solicitado por AA, autoridad o Línea Naviera",,,,,per container,,,,,1847.00,,5
+848,CHECK,YARD_HANDLING_TRANSFER,"Área especial bajo techo (por contenedor, por día)",,,,,per container per day,,,,,1186.00,,5
+849,CHECK,INSPECTION_PREVIO,Servicios de inspección a la carga no realizados (servicio no realizado),,,,,per container,,,,,2211.00,,5
+850,CHECK,YARD_HANDLING_TRANSFER,"Acarreo de carga suelta (por tonelada o fracción, cobro mínimo 9 ton)",,,,,per ton or fraction,9,,,,476.00,,5
+851,CHECK,STUFFING_UNSTUFFING,"Carga de mercancía suelta de cobertizo a camión SPF / Descarga de mercancía suelta de camión SPF a cobertizo o desconsolidación directa a camión (por tonelada o fracción, mínimo 9 ton por consecutivo)",,,,,per ton or fraction,9,,,,573.00,Loose-cargo maneuver charged per ton.,5
+852,CHECK,INSPECTION_PREVIO,"Posicionamiento de mercancía suelta a disposición de Agente Aduanal, Autoridad o Línea Naviera para su inspección (por tonelada o fracción, mínimo 9 ton, por partida/consecutivo)",,,,,per ton or fraction,9,,,,573.00,Loose-cargo maneuver charged per ton.,5
+853,CHECK,INSPECTION_PREVIO,"Acarreo de mercancía suelta para retorno a la posición dentro de cobertizo posterior a su inspección en caso de no retirarse el mismo día (por evento, por consecutivo)",,,,,per consecutivo per event,,,,,290.00,"Loose-cargo maneuver charged per partida, per event, per consecutivo.",5
+854,CHECK,DOCUMENTATION_ADMIN,"Control electrónico y documental de la información de carga suelta (por partida, por evento, por consecutivo)",,,,,per consecutivo per event,,,,,660.00,"Loose-cargo maneuver charged per partida, per event, per consecutivo.",5
+855,CHECK,DOCUMENTATION_ADMIN,"Servicio de validación electrónica de datos partida por BL House (por partida, por evento, por consecutivo)",,,,,per House BL per event,,,,,770.00,"Loose-cargo maneuver charged per partida, per event, per consecutivo.",5
+856,CHECK,YARD_HANDLING_TRANSFER,Acarreo de mercancía (contenedor) para su ventilación,,,,,per container,,,,,2918.00,,5
+857,CHECK,YARD_HANDLING_TRANSFER,"Estiba de contenedor en patio a solicitud de cualquier usuario (por contenedor lleno o vacío, por evento)",,full or empty,,,per container per event,,,,,1048.00,,5
+858,CHECK,YARD_HANDLING_TRANSFER,"Acarreo de contenedor dentro de la terminal a solicitud de cualquier usuario (por contenedor lleno o vacío, por evento)",,full or empty,,,per container per event,,,,,1103.00,,5
+859,CHECK,REEFER,"Conexión/Desconexión de contenedor refrigerado, contenedor de 20 pies, por día o fracción",20,,reefer,,per container per day or fraction,,,,,1392.00,,5
+860,CHECK,REEFER,"Conexión/Desconexión de contenedor refrigerado, contenedor de 40 pies, por día o fracción",40,,reefer,,per container per day or fraction,,,,,1497.00,,5
+861,CHECK,STORAGE,Almacenaje 20' del día 1 al 7 posterior al período libre,20,,,,per container per day or fraction,,1,7,day after free period,2047.00,,5
+862,CHECK,STORAGE,Almacenaje 20' del día 8 al 10 posterior al período libre,20,,,,per container per day or fraction,,8,10,day after free period,2083.00,,5
+863,CHECK,STORAGE,Almacenaje 20' del día 11 en adelante posterior al período libre,20,,,,per container per day or fraction,,11,,day after free period,2118.00,,5
+864,CHECK,STORAGE,Almacenaje 40'/45' del día 1 al 7 posterior al período libre,40/45,,,,per container per day or fraction,,1,7,day after free period,2172.00,,5
+865,CHECK,STORAGE,Almacenaje 40'/45' del día 8 al 10 posterior al período libre,40/45,,,,per container per day or fraction,,8,10,day after free period,2216.00,,5
+866,CHECK,STORAGE,Almacenaje 40'/45' del día 11 en adelante posterior al período libre,40/45,,,,per container per day or fraction,,11,,day after free period,2261.00,,5
+867,CHECK,STORAGE,"Almacenaje de carga suelta del día 1 al 10 posterior al período libre (por partida, por ton o fracción, mínimo 9 ton)",,,,,per ton or fraction per day or fraction,9,1,10,day after free period,164.00,Loose-cargo maneuver charged per ton.,5
+868,CHECK,STORAGE,"Almacenaje de carga suelta del día 11 en adelante posterior al período libre (por partida, por ton o fracción, mínimo 9 ton)",,,,,per ton or fraction per day or fraction,9,11,,day after free period,171.00,Loose-cargo maneuver charged per ton.,5
+869,CHECK,STUFFING_UNSTUFFING,Área especial exclusiva (no incluye el servicio de vaciado/llenado de mercancía),,,,,per container,,,,,813.00,,6
+870,CHECK,DOCUMENTATION_ADMIN,"Copia de EIR fotográfico (por contenedor lleno o vacío, por evento)",,full or empty,,,per container per event,,,,,375.00,,6
+871,CHECK,YARD_HANDLING_TRANSFER,"Área especial bajo techo AD (por contenedor, por día)",,,,,per container per day,,,,,949.00,,6
+872,CHECK,INSPECTION_PREVIO,"Servicio no intrusivo (por contenedor, por evento)",,,,,per container per event,,,,,1769.00,,6
+873,CHECK,SEALS_LABELS_REPAIRS,Instalación de sello a contenedor de importación o exportación a petición del usuario (por sello de botella),,,,,per seal,,,,,19.00,,6
+874,CHECK,SEALS_LABELS_REPAIRS,Instalación de sello a contenedor de importación o exportación a petición del usuario (por sello de barra de acero),,,,,per seal,,,,,838.00,,6
+875,CHECK,SEALS_LABELS_REPAIRS,"Remover/Colocar etiquetas a contenedores (por etiqueta, por evento)",,,,,per label per event,,,,,213.00,,6
+876,CHECK,CLEANING,"Barrido de contenedor (por contenedor, por evento)",,,,,per container,,,,,133.00,,6
+877,CHECK,CLEANING,"Lavado de contenedor (por contenedor, por evento)",,,,,per container,,,,,441.00,,6
+878,CHECK,CLEANING,"Lavado especial de contenedor (por contenedor, por evento)",,,,,per container,,,,,1176.00,,6
+879,CHECK,LABOR_EQUIPMENT,Portalonero adicional (por elemento),,,,,per person,,,,,1198.00,,6
+882,CHECK,DOCUMENTATION_ADMIN,"Control electrónico y documental de la información (por contenedor lleno, por evento)",,full,,,per container,,,,,660.00,,6
+883,CHECK,YARD_HANDLING_TRANSFER,"Estiba por cambio de posición en patio; por cambio de carril, puerto, peso, buque, modalidad o contenedor sin información",,,,,per container,,,,,2780.00,,6
+885,CHECK,TRUCK_OVERNIGHT,"Servicio de resguardo de camión por unidad sencilla (por camión, por día o fracción, por evento)",,,,,per truck per day or fraction,,,,,1690.00,,6
+886,CHECK,TRUCK_OVERNIGHT,"Servicio de resguardo de camión por unidad doble (por camión, por día o fracción, por evento)",,,,,per truck per day or fraction,,,,,1860.00,,6
+887,CHECK,OTHER,"Liberación de contenedores en día domingo, festivos o servicios extraordinarios (por contenedor, por evento)",,,,,per container,,,,,428.00,,6
+888,CHECK,SURCHARGE_PENALTY_SCHEDULING,Servicio de cancelación de factura (mismo mes),,,,,per invoice,,,,,563.00,,6
+889,CHECK,SURCHARGE_PENALTY_SCHEDULING,Servicio de cancelación de factura (meses anteriores),,,,,per invoice,,,,,937.00,,6
+890,CHECK,DOCUMENTATION_ADMIN,"Credenciales solicitadas por concepto de trámite nuevo, reposición y/o adicional",,,,,per credential,,,,,538.00,,6
+891,CHECK,WEIGHING_VGM,Pesaje de contenedor (por unidad),,,,,per container,,,,,937.00,,6
+892,CHECK,YARD_HANDLING_TRANSFER,"Acarreo de contenedor de patios externos (por contenedor, por evento)",,,,,per container,,,,,4623.00,Charged even if the service is not performed for reasons not attributable to the Terminal.,6
