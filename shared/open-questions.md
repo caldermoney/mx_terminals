@@ -2,7 +2,7 @@
 
 ## To decide
 
-- **Placeholder demurrage rate** for lines with no rate on file (Evergreen, T.S. Lines, Wan Hai, HMM). Until one is set, ask the line.
+- **Placeholder demurrage rate** for lines with no rate on file (Evergreen, T.S. Lines, Wan Hai, HMM). Until one is set, ask the line. The calculator shows the highest rate on file as a reference, outside the totals.
 - **Who pays when our own planning causes the delay.** No written rule. Ask before billing the client.
 - **Flat line charges** of USD 105 + 110: keep them, or quote each line's real charges.
 - **Storage per day**: keep the flat 2,800 or use the terminal's real rate. Until decided, use the real rate.

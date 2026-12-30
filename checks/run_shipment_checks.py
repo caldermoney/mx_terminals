@@ -61,5 +61,30 @@ test("no free days and no standard", FCL, dict(line="MSC"), {DEMURRAGE: 0}, "fai
 test("no empty return date", FCL, dict(empty_return_date=""), {DEMURRAGE: 0}, "fail: Demurrage: empty")
 test("gate-out before arrival is refused", FCL, dict(gate_out_date="2026-11-30"), None)
 test("LCL without weight is refused", LCL, dict(weight_kg=""), None)
+
+
+def reference(name, base, change, mxn, usd):
+    """The missing rates show the highest rate on file, and stay out of the totals."""
+    global fails
+    c = Calc({**base, **change}, today=date(2026, 12, 30)).run()
+    got = (c.ref_total("MXN"), c.ref_total("USD"))
+    ok = got == (mxn, usd) and c.verdict().startswith("fail") and "Highest on file" not in c.verdict() and bool(c.report("test"))
+    fails += not ok
+    print("pass" if ok else "FAIL", "reference:", name, "" if ok else f"expected {(mxn, usd)}, got {got} {c.refs}")
+
+
+reference("Evergreen demurrage, 13 days x 200", FCL, dict(line="Evergreen", free_days="7", empty_return_date="2026-12-20"), 0, 2600.0)
+reference("MSC, only the 7 days without a rate", FCL, dict(line="MSC", free_days="7", empty_return_date="2026-12-16"), 0, 1400.0)
+reference("Wan Hai reefer 40 ft, 1 day x 250", FCL, dict(line="Wan Hai", container_type="40RF", free_days="7", empty_return_date="2026-12-08", extras="Reefer connection, 40 ft * 7"), 0, 250.0)
+reference("empty return at Lazaro Cardenas", FCL, dict(terminal="LCT"), 5750.0, 0)
+reference("45 ft wharfage at SSA", FCL, dict(container_type="45HC"), 340.23, 0)
+reference("45 ft storage at TIMSA, 1 day", FCL, dict(terminal="TIMSA", container_type="45HC", gate_out_date="2026-12-08", empty_return_date="2026-12-08"), 5493.66, 0)
+reference("dangerous goods at ATP, +100% on the package", FCL, dict(terminal="ATP", weight_kg="20000", dangerous="yes"), 4732.0, 0)
+reference("LCL at CONTECON, no storage", LCL, dict(terminal="CONTECON", gate_out_date="2026-12-05"), 6887.71, 0)
+reference("LCL at CONTECON, 3 paid days", LCL, dict(terminal="CONTECON"), 13973.95, 0)
+reference("LCL at SSA past paid day 45", LCL, dict(terminal="SSA", gate_out_date="2027-01-22"), 1923.12, 0)
+reference("LCL dangerous at OCUPA", LCL, dict(dangerous="yes"), 10661.4, 0)
+reference("DESYCON at ICAVE", FCL, dict(terminal="ICAVE", weight_kg="20000", extras="DESYCON"), 20397.08, 0)
+reference("missing input has no reference", FCL, dict(empty_return_date=""), 0, 0)
 print("all pass" if not fails else f"{fails} failed")
 sys.exit(1 if fails else 0)

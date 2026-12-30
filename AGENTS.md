@@ -32,7 +32,7 @@ This workspace lets any AI model work out what a sea import costs at the port te
 
 ## Rules that always apply
 
-1. Never invent, average or borrow a rate. If no row covers the case, say so.
+1. Never invent, average or borrow a rate. If no row covers the case, say the rate is missing. Beside it, show the most expensive rate on file of the same category, marked as reference and outside the totals.
 2. `ASK` means unknown. It is not zero.
 3. Keep terminal storage, line demurrage and line local charges as three separate items.
 4. Terminal charges are in MXN. Line charges are in USD. Convert only with an exchange rate the user gives.

@@ -41,6 +41,7 @@ class Calc:
         self.i, self.today = inp, today or date.today()
         self.db, self.sql = build(":memory:"), queries()
         self.lines, self.missing, self.confirm, self.notes, self.possible, self.days, self.errors = [], [], [], [], [], [], []
+        self.refs, self.base, self.unpriced_marks = [], {1: 0, 2: 0}, []
 
     # --- input helpers
     def get(self, key):
@@ -92,6 +93,19 @@ class Calc:
         self.lines.append(dict(section=section, item=item, qty=qty, unit=unit, rate=rate, amount=round(qty * rate + 1e-9, 2),
                                currency=currency, iva=iva, status=status, when=when))
 
+    def no_rate(self, message, row=None, rate=None, qty=None, unit="", currency="MXN", where=""):
+        """A missing rate: say so, and show the most expensive rate of the category beside it. Never in the totals."""
+        self.missing.append(message)
+        if row is None:
+            self.refs.append(dict(message=message, rate=None))
+            return
+        self.refs.append(dict(message=message, rate=row[rate], unit=unit, currency=currency, where=where or row.get("terminal") or row.get("line"),
+                              qty=qty, amount=round(qty * row[rate] + 1e-9, 2) if qty else None))
+
+    def highest(self, rate, query, *args):
+        rows = [r for r in self.rows(query, *args) if r[rate] is not None]
+        return max(rows, key=lambda r: r[rate], default=None)
+
     def cross(self, block, args, mine):
         got = self.db.execute(self.sql[block], args).fetchone()[0] or 0
         if abs(got - mine) > 0.011:
@@ -116,10 +130,9 @@ class Calc:
         if load not in ("FCL", "LCL"):
             raise InputError("load must be FCL or LCL")
         self.terminal = self.get("terminal").upper()
-        table = "standard_charges" if load == "FCL" else "lcl_charges"
-        known = [r["terminal"] for r in self.rows(f"SELECT DISTINCT terminal FROM {table}")]
+        known = [r["terminal"] for r in self.rows("SELECT DISTINCT terminal FROM standard_charges")]
         if self.terminal not in known:
-            raise InputError(f"terminal must be one of {', '.join(known)}" + (" (other LCL terminals: search tariffs/)" if load == "LCL" else ""))
+            raise InputError(f"terminal must be one of {', '.join(known)}")
         arrival, self.out = self.day("arrival_date"), self.day("gate_out_date")
         self.floor = self.day("floor_date")
         if not (arrival or self.floor or (load == "LCL" and self.day("deconsolidation_date"))):
@@ -169,8 +182,8 @@ class Calc:
             r = table[name]
             found.append((name.replace("_", " ").lower(), moves, storage, "BILLED" if r["seen_on_invoice"] == "yes" else "TARIFF"))
 
-        def none(what):
-            self.missing.append(f"{self.terminal}: surcharge for {what} is not on file")
+        def none(what, condition, times=1):
+            self.unpriced_marks.append((what, condition, times))  # priced for reference once the base is known
 
         if self.yes("dangerous"):
             if self.terminal == "IPM":
@@ -184,7 +197,7 @@ class Calc:
                     self.notes.append("CONTECON doubles the dangerous goods surcharge for IMO classes 1 and 7. imo_class was not given.")
                 use("DANGEROUS_GOODS", pct, pct)
             else:
-                none("dangerous goods")
+                none("dangerous goods", "DANGEROUS_GOODS")
         if over:
             if self.terminal in ("SSA", "OCUPA"):
                 use("OVERSIZED", 100, 100 * over)
@@ -195,7 +208,7 @@ class Calc:
             elif self.terminal == "ICAVE":
                 use("SPECIAL_CARGO", 100, 100)
             else:
-                none("oversized cargo")
+                none("oversized cargo", "OVERSIZED", over)
         elif kind == "OPEN_TOP" and self.terminal == "SSA":
             use("OVERSIZED", 100, 0)
             self.notes.append("SSA billed open top moves at twice the rate, so the moves carry the surcharge. Storage does not, as no oversize was given.")
@@ -210,9 +223,15 @@ class Calc:
             if self.terminal in ("SSA", "OCUPA"):
                 use("REEFER", 100, 100)
             else:
-                none("refrigerated containers")
+                none("refrigerated containers", "REEFER")
             if "connection" not in self.get("extras").lower() and "power" not in self.get("extras").lower():
-                self.missing.append("Reefer connection: add it in extras with the number of days, or confirm it does not apply")
+                own = self.rows("SELECT * FROM extras WHERE terminal = ? AND (charge LIKE 'Reefer connection%' OR charge LIKE 'Reefer power%')", self.terminal)
+                own = [r for r in own if " ft" not in r["charge"] or f"{self.size} ft" in r["charge"]]
+                if own:
+                    self.missing.append("Reefer connection: add it in extras with the number of days, or confirm it does not apply")
+                else:
+                    r = self.highest("rate_mxn", "SELECT * FROM extras WHERE charge LIKE 'Reefer connection%'")
+                    self.no_rate(f"{self.terminal} reefer connection: no rate for {self.size} ft", r, "rate_mxn", None, "container-day")
         return found
 
     def fcl(self):
@@ -238,7 +257,8 @@ class Calc:
         fits = lambda r: r["size_ft"] in ("ANY", str(self.size))
         for charge in dict.fromkeys(r["charge"] for r in std if r["applies"] == "ALWAYS"):
             if not any(fits(r) for r in std if r["charge"] == charge):
-                self.missing.append(f"{self.terminal} {charge}: no rate for {self.size} ft")
+                r = self.highest("rate_mxn", "SELECT * FROM standard_charges WHERE charge = ? AND basis = 'CONTAINER'", charge)
+                self.no_rate(f"{self.terminal} {charge}: no rate for {self.size} ft", r, "rate_mxn", n, "container")
         always = [r for r in std if r["applies"] == "ALWAYS" and fits(r)]
         self.cross("release", dict(terminal=self.terminal, size=self.size, containers=n),
                    round(sum(r["rate_mxn"] for r in always if r["basis"] == "CONTAINER") * n, 2))
@@ -275,7 +295,7 @@ class Calc:
             if r:
                 self.add(SECTIONS[1], f"Empty return, {r['yard']}", n, "container", r["rate_mxn"], "MXN", 16, r["status"], r["since"])
             else:
-                self.missing.append(f"Empty return at '{yard}', {port}: yard not on file")
+                self.no_empty(f"Empty return at '{yard}', {port}: yard not on file")
         else:
             by = {r["line"]: r for r in self.rows("SELECT * FROM empty_return_by_line WHERE port = ?", port)}
             r = by.get(line) or by.get("LINE_NOT_KNOWN")
@@ -285,7 +305,7 @@ class Calc:
                 if r["quote_low_mxn"] != r["quote_high_mxn"]:
                     self.notes.append(f"Empty return ranges from {r['quote_low_mxn']:,} to {r['quote_high_mxn']:,} MXN; the higher figure is used.")
             else:
-                self.missing.append(f"Empty return at {port}: no rate on file. Ask for the yard and its price")
+                self.no_empty(f"Empty return at {port}: no rate on file. Ask for the yard and its price")
 
         # storage
         paid = self.storage_days(self.floor)
@@ -299,7 +319,8 @@ class Calc:
             self.cross("storage", dict(terminal=self.terminal, size=self.size, days=paid, containers=n),
                        round(sum(r["rate_mxn_per_day"] * d for r, d in found) * n, 2))
             if blank:
-                self.missing.append(f"Storage: {blank} of {paid} paid days have no rate at {self.terminal} for {self.size} ft")
+                r = self.highest("rate_mxn_per_day", "SELECT * FROM storage_rates WHERE size_ft = ?", self.size)
+                self.no_rate(f"Storage: {blank} of {paid} paid days have no rate at {self.terminal} for {self.size} ft", r, "rate_mxn_per_day", blank * n, "container-day")
             fees = [r for r in std if r["applies"] == "IF_STORAGE" and fits(r)]
             for r in fees:
                 when = r["last_billed"] or r["since"]
@@ -317,9 +338,19 @@ class Calc:
                 self.extra_row(other, None)
         if extra_names and marks:
             self.notes.append("Special cargo surcharges were not applied to inspection and extra charges. Confirm with the terminal.")
+        for what, condition, times in self.unpriced_marks:
+            r = self.highest("surcharge_pct", "SELECT * FROM equipment_surcharges WHERE condition = ?", condition)
+            pct = r["surcharge_pct"] * times
+            self.no_rate(f"{self.terminal}: surcharge for {what} is not on file", dict(r, amount=(self.base[1] + self.base[2]) * pct / 100),
+                         "amount", 1, f"+{pct}% on moves and storage")
         self.line_charges(line, kind, n, bls, port)
 
+    def no_empty(self, message):
+        r = self.highest("rate_mxn", "SELECT * FROM empty_return_by_yard")
+        self.no_rate(message, r, "rate_mxn", self.n, "container", where=f"{r['yard']}, {r['port']}")
+
     def mark(self, section, item, qty, unit, rate, marks, where, when):
+        self.base[where] += qty * rate
         for m in marks:
             if m[where]:
                 self.add(section, f"{item}: {m[0]} +{m[where]}%", qty, unit, round(rate * m[where] / 100, 4), "MXN", 16, m[3], when)
@@ -334,7 +365,7 @@ class Calc:
     def extra_row(self, name, units, section=SECTIONS[3]):
         r = next((r for r in self.rows("SELECT * FROM extras WHERE terminal IN (?, 'DEPOT')", self.terminal) if r["charge"].lower() == name.lower()), None)
         if not r:
-            self.missing.append(f"Extra '{name}': not in extras.csv for {self.terminal}. Use the exact name, or search tariffs/")
+            self.no_extra(f"Extra '{name}': not in extras.csv for {self.terminal}. Use the exact name, or search tariffs/", name, units)
             return
         if r["basis"] == "CONTAINER":
             qty, unit = self.n * (units or 1), "container"
@@ -350,6 +381,19 @@ class Calc:
             return
         self.add(section, r["charge"], qty, unit, r["rate_mxn"], "MXN", 16, r["status"], r["last_billed"])
 
+    def no_extra(self, message, name, units):
+        """The category is the kind of service the name mentions."""
+        words = next((w for w in (("desycon",), ("previo", "visual", "ocular"), ("fumigation",), ("clean", "wash"), ("labour",), ("connection", "power"),
+                                  ("validation", "data"), ("clerk",), ("contractor",), ("express",), ("appointment",)) if any(x in name.lower() for x in w)), ())
+        rows = [r for r in self.rows("SELECT * FROM extras") if any(x in r["charge"].lower() for x in words) and "package" not in r["charge"].lower()]
+        rows = [r for r in rows if r["basis"] == "CONTAINER"] or rows
+        r = max(rows, key=lambda r: r["rate_mxn"], default=None)
+        if r and r["basis"] == "CONTAINER":
+            qty = self.n * (units or 1)
+        else:
+            qty = units  # days, hours and people are not known unless given
+        self.no_rate(message, r, "rate_mxn", qty, r["basis"].lower().replace("_", "-") if r else "", where=f"{r['terminal']}, {r['charge']}" if r else "")
+
     def line_charges(self, line, kind, n, bls, port):
         rule = self.rows("SELECT * FROM line_rules WHERE line = ?", line)[0]
         local = self.rows("SELECT * FROM local_charges WHERE line = ?", line)
@@ -359,7 +403,8 @@ class Calc:
         group = lambda r: r["charge"].split(",")[0]
         for g in dict.fromkeys(group(r) for r in fixed):
             if not any(fits(r) for r in fixed if group(r) == g):
-                self.missing.append(f"{line} {g}: no rate for {kind}")
+                r = max((r for r in fixed if group(r) == g), key=lambda r: r["usd"])
+                self.no_rate(f"{line} {g}: no rate for {kind}", r, "usd", qty(r), r["basis"].lower(), "USD", f"{line}, {r['equipment']}")
         for r in local:
             if not fits(r):
                 continue
@@ -413,8 +458,10 @@ class Calc:
         self.days.append(("Line demurrage", day1, free, day1 + timedelta(free - 1), back, late))
         if not late:
             return
+        dearest = self.top_demurrage(eq)
+        label = f"{dearest['line']}, {dearest['equipment'].replace('|', '/')} {str(dearest['sizes_ft']).replace('|', '/')} ft"
         if rule["demurrage_quote"] == "ASK_LINE":
-            self.missing.append(f"Demurrage: {late} late days, but {line} has no daily rate on file. Ask the line")
+            self.no_rate(f"Demurrage: {late} late days, but {line} has no daily rate on file. Ask the line", dearest, "usd_per_day", late * n, "container-day", "USD", label)
             return
         found, blank = self.tiers(scale, free + 1, free + late, "day_from", "day_to")
         iva = rule["demurrage_iva_pct"]
@@ -424,9 +471,29 @@ class Calc:
         self.cross("demurrage", dict(line=line, equipment=eq, size=self.size, move=move, free_days=free, days=late, containers=n),
                    round(sum(r["usd_per_day"] * d for r, d in found) * n, 2))
         if blank:
-            self.missing.append(f"Demurrage: {blank} of {late} late days have no rate on file for {line}, {eq} {self.size} ft")
+            self.no_rate(f"Demurrage: {blank} of {late} late days have no rate on file for {line}, {eq} {self.size} ft",
+                         dearest, "usd_per_day", blank * n, "container-day", "USD", label)
         if rule["demurrage_quote"] == "CONFIRM":
             self.confirm.append(f"Demurrage: {line} does not publish its tariff. Estimate only; get the line's figure")
+
+    def top_demurrage(self, eq):
+        """Dearest day of any line for this equipment and size; then this equipment in any size; then any equipment."""
+        rows = self.rows("SELECT * FROM demurrage_tariffs")
+        same = [r for r in rows if eq in r["equipment"].split("|")]
+        sized = [r for r in same if str(self.size) in str(r["sizes_ft"]).split("|")]
+        return max(sized or same or rows, key=lambda r: r["usd_per_day"])
+
+    def lcl_reference(self, units, paid, danger):
+        """This terminal has no LCL rates: every charge is missing, each with its dearest equivalent."""
+        def one(what, like, unit, days=1):
+            r = self.highest("rate_mxn", "SELECT * FROM lcl_charges WHERE charge LIKE ?", like)
+            qty = days if r["basis"] == "EVENT" else max(units, r["min_units"] or 0) * days
+            self.no_rate(f"{self.terminal} LCL {what}: no rate on file. Search tariffs/{self.terminal}.csv", r, "rate_mxn", qty, unit)
+        one("documentation", "Documentation", "event")
+        one("delivery", "Delivery%", "t or m3")
+        if paid:
+            one("administration", "Administration%", "t or m3")
+            one(f"storage, {paid} days", "Storage, dangerous%" if danger else "Storage, paid%", "t or m3 x day", paid)
 
     def lcl(self):
         volume = self.num("volume_m3")
@@ -449,10 +516,9 @@ class Calc:
             self.confirm.append("Storage days: deconsolidation_date is empty, so the arrival or floor date was used. Real storage is probably lower")
         paid = self.storage_days(day1)
         danger = self.yes("dangerous")
-        if danger:
-            self.missing.append(f"{self.terminal}: surcharge on handling of dangerous loose cargo is not on file")
-        if self.yes("over_height") or self.num("over_width_sides", 0, whole=True):
-            self.missing.append(f"{self.terminal}: surcharge for oversized loose cargo is not on file")
+        over = int(self.yes("over_height")) + self.num("over_width_sides", 0, whole=True)
+        if not table:
+            self.lcl_reference(units, paid, danger)
         for r in table:
             if r["applies"] == "ALWAYS" or (r["applies"] == "IF_STORAGE" and paid and r["basis"] != "TON_M3_DAY"):
                 q, u = (size(r), "t or m3") if r["basis"] == "TON_M3" else (1, "event")
@@ -467,13 +533,25 @@ class Calc:
         special = next((r for r in table if r["charge"] == "Storage, dangerous goods"), None)
         if danger and special:
             steps = [dict(special, lo=1, hi=None)]
-        elif danger and paid:
-            self.missing.append(f"{self.terminal}: storage for dangerous loose cargo is not on file; the normal rate is shown")
+        elif danger and paid and table:
+            r = self.highest("rate_mxn", "SELECT * FROM lcl_charges WHERE charge = 'Storage, dangerous goods'")
+            normal = sum(s["rate_mxn"] * d for s, d in self.tiers(steps, 1, paid, "lo", "hi")[0]) / paid
+            self.no_rate(f"{self.terminal}: storage for dangerous loose cargo is not on file; the normal rate is in the totals",
+                         dict(r, extra=round(r["rate_mxn"] - normal, 4)), "extra", size(r) * paid, f"t or m3 x day, on top of the normal rate ({r['rate_mxn']} in all)")
         found, blank = self.tiers(steps, 1, paid, "lo", "hi")
         for r, d in found:
             self.add(SECTIONS[2], r["charge"], size(r) * d, "t or m3 x day", r["rate_mxn"], "MXN", 16, r["status"], r["last_billed"])
-        if blank:
-            self.missing.append(f"Storage: {blank} of {paid} paid days have no rate at {self.terminal}")
+        if blank and table:
+            r = self.highest("rate_mxn", "SELECT * FROM lcl_charges WHERE charge LIKE 'Storage, paid%'")
+            self.no_rate(f"Storage: {blank} of {paid} paid days have no rate at {self.terminal}", r, "rate_mxn", size(r) * blank, "t or m3 x day")
+        moves = sum(l["amount"] for l in self.lines if l["item"].startswith("Delivery"))
+        stored = sum(l["amount"] for l in self.lines if l["section"] == SECTIONS[2])
+        for on, what, condition, base, times in ((danger, "handling of dangerous", "DANGEROUS_GOODS", moves, 1), (over, "oversized", "OVERSIZED", moves + stored, over)):
+            if on:
+                r = self.highest("surcharge_pct", "SELECT * FROM equipment_surcharges WHERE condition = ?", condition)
+                pct = r["surcharge_pct"] * times
+                self.no_rate(f"{self.terminal}: surcharge for {what} loose cargo is not on file", dict(r, amount=base * pct / 100), "amount", 1 if base else None,
+                             f"+{pct}% (container surcharge)")
         for name, k in self.parse_extras():
             r = next((r for r in table if r["charge"].lower() == name.lower() and r["applies"] in ("IF_INSPECTION", "IF_EVENT")), None)
             if r:
@@ -481,7 +559,12 @@ class Calc:
                 self.add(SECTIONS[3], r["charge"], size(r) * (k or 1) if by_size else (k or 1), "t or m3" if by_size else r["basis"].lower().replace("_", "-"),
                          r["rate_mxn"], "MXN", 16, r["status"], r["last_billed"])
             else:
-                self.missing.append(f"Extra '{name}': not in lcl_charges.csv for {self.terminal}")
+                word = name.split()[0].lower()
+                r = max((r for r in self.rows("SELECT * FROM lcl_charges WHERE applies IN ('IF_INSPECTION', 'IF_EVENT')") if word in r["charge"].lower()),
+                        key=lambda r: r["rate_mxn"], default=None)
+                self.no_rate(f"Extra '{name}': not in lcl_charges.csv for {self.terminal}", r, "rate_mxn",
+                             ((size(r) if r["basis"] == "TON_M3" else 1) * (k or 1)) if r else None,
+                             ("t or m3" if r["basis"] == "TON_M3" else r["basis"].lower().replace("_", "-")) if r else "", where=f"{r['terminal']}, {r['charge']}" if r else "")
         self.notes.append("LCL: the consolidator holds the container, so there is no empty return or line demurrage here. "
                           "Its own charges (collect, deconsolidation) are on its invoice, not in these rates.")
 
@@ -492,6 +575,17 @@ class Calc:
     def iva(self, currency):
         return round(sum(l["amount"] * l["iva"] / 100 for l in self.lines if l["currency"] == currency and l["iva"] != "ASK"), 2)
 
+    def ref_total(self, currency):
+        return round(sum(r["amount"] or 0 for r in self.refs if r["rate"] is not None and r["currency"] == currency), 2)
+
+    def ref_text(self, r):
+        if r["rate"] is None:
+            return "no comparable rate on file"
+        if r["unit"].startswith("+"):
+            return f"{r['unit']} = {r['currency']} {r['amount']:,.2f}, as at {r['where']}" if r["amount"] else f"{r['unit']}, as at {r['where']}"
+        text = f"{r['currency']} {r['rate']:,.2f} per {r['unit']} ({r['where']})"
+        return text + (f" x {r['qty']:g} = {r['currency']} {r['amount']:,.2f}" if r["amount"] is not None else ", quantity not known")
+
     def verdict(self):
         problems = self.errors + self.missing
         return "pass" if not problems else "fail: " + "; ".join(problems)
@@ -501,7 +595,7 @@ class Calc:
         out = [f"# {name}: estimated terminal and line charges", "",
                f"Generated {self.today} by `_tools/calculate.py` from [input.md](input.md). Do not edit: change the input and run it again.", ""]
         if self.missing:
-            out += ["**Incomplete.** The totals leave out what is listed under Not priced.", ""]
+            out += ["**Incomplete.** The totals leave out what is listed under Missing rates and Not priced.", ""]
         out += ["## Totals", "", "| | MXN | USD |", "|---|---:|---:|"]
         for s in SECTIONS:
             if any(l["section"] == s for l in self.lines):
@@ -509,6 +603,13 @@ class Calc:
         mxn, usd = self.total("MXN"), self.total("USD")
         out += [f"| **Total before IVA** | **{money(mxn)}** | **{money(usd)}** |", f"| IVA | {money(self.iva('MXN'))} | {money(self.iva('USD'))} |",
                 f"| **Total with IVA** | **{money(mxn + self.iva('MXN'))}** | **{money(usd + self.iva('USD'))}** |", ""]
+        if self.refs:
+            rm, ru = self.ref_total("MXN"), self.ref_total("USD")
+            out += ["## Missing rates, with the highest rate on file for reference", "",
+                    "The reference is the most expensive rate of the same category, from another line, terminal or size. It is **not a quote** and is **not in the totals above**.", "",
+                    "| Rate missing | Highest on file, for reference |", "|---|---|"]
+            out += [f"| {r['message']} | {self.ref_text(r)} |" for r in self.refs]
+            out += ["", f"With these references the total before IVA would be MXN {money(mxn + rm)} and USD {money(usd + ru)}.", ""]
         fx = self.num("usd_mxn")
         if fx:
             out += [f"All in MXN at {fx}: {money(mxn + usd * fx)} before IVA, {money(mxn + self.iva('MXN') + (usd + self.iva('USD')) * fx)} with IVA.", ""]
@@ -523,7 +624,7 @@ class Calc:
                 out += [f"### {s}", "", "| Item | Quantity | Rate | Amount | Currency | IVA | Status | Rate date |", "|---|---:|---:|---:|---|---|---|---|"]
                 out += [f"| {l['item']} | {l['qty']:g} {l['unit']} | {money(l['rate'])} | {money(l['amount'])} | {l['currency']} | "
                         f"{l['iva']}{'' if l['iva'] == 'ASK' else '%'} | {l['status']} | {l['when'] or '-'} |" for l in rows] + [""]
-        for title, items in (("Not priced", self.missing), ("Confirm before billing", self.confirm), ("Possible extras, not in the totals", self.possible), ("Assumptions", self.notes)):
+        for title, items in (("Not priced", [x for x in self.missing if x not in {r["message"] for r in self.refs}]), ("Confirm before billing", self.confirm), ("Possible extras, not in the totals", self.possible), ("Assumptions", self.notes)):
             if items:
                 out += [f"## {title}", ""] + [f"- {x}" for x in dict.fromkeys(items)] + [""]
         return "\n".join(out + ["This is an estimate, settled at the real invoice.", ""])
@@ -546,6 +647,8 @@ def main():
     charges.write_text(text, encoding="utf-8")
     check.write_text(verdict + "\n", encoding="utf-8")
     print(f"MXN {c.total('MXN'):,.2f} and USD {c.total('USD'):,.2f} before IVA -> {charges}")
+    for r in c.refs:
+        print(f"RATE MISSING: {r['message']}\n  Highest on file, for reference only: {c.ref_text(r)}")
     print(verdict)
     sys.exit(0 if verdict == "pass" else 1)
 

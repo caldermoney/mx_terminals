@@ -5,7 +5,7 @@ Dates are YYYY-MM-DD. Do not write client names here. Text after ` #` is ignored
 ## Always
 
 - load: FCL                  # FCL or LCL
-- terminal:                  # SSA, OCUPA, CONTECON, TIMSA, ATP, IPM, ICAVE, LCT, APM (LCL: SSA or OCUPA)
+- terminal:                  # SSA, OCUPA, CONTECON, TIMSA, ATP, IPM, ICAVE, LCT, APM (LCL rates: only SSA and OCUPA)
 - arrival_date:              # cargo arrives at the port
 - floor_date:                # container touched the ground. Blank = arrival_date
 - gate_out_date:             # full container, or loose cargo, leaves the port

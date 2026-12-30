@@ -17,7 +17,7 @@ The script reads the rates itself. Do NOT load the CSV files, `../tariffs/` or o
    - LCL: terminal, pieces with dimensions or m3, weight, deconsolidation and gate-out dates.
 3. Never guess a value. Leave it blank and the script says what that changes.
 4. Run `python _tools/calculate.py shipments/<name>`.
-5. Give the user the totals, the days charged, and everything under Not priced and Confirm before billing.
+5. Give the user the totals, the days charged, and everything under Missing rates, Not priced and Confirm before billing. For each missing rate, say it is missing and give the reference: the highest rate on file of that category, never as a quote.
 6. For a client quote, continue with `../shared/charge-items.md` and `../shared/quoting-policy.md`.
 
 ## Outputs
