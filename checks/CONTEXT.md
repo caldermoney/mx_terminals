@@ -23,6 +23,10 @@ One job: prove that the CSV rates still give the right amounts.
 
 The last line of each script says that all cases pass.
 
+## Why the scripts are here and not in `_tools/`
+
+Each script is the command of this step and runs only from here. `AGENTS.md` lists this departure from the method.
+
 ## Limits
 
 The billed cases cover common dry containers and two open top cases. They do not test reefers, dangerous goods, LCL, inspections, APM, LCT or IPM.

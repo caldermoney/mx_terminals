@@ -69,13 +69,7 @@ Add one per container in every quote. The line picks the yard and the yard sets 
 
 ## Rate status
 
-| Status | Meaning | Use |
-|---|---|---|
-| `BILLED` | Seen on an invoice at this price | Quote |
-| `TARIFF` | In the terminal's current price list, not yet seen on an invoice | Quote, and say so |
-| `CHECK` | Old, undated, or from one unclear case | Estimate only. Confirm first |
-
-Terminals usually raise prices once a year, around July, by 10% to 16%. Treat a rate older than 12 months as `CHECK`.
+What `status` and `certainty` mean, and when an old rate drops to `CHECK`, is in [../shared/rate-status.md](../shared/rate-status.md).
 
 ## SQL
 

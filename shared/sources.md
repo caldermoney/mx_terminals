@@ -1,6 +1,6 @@
 # Sources: which original files each part of the harness came from
 
-You do not need the original files to calculate. They are the evidence behind the rates, and they are kept outside this workspace because some hold client data. Written 30 December 2026.
+You do not need the original files to calculate. They are the evidence behind the rates, and they are kept outside this workspace because some hold client data. Rates checked 30 December 2026.
 
 ## Price lists (`terminal charges/Port rates/`)
 
@@ -9,7 +9,7 @@ You do not need the original files to calculate. They are the evidence behind th
 | Harness file | Original PDF |
 |---|---|
 | `tariffs/SSA.csv` | `Tarifas-Manzanillo.pdf` |
-| `terminal-costs/data/line_terminals.csv` | `terminal-costs/line-terminals.md`: vessel schedules and terminal line lists of 28-30 December 2026, with links in that file |
+| `terminal-costs/data/line_terminals.csv` | Vessel schedules and terminal line lists: links and dates in the Sources table of `terminal-costs/line-terminals.md` |
 | `tariffs/OCUPA.csv` | `CONFIGURACIONES_Plantillas_PUBLICDOCS_2026-09-14 TM Tarifa publica promocional...pdf` |
 | `tariffs/FRIMAN.csv` | `CONFIGURACIONES_Plantillas_PUBLICDOCS_2026.11.25. LCL Tarifa promocional RE.pdf` |
 | `tariffs/OFFDOCK.csv` | `2026.03.17 Tarifas Maniobras-Patio Externo ING.pdf`; same content in `2026.03.17 ZLO-Off Dock Rates.pdf` |

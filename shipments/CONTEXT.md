@@ -6,8 +6,9 @@ One job: turn one shipment's data into its terminal and line charges.
 
 - Working (this run): `<name>/input.md`, copied from `../_templates/shipment/input.md`
 - Reference (every run): `../_templates/shipment/input.md`
+- Reference (when unsure how a filled form looks): `examples/fcl/input.md` and `examples/lcl/input.md`, one filled form each with its generated output
 
-The script reads the rates itself. Do NOT load the CSV files, `../tariffs/` or other shipments. Open `../terminal-costs/rules.md` or `../line-costs/rules.md` only to explain a result.
+The script reads the rates itself. Do NOT load the CSV files, `../tariffs/` or other shipments. `examples/` holds the two worked examples, not shipments. Open `../terminal-costs/rules.md` or `../line-costs/rules.md` only to explain a result.
 
 ## Process
 
@@ -26,6 +27,8 @@ The script reads the rates itself. Do NOT load the CSV files, `../tariffs/` or o
 - `<name>/check.md`: the verdict
 
 Both are generated. To change them, edit `input.md` and run again.
+
+Shipment folders are committed to git, the three files together, so the history shows what was quoted and when. Decided 30 December 2026. This is why `input.md` must never carry a client name.
 
 ## Check
 

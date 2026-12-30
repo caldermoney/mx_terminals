@@ -1,6 +1,6 @@
 # Charge items: the names, units and usual amounts we quote and invoice
 
-Use this to turn calculated costs into quote lines. It covers sea imports. Item names come from the active charge catalog of 30 December 2026. Usual amounts come from 37 sea quotes (2 November to 28 December 2026), 52 sea invoices (30 October to 29 December) and 11 final cost reconciliations. No client data is included.
+Use this to turn calculated costs into quote lines. It covers sea imports. Item names come from the active charge catalog; its export date is in [sources.md](sources.md). Usual amounts come from 37 sea quotes (2 November to 28 December 2026), 52 sea invoices (30 October to 29 December) and 11 final cost reconciliations. No client data is included.
 
 These are selling amounts and habits, not costs. For the real cost, use `../terminal-costs/` and `../line-costs/`.
 
@@ -152,5 +152,7 @@ Some repeat clients are invoiced at real cost instead of the estimate.
 | Almacenaje en terminal | Usually 3 days | None in 2 of 8. The worst was 30,306 against 7,500 |
 
 In 2 of 3 LCL reconciliations, Maniobras also ended above the estimate: 15,503 against 7,500, and 22,480 against 14,500.
+
+What the rates give today, 40 ft at Manzanillo: about 15,000 to 15,800 per container with no storage and no inspection, now as two lines of about 10,000 for Maniobras and 5,000 to 5,750 for Retorno de Vacio; and 2,828 to 3,128 a day for paid days 1 to 3, plus the administration fee once, against the habitual 2,800.
 
 The flat line charges, USD 105 per container plus 110, do not cover every line. They fall short with Maersk and T.S. Lines, and with CMA CGM from two containers. Calculate the line's real charges in `../line-costs/` and warn if they are higher.

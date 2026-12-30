@@ -9,9 +9,4 @@
 
 ## The usual estimates run low
 
-| Line in the quote | Usual estimate, MXN | What the rates give |
-|---|---|---|
-| Maniobras per container, with the empty return inside | 14,500 | About 15,000 to 15,800 at Manzanillo with no storage and no inspection. Now two lines: about 10,000 for Maniobras and 5,000 to 5,750 for Retorno de Vacio |
-| Storage per day, 40 ft | 2,800 | 2,828 to 3,128 for paid days 1 to 3, plus the administration fee once |
-
-Calculate from the rates instead of using the flat estimates. If asked for a flat figure, show both.
+The habitual flat figures for Maniobras and for storage come out under the real cost in most reconciliations. The figures, and what the rates give instead, are in [charge-items.md](charge-items.md) under "Estimate against real cost". Calculate from the rates. If asked for a flat figure, show both.

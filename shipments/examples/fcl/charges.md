@@ -1,4 +1,4 @@
-# example-fcl: estimated terminal and line charges
+# fcl: estimated terminal and line charges
 
 Generated 2026-12-30 by `_tools/calculate.py` from [input.md](input.md). Do not edit: change the input and run it again.
 

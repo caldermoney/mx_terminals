@@ -42,11 +42,7 @@ This is confirmed by invoices for Maersk, MSC and Emirates. For other lines, app
 - An empty `day_to` means "and every day after".
 - Several lines have no rows for the early days, because those rates were never seen. Do not fill the gap.
 
-| `demurrage_quote` | What to do |
-|---|---|
-| `YES` | Quote from the file: the line publishes its tariff |
-| `CONFIRM` | Estimate only. Get the line's figure before billing |
-| `ASK_LINE` | No rate on file. Ask the line |
+What `confidence` in this file and `demurrage_quote` in `data/line_rules.csv` mean is in [../shared/rate-status.md](../shared/rate-status.md).
 
 ## Local charges (gastos locales)
 
@@ -55,7 +51,7 @@ Fixed import charges in `data/local_charges.csv`, separate from demurrage.
 - `basis` decides the multiplication: `BL` once per bill of lading, `CONTAINER` once per container.
 - `applies`: `ALWAYS` is part of every quote. `SOMETIMES` goes in as a possible extra. `OPTIONAL`, `IF_EVENT` and `IF_PORT_...` only when the case fits.
 - `iva_pct` differs by line: 0 when the foreign company invoices, 16 when the Mexican one does.
-- `confidence`: `BILLED` was seen on an invoice, `NOTICE` comes from a document sent by the line, `OLD_LIST` must be confirmed.
+- `confidence`: see [../shared/rate-status.md](../shared/rate-status.md).
 - MSC, Yang Ming and PIL may invoice in MXN at their own rate of the day.
 - `container_guarantee` in `data/line_rules.csv` is a refundable deposit. Show it apart from the costs.
 
