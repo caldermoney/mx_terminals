@@ -81,29 +81,40 @@ button.small { padding: 7px 10px; font-size: 13px; }
 .verdict::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
 .verdict.fail::before { background: var(--bad); }
 .verdict.warn::before { background: var(--warn); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.tiles-unused { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
 .tile { background: var(--tint); border-radius: 6px; padding: 10px 12px; }
 .tile span { display: block; font-size: 12px; color: var(--muted); }
 .tile b { display: block; font: 600 22px/1.2 var(--display); font-variant-numeric: tabular-nums; margin-top: 2px; }
 .tile i { font-style: normal; font-size: 12px; color: var(--muted); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .toolbar .verdict { margin-right: auto; }
-.md h1 { display: none; }
-.md h2 { font: 600 17px/1.3 var(--display); margin: 22px 0 8px; }
-.md h3 { font: 600 14px/1.3 var(--display); margin: 16px 0 6px; color: var(--muted); }
-.md p { margin: 8px 0; max-width: 70ch; }
-.md ul { margin: 6px 0; padding-left: 20px; max-width: 80ch; }
-.md li { margin: 3px 0; }
-.md .tbl { overflow-x: auto; margin: 6px 0 10px; }
-.md table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.md th, .md td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; white-space: nowrap; }
-.md td.num, .md th.num { text-align: right; }
-.md th { font-weight: 600; color: var(--muted); font-size: 12px; }
-.md tr.total td { font-weight: 600; }
-.md code { font-size: 13px; background: var(--tint); padding: 1px 4px; border-radius: 3px; }
-.md .status { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; background: var(--tint); }
-.md .status.flag { color: var(--warn); outline: 1px solid var(--warn); background: transparent; }
-details { margin-top: 18px; }
+#result h2 { font: 600 15px/1.3 var(--display); margin: 22px 0 8px; }
+.switch { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.switch input { width: auto; margin: 0; }
+.tbl { overflow-x: auto; margin: 6px 0 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.group td { font: 600 12px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--tint); padding-top: 9px; padding-bottom: 9px; }
+tr.item td { font-weight: 500; }
+tr.part td { font-size: 12.5px; color: var(--muted); border-bottom-color: transparent; padding-top: 3px; padding-bottom: 3px; }
+tr.part td:first-child { padding-left: 24px; }
+tr.part + tr.item td, tr.part + tr.group td { border-top: 1px solid var(--rule); }
+.dim { display: block; font-size: 11.5px; color: var(--muted); }
+tr.total td { font-weight: 600; }
+tr.ref td { color: var(--muted); font-style: italic; }
+table.totals, table.days { width: auto; min-width: 60%; }
+table.refs td { white-space: normal; }
+.warn-box { border: 1px solid var(--warn); border-radius: 6px; padding: 10px 14px; margin: 10px 0 14px; }
+.warn-box b { color: var(--warn); }
+.warn-box p { margin: 4px 0 6px; }
+#result ul { margin: 6px 0; padding-left: 20px; max-width: 80ch; }
+#result li { margin: 3px 0; }
+#result code { font-size: 13px; background: var(--tint); padding: 1px 4px; border-radius: 3px; }
+.status { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; background: var(--tint); color: var(--ink); }
+.status.flag { color: var(--warn); outline: 1px solid var(--warn); background: transparent; }
+details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; }
 .error { color: var(--bad); font-weight: 500; }
@@ -207,7 +218,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
   const $ = (id) => document.getElementById(id);
   const O = window.MX_OPTIONS, F = window.MX_FILES;
 
-  // --- language. UI strings are keyed by their English text; the result's fixed phrases are translated in mdEs().
+  // --- language. UI strings are keyed by their English text; status words and quote items are handled in render().
   const ES = {
     "Import charges calculator": "Calculadora de gastos de importación",
     "Terminal and shipping line charges for a sea import into Mexico. Rates as of": "Gastos de terminal portuaria y naviera para una importación marítima en México. Tarifas al",
@@ -246,31 +257,18 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days": "1 x 40HC en SSA Manzanillo, Maersk, 8 días de almacenaje pagados", "LCL at OCUPA, 2 t, 5 pieces": "LCL en OCUPA, 2 t, 5 bultos",
     "No extras on file for ": "Sin extras registrados para ", " (no LCL rates)": " (sin tarifas LCL)",
     "Notes, assumptions and error messages come from the calculator in English.": "Las notas, supuestos y mensajes de error vienen de la calculadora en inglés.",
+    "Handling": "Maniobras", "Storage": "Almacenaje", "Demurrage": "Demoras", "Line charges": "Cargos de naviera",
+    "Item": "Concepto", "Currency": "Moneda", "Before IVA": "Antes de IVA", "IVA": "IVA", "With IVA": "Con IVA", "before IVA": "antes de IVA",
+    "Show breakdown": "Ver desglose", "Copy summary": "Copiar resumen", "Copy full result": "Copiar resultado completo",
+    "Totals": "Totales", "Subtotal before IVA": "Subtotal antes de IVA", "Total with IVA": "Total con IVA", "All in MXN at": "Todo en MXN a", "With the reference rates, before IVA": "Con las tarifas de referencia, antes de IVA",
+    "Days": "Días", "Count": "Conteo", "Day 1": "Día 1", "Last free day": "Último día libre", "Until": "Hasta", "Days charged": "Días cobrados",
+    "Terminal storage": "Almacenaje en terminal", "Line demurrage": "Demoras de la naviera", "Billable quantity": "Cantidad facturable",
+    "Rates to confirm": "Tarifas por confirmar", "Notes and assumptions": "Notas y supuestos", "Full calculator output": "Resultado completo de la calculadora",
+    "Possible extra, not in the totals": "Posible extra, fuera de los totales", "Missing rates": "Tarifas faltantes", "Rate missing": "Tarifa faltante", "Highest on file, for reference": "Más alta registrada, como referencia",
+    "Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.": "Junto a cada una, la tarifa más cara de la misma categoría registrada. Es una referencia, no una cotización, y no está en los totales.",
+    "This is an estimate, settled at the real invoice.": "Esto es un estimado; se liquida con la factura real.",
     "Español": "English"
   };
-  const MD_ES = [
-    [/^## Totals$/m, "## Totales"], [/^## Days$/m, "## Días"], [/^## Detail$/m, "## Detalle"], [/^## Not priced$/m, "## Sin precio"],
-    [/^## Missing rates, with the highest rate on file for reference$/m, "## Tarifas faltantes, con la tarifa más alta registrada como referencia"],
-    [/^## Confirm before billing$/m, "## Confirmar antes de facturar"], [/^## Possible extras, not in the totals$/m, "## Posibles extras, fuera de los totales"], [/^## Assumptions$/m, "## Supuestos"],
-    [/^### Terminal handling$/m, "### Maniobras en terminal"], [/^### Empty return$/m, "### Devolución del vacío"], [/^### Terminal storage$/m, "### Almacenaje en terminal"],
-    [/^### Inspection and extras$/m, "### Inspección y extras"], [/^### Line local charges$/m, "### Cargos locales de la naviera"], [/^### Line demurrage$/m, "### Demoras de la naviera"],
-    [/^\| Terminal handling \|/m, "| Maniobras en terminal |"], [/^\| Empty return \|/m, "| Devolución del vacío |"], [/^\| Terminal storage \|/m, "| Almacenaje en terminal |"],
-    [/^\| Inspection and extras \|/m, "| Inspección y extras |"], [/^\| Line local charges \|/m, "| Cargos locales de la naviera |"], [/^\| Line demurrage \|/m, "| Demoras de la naviera |"],
-    [/\*\*Total before IVA\*\*/g, "**Total antes de IVA**"], [/\*\*Total with IVA\*\*/g, "**Total con IVA**"],
-    [/^\| Item \| Quantity \| Rate \| Amount \| Currency \| IVA \| Status \| Rate date \|$/gm, "| Concepto | Cantidad | Tarifa | Importe | Moneda | IVA | Estado | Fecha tarifa |"],
-    [/^\| Count \| Day 1 \| Free days \| Last free day \| Until \| Days charged \|$/m, "| Conteo | Día 1 | Días libres | Último día libre | Hasta | Días cobrados |"],
-    [/^\| Rate missing \| Highest on file, for reference \|$/m, "| Tarifa faltante | Más alta registrada, como referencia |"],
-    [/^\| Terminal storage \| (\d{4})/m, "| Almacenaje en terminal | $1"], [/^\| Line demurrage \| (\d{4})/m, "| Demoras de la naviera | $1"],
-    [/\| BILLED \|/g, "| FACTURADO |"], [/\| TARIFF \|/g, "| TARIFA |"], [/\| PUBLISHED \|/g, "| PUBLICADO |"], [/\| CHECK \|/g, "| VERIFICAR |"], [/\| CONFIRM \|/g, "| CONFIRMAR |"],
-    [/\| ASK \|/g, "| PREGUNTAR |"], [/\| MEDIUM certainty \|/g, "| Certeza MEDIA |"], [/\| LOW certainty \|/g, "| Certeza BAJA |"],
-    [/ container-day \|/g, " contenedor-día |"], [/ container \|/g, " contenedor |"], [/ bl \|/g, " BL |"], [/ event \|/g, " evento |"], [/ t or m3 x day \|/g, " t o m3 x día |"], [/ t or m3 \|/g, " t o m3 |"],
-    [/^\| Storage, paid days (\S+) \|/gm, "| Almacenaje, días pagados $1 |"], [/^\| Storage, paid day (\S+) on \|/gm, "| Almacenaje, día pagado $1 en adelante |"],
-    [/^\| Demurrage, day (\S+) rate \|/gm, "| Demoras, tarifa días $1 |"], [/^\| Documentation, destination \|/gm, "| Documentación, destino |"], [/^\| Terminal handling, destination \|/gm, "| Maniobra en terminal (THC), destino |"],
-    [/^\| Empty return, usual yard /gm, "| Devolución del vacío, patio habitual "], [/^\| Empty return, /gm, "| Devolución del vacío, "], [/; sometimes /g, "; a veces "], [/^\| IVA \|/gm, "| IVA |"],
-    [/^Billable quantity: /m, "Cantidad facturable: "], [/^This is an estimate, settled at the real invoice\.$/m, "Esto es un estimado; se liquida con la factura real."],
-    [/^\*\*Incomplete\.\*\* The totals leave out what is listed under Missing rates and Not priced\.$/m, "**Incompleto.** Los totales omiten lo listado en Tarifas faltantes y Sin precio."],
-    [/^Generated (\S+) by `_tools\/calculate\.py` from \[input\.md\]\(input\.md\)\. Do not edit: change the input and run it again\.$/m, "Generado el $1 por `_tools/calculate.py` a partir de input.md."],
-  ];
   let lang = "en", statusKey = "Loading the calculator…", pyodide = null;
   try { lang = localStorage.getItem("mx_lang") || (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"; lang = localStorage.getItem("mx_lang") || lang; } catch {}
   const t = (s) => (lang === "es" ? ES[s] ?? s : s);
@@ -297,7 +295,6 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     applyLang(); refresh();
     if (lastResult) render(lastResult); else if ($("result").classList.contains("empty")) emptyResult();
   });
-  const mdEs = (md) => (lang === "es" ? MD_ES.reduce((s, [re, to]) => s.replace(re, to), md) : md);
   const FIELDS = ["load", "terminal", "arrival_date", "floor_date", "gate_out_date", "container_type", "containers", "line", "bls", "free_days", "move",
     "delivery_date", "empty_return_date", "empty_yard", "client_returns_empty", "shipper_owned", "deconsolidation_date", "pieces", "volume_m3",
     "weight_kg", "dangerous", "imo_class", "over_height", "over_width_sides", "floor_time", "gate_out_time", "extras", "usd_mxn"];
@@ -391,20 +388,20 @@ def run(text):
     folder = Path("/repo/shipments/estimate")
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "input.md").write_text(text, encoding="utf-8")
-    for name in ("charges.md", "check.md"):
-        (folder / name).unlink(missing_ok=True)
-    sys.argv = ["calculate.py", str(folder)]
     buf, old = io.StringIO(), (sys.stdout, sys.stderr)
     sys.stdout = sys.stderr = buf
-    code = 0
     try:
-        calculate.main()
-    except SystemExit as e:
-        code = e.code
+        c = calculate.Calc(calculate.read_input(folder / "input.md")).run()
+        charges, verdict = c.report("estimate"), c.verdict()
+    except calculate.InputError as e:
+        return json.dumps(dict(error=str(e), log=buf.getvalue()))
     finally:
         sys.stdout, sys.stderr = old
-    read = lambda n: (folder / n).read_text(encoding="utf-8") if (folder / n).exists() else ""
-    return json.dumps(dict(code=str(code), log=buf.getvalue(), charges=read("charges.md"), check=read("check.md").strip()))
+    return json.dumps(dict(
+        charges=charges, check=verdict, lines=c.lines, days=[[str(x) for x in d] for d in c.days],
+        missing=c.missing, confirm=list(dict.fromkeys(c.confirm)), notes=list(dict.fromkeys(c.notes)), possible=list(dict.fromkeys(c.possible)),
+        refs=[dict(message=r["message"], text=c.ref_text(r)) for r in c.refs], ref_mxn=c.ref_total("MXN"), ref_usd=c.ref_total("USD"),
+        billable=getattr(c, "billable", None), fx=c.num("usd_mxn"), log=buf.getvalue()))
 `;
   async function boot() {
     const status = $("status"), text = $("statusText");
@@ -441,73 +438,134 @@ def run(text):
   }
   $("form").addEventListener("submit", (e) => { e.preventDefault(); calculate(); });
 
+  // --- grouping: every calculated row goes to one quote item of shared/charge-items.md, and the items to four groups
+  const GROUPS = [
+    ["Handling", ["Maniobras de Terminal", "Retorno de Vacio", "Previo en Destino", "Servicio miscelaneo (describir)"]],
+    ["Storage", ["Almacenaje en terminal"]],
+    ["Demurrage", ["Demoras de Contenedor (Naviera) con IVA"]],
+    ["Line charges", ["Cargos de naviera (contenedor)", "Cargos collect"]],
+  ];
+  function itemFor(l) {
+    switch (l.section) {
+      case "Terminal handling": return "Maniobras de Terminal";
+      case "Empty return": return "Retorno de Vacio";
+      case "Terminal storage": return "Almacenaje en terminal";
+      case "Line demurrage": return "Demoras de Contenedor (Naviera) con IVA";
+      case "Line local charges": return l.unit === "bl" ? "Cargos collect" : "Cargos de naviera (contenedor)";
+      default:
+        if (/clean|wash|limpieza|lavado/i.test(l.item)) return "Maniobras de Terminal";
+        if (/desycon|previo|inspec|labou?r|review|package|module|unload|reload|special area|express/i.test(l.item)) return "Previo en Destino";
+        return "Servicio miscelaneo (describir)";
+    }
+  }
+  const money = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const ivaOf = (l) => (l.iva === "ASK" ? 0 : l.amount * l.iva / 100);
+  const STATUS_ES = { BILLED: "FACTURADO", TARIFF: "TARIFA", PUBLISHED: "PUBLICADO", CHECK: "VERIFICAR", CONFIRM: "CONFIRMAR", ASK: "PREGUNTAR", "MEDIUM certainty": "Certeza MEDIA", "LOW certainty": "Certeza BAJA" };
+  const FLAGS = /^(CHECK|CONFIRM|ASK|MEDIUM certainty|LOW certainty|ESTIMATE)/;
+  const status = (s) => `<span class="status ${FLAGS.test(s) ? "flag" : ""}">${esc(lang === "es" ? STATUS_ES[s] || s : s)}</span>`;
+  let showBreakdown = false;
+  try { showBreakdown = localStorage.getItem("mx_breakdown") === "1"; } catch {}
+
+  function summary(r) {
+    // [{group, items: [{name, currency, before, iva, lines}]}], only what has rows
+    const out = [];
+    for (const [group, names] of GROUPS) {
+      const items = [];
+      for (const name of names) for (const cur of ["MXN", "USD"]) {
+        const lines = r.lines.filter((l) => itemFor(l) === name && l.currency === cur);
+        if (lines.length) items.push({ name, currency: cur, before: lines.reduce((s, l) => s + l.amount, 0), iva: lines.reduce((s, l) => s + ivaOf(l), 0), lines });
+      }
+      if (items.length) out.push({ group, items });
+    }
+    return out;
+  }
+  function totals(r, cur) {
+    const ls = r.lines.filter((l) => l.currency === cur), before = ls.reduce((s, l) => s + l.amount, 0), iva = ls.reduce((s, l) => s + ivaOf(l), 0);
+    return { before, iva, total: before + iva };
+  }
+  function summaryText(r) {
+    const out = [];
+    for (const g of summary(r)) {
+      out.push(t(g.group).toUpperCase());
+      for (const it of g.items) out.push(`  ${it.name}: ${it.currency} ${money(it.before)}` + (it.iva ? ` + IVA ${money(it.iva)}` : ""));
+    }
+    out.push("");
+    for (const cur of ["MXN", "USD"]) { const x = totals(r, cur); if (x.before) out.push(`${cur}: ${money(x.before)} ${t("before IVA")}, ${t("IVA")} ${money(x.iva)}, ${money(x.total)} ${t("with IVA")}`); }
+    if (r.missing.length) out.push("", t("Incomplete") + ": " + r.missing.join("; "));
+    out.push("", t("This is an estimate, settled at the real invoice."));
+    return out.join("\n");
+  }
+
   // --- rendering
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const FLAGS = /^(CHECK|CONFIRM|ASK|MEDIUM certainty|LOW certainty|ESTIMATE|VERIFICAR|CONFIRMAR|PREGUNTAR|Certeza)/;
-  function inline(s) {
-    s = esc(s).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-    return s;
-  }
-  function table(rows) {
-    const cells = rows.filter((r) => !/^\|[-:| ]+\|$/.test(r)).map((r) => r.slice(1, -1).split("|").map((c) => c.trim()));
-    const head = cells.shift();
-    const numeric = head.map((h) => /^(Rate|Amount|Quantity|MXN|USD|Days charged|Free days|Tarifa|Importe|Cantidad|Días cobrados|Días libres)$/.test(h));
-    let html = "<div class='tbl'><table><thead><tr>" + head.map((h, i) => `<th class="${numeric[i] ? "num" : ""}">${inline(h)}</th>`).join("") + "</tr></thead><tbody>";
-    for (const row of cells) {
-      const total = /\*\*/.test(row[0]);
-      html += `<tr class="${total ? "total" : ""}">` + row.map((c, i) => {
-        let v = inline(c);
-        if (head[i] === "Status") v = `<span class="status ${FLAGS.test(c) ? "flag" : ""}">${v}</span>`;
-        return `<td class="${numeric[i] ? "num" : ""}">${v}</td>`;
-      }).join("") + "</tr>";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const inline = (s) => esc(s).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const list = (items) => `<ul>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+  function itemsTable(groups) {
+    let html = `<table class="items"><thead><tr><th>${t("Item")}</th><th>${t("Currency")}</th><th class="num">${t("Before IVA")}</th><th class="num">${t("IVA")}</th><th class="num">${t("With IVA")}</th></tr></thead><tbody>`;
+    for (const g of groups) {
+      const sub = {};
+      for (const it of g.items) sub[it.currency] = (sub[it.currency] || 0) + it.before;
+      html += `<tr class="group"><td colspan="2">${t(g.group)}</td><td class="num" colspan="3">${Object.entries(sub).map(([c, v]) => `${c} ${money(v)}`).join(" · ")}</td></tr>`;
+      for (const it of g.items) {
+        html += `<tr class="item"><td>${esc(it.name)}</td><td>${it.currency}</td><td class="num">${money(it.before)}</td><td class="num">${money(it.iva)}</td><td class="num">${money(it.before + it.iva)}</td></tr>`;
+        if (showBreakdown) for (const l of it.lines) {
+          html += `<tr class="part"><td>${esc(l.item)}<span class="dim">${esc(`${+l.qty.toFixed(3)} ${l.unit}`)} × ${money(l.rate)}</span></td><td>${status(l.status)}<span class="dim">${esc(l.when || "")}</span></td><td class="num">${money(l.amount)}</td><td class="num">${l.iva === "ASK" ? "ASK" : money(ivaOf(l))}</td><td class="num">${money(l.amount + ivaOf(l))}</td></tr>`;
+        }
+      }
     }
-    return html + "</tbody></table></div>";
+    return html + "</tbody></table>";
   }
-  function markdown(md) {
-    const out = [], lines = md.split("\n");
-    for (let i = 0; i < lines.length; i++) {
-      const l = lines[i];
-      if (!l.trim()) continue;
-      if (l.startsWith("|")) { const rows = []; while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]); i--; out.push(table(rows)); }
-      else if (l.startsWith("### ")) out.push(`<h3>${inline(l.slice(4))}</h3>`);
-      else if (l.startsWith("## ")) out.push(`<h2>${inline(l.slice(3))}</h2>`);
-      else if (l.startsWith("# ")) out.push(`<h1>${inline(l.slice(2))}</h1>`);
-      else if (l.startsWith("- ")) { const items = []; while (i < lines.length && lines[i].startsWith("- ")) items.push(`<li>${inline(lines[i++].slice(2))}</li>`); i--; out.push(`<ul>${items.join("")}</ul>`); }
-      else out.push(`<p>${inline(l)}</p>`);
-    }
-    return out.join("");
+  function totalsTable(r) {
+    const m = totals(r, "MXN"), u = totals(r, "USD");
+    let html = `<table class="totals"><thead><tr><th></th><th class="num">MXN</th><th class="num">USD</th></tr></thead><tbody>
+      <tr><td>${t("Subtotal before IVA")}</td><td class="num">${money(m.before)}</td><td class="num">${money(u.before)}</td></tr>
+      <tr><td>${t("IVA")}</td><td class="num">${money(m.iva)}</td><td class="num">${money(u.iva)}</td></tr>
+      <tr class="total"><td>${t("Total with IVA")}</td><td class="num">${money(m.total)}</td><td class="num">${money(u.total)}</td></tr>`;
+    if (r.fx) html += `<tr class="total"><td>${t("All in MXN at")} ${r.fx}</td><td class="num">${money(m.total + u.total * r.fx)}</td><td></td></tr>`;
+    if (r.refs.length && (r.ref_mxn || r.ref_usd)) html += `<tr class="ref"><td>${t("With the reference rates, before IVA")}</td><td class="num">${money(m.before + r.ref_mxn)}</td><td class="num">${money(u.before + r.ref_usd)}</td></tr>`;
+    return html + "</tbody></table>";
   }
-  function pick(md, label) {
-    const m = md.match(new RegExp("\\| \\*\\*" + label + "\\*\\* \\| \\*\\*([^*]+)\\*\\* \\| \\*\\*([^*]+)\\*\\* \\|"));
-    return m ? [m[1], m[2]] : ["—", "—"];
+  function daysTable(r) {
+    if (!r.days.length) return "";
+    const head = ["Count", "Day 1", "Free days", "Last free day", "Until", "Days charged"];
+    return `<table class="days"><thead><tr>${head.map((h, i) => `<th class="${i === 2 || i === 5 ? "num" : ""}">${t(h)}</th>`).join("")}</tr></thead><tbody>` +
+      r.days.map((d) => `<tr>${d.map((v, i) => `<td class="${i === 2 || i === 5 ? "num" : ""}">${esc(i === 0 ? t(v) : v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
   }
   function render(r) {
     const box = $("result"); box.className = "";
-    lastCharges = r.charges; lastResult = r;
-    if (!r.charges) {
-      box.innerHTML = `<div class="toolbar"><span class="verdict fail">${t("Input error")}</span></div><p class="error">${esc(r.check || r.log)}</p><p class="note">${t("Fix the field named above and calculate again.")}</p>`;
+    lastResult = r; lastCharges = r.charges || "";
+    if (r.error) {
+      box.innerHTML = `<div class="toolbar"><span class="verdict fail">${t("Input error")}</span></div><p class="error">${esc(r.error)}</p><p class="note">${t("Fix the field named above and calculate again.")}</p>`;
       return;
     }
-    const fail = r.check.startsWith("fail"), confirm = /## Confirm before billing/.test(r.charges);
-    const before = pick(r.charges, "Total before IVA"), withIva = pick(r.charges, "Total with IVA");
+    const fail = r.check.startsWith("fail"), confirm = r.confirm.length > 0;
     const verdict = t(fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate");
+    const notes = [...r.notes, ...r.possible.map((x) => t("Possible extra, not in the totals") + ": " + x)];
     box.innerHTML = `
       <div class="toolbar">
         <span class="verdict ${fail ? "fail" : confirm ? "warn" : ""}">${verdict}</span>
-        <button type="button" class="small" id="copy_md">${t("Copy result")}</button>
-        <button type="button" class="small" id="copy_in">${t("Copy input.md")}</button>
+        <label class="switch"><input type="checkbox" id="breakdown" ${showBreakdown ? "checked" : ""}> ${t("Show breakdown")}</label>
+        <button type="button" class="small" id="copy_sum">${t("Copy summary")}</button>
+        <button type="button" class="small" id="copy_md">${t("Copy full result")}</button>
       </div>
-      ${fail ? `<p class="error">${esc(r.check.replace(/^fail:\s*/, ""))}</p><p class="note">${t("The totals leave out what is missing. Do not quote them as final.")}</p>` : ""}
       ${example ? `<p class="note">${t("Example shipment: ")}${esc(t(example))}${t(". Change the fields for your own.")}</p>` : ""}
-      <div class="tiles">
-        <div class="tile"><span>${t("Terminal, before IVA")}</span><b>MXN ${before[0]}</b><i>MXN ${withIva[0]} ${t("with IVA")}</i></div>
-        <div class="tile"><span>${t("Shipping line, before IVA")}</span><b>USD ${before[1]}</b><i>USD ${withIva[1]} ${t("with IVA")}</i></div>
-      </div>
-      <div class="md">${markdown(mdEs(r.charges))}</div>
-      ${lang === "es" ? `<p class="note">${t("Notes, assumptions and error messages come from the calculator in English.")}</p>` : ""}
-      <details><summary>${t("input.md as the calculator read it")}</summary><pre>${esc(lastInput)}</pre></details>`;
+      ${fail ? `<div class="warn-box"><b>${t("The totals leave out what is missing. Do not quote them as final.")}</b>${list(r.missing.filter((m) => !r.refs.some((x) => x.message === m)))}</div>` : ""}
+      ${r.refs.length ? `<div class="warn-box"><b>${t("Missing rates")}</b><p class="note">${t("Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.")}</p>
+        <div class="tbl"><table class="refs"><thead><tr><th>${t("Rate missing")}</th><th>${t("Highest on file, for reference")}</th></tr></thead><tbody>${r.refs.map((x) => `<tr><td>${esc(x.message)}</td><td>${esc(x.text)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+      <div class="tbl">${itemsTable(summary(r))}</div>
+      <h2>${t("Totals")}</h2>
+      <div class="tbl">${totalsTable(r)}</div>
+      <h2>${t("Days")}</h2>
+      <div class="tbl">${daysTable(r)}</div>
+      ${r.billable ? `<p class="note">${t("Billable quantity")}: ${esc(r.billable)}</p>` : ""}
+      ${confirm ? `<details><summary>${t("Rates to confirm")} (${r.confirm.length})</summary>${list(r.confirm)}</details>` : ""}
+      ${notes.length ? `<details><summary>${t("Notes and assumptions")} (${notes.length})</summary>${list(notes)}</details>` : ""}
+      <details><summary>${t("Full calculator output")}</summary><pre>${esc(r.charges)}</pre></details>
+      <details><summary>${t("input.md as the calculator read it")}</summary><pre>${esc(lastInput)}</pre></details>
+      <p class="note">${t("This is an estimate, settled at the real invoice.")}${lang === "es" ? " " + t("Notes, assumptions and error messages come from the calculator in English.") : ""}</p>`;
+    $("breakdown").addEventListener("change", (e) => { showBreakdown = e.target.checked; try { localStorage.setItem("mx_breakdown", showBreakdown ? "1" : "0"); } catch {} render(r); });
+    $("copy_sum").addEventListener("click", (e) => copy(e.target, summaryText(r)));
     $("copy_md").addEventListener("click", (e) => copy(e.target, lastCharges));
-    $("copy_in").addEventListener("click", (e) => copy(e.target, lastInput));
   }
   async function copy(btn, text) {
     const was = btn.textContent;
