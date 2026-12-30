@@ -14,7 +14,8 @@ This workspace lets any AI model work out what a sea import costs at the port te
 | `sql/` | The calculations as SQL, and the script that loads the CSV files |
 | `checks/` | Real billed amounts, without client data, to test the rates |
 | `_templates/` | The blank shipment form |
-| `_tools/` | The calculator, and the link checker |
+| `_tools/` | The calculator, the link checker, and the script that bundles the web page |
+| `web/` | The calculator as a web page: a form that runs `calculate.py` in the browser. Rebuild with `python _tools/build_web.py` after a rate changes |
 
 ## Where to go
 
