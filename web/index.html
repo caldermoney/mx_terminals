@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,6 +44,7 @@ body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); 
 header { max-width: 1240px; margin: 0 auto; padding: 28px 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-bottom: 1px solid var(--rule); }
 h1 { font: 700 26px/1.15 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
 header p { margin: 0; color: var(--muted); }
+#lang { align-self: center; }
 #status { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 #status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); }
 #status.ready .dot { background: var(--good); }
@@ -116,6 +117,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
   <h1>Import charges calculator</h1>
   <p>Terminal and shipping line charges for a sea import into Mexico. Rates as of <span id="built">—</span>.</p>
   <div id="status"><span class="dot"></span><span id="statusText">Loading the calculator…</span></div>
+  <button type="button" class="small" id="lang" aria-label="Cambiar a español">Español</button>
 </header>
 <main>
 <form id="form" autocomplete="off">
@@ -204,6 +206,98 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
 (function () {
   const $ = (id) => document.getElementById(id);
   const O = window.MX_OPTIONS, F = window.MX_FILES;
+
+  // --- language. UI strings are keyed by their English text; the result's fixed phrases are translated in mdEs().
+  const ES = {
+    "Import charges calculator": "Calculadora de gastos de importación",
+    "Terminal and shipping line charges for a sea import into Mexico. Rates as of": "Gastos de terminal portuaria y naviera para una importación marítima en México. Tarifas al",
+    "Loading the calculator…": "Cargando la calculadora…", "Loading the database module…": "Cargando el módulo de base de datos…", "Calculator ready": "Calculadora lista",
+    "The calculator could not start: ": "La calculadora no pudo iniciar: ",
+    "Leave blank what you do not know: the result says what that changes. Dates are the day the event happens at the port. No client names here.":
+      "Deje en blanco lo que no sepa: el resultado dice qué cambia. Las fechas son el día en que ocurre el evento en el puerto. Sin nombres de clientes.",
+    "Shipment": "Embarque", "Container and line": "Contenedor y naviera", "Loose cargo": "Carga suelta", "Weight and conditions": "Peso y condiciones", "Inspections and extras": "Inspecciones y extras",
+    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal",
+    "Arrival at port": "Llegada al puerto", "Floor date": "Fecha de piso", "container touched the ground; blank = arrival": "el contenedor tocó piso; vacío = llegada",
+    "Gate-out date": "Fecha de salida", "full container or cargo leaves the port": "el contenedor lleno o la carga sale del puerto",
+    "Container type": "Tipo de contenedor", "Containers": "Contenedores", "Shipping line": "Naviera", "Bills of lading": "Bills of lading (BL)",
+    "Free days": "Días libres", "from the booking; blank = line standard": "del booking; vacío = estándar de la naviera", "Move": "Movimiento", "CY_PORT, collected at the port": "CY_PORT, se recoge en el puerto",
+    "Empty return date": "Fecha de devolución del vacío", "the line receives the empty": "la naviera recibe el vacío",
+    "Delivery date": "Fecha de entrega", "only if return date unknown: return = delivery + 1": "solo si no se sabe la devolución: devolución = entrega + 1",
+    "Empty return yard": "Patio de devolución", "only if the return instruction names it": "solo si la instrucción de devolución lo nombra",
+    "Client returns the empty": "El cliente devuelve el vacío", "Shipper-owned container (no demurrage)": "Contenedor del embarcador (sin demoras)",
+    "Deconsolidation date": "Fecha de desconsolidación", "day 1 of LCL storage": "día 1 del almacenaje LCL", "Volume, m³": "Volumen, m³", "instead of pieces": "en lugar de bultos",
+    "Pieces": "Bultos", "count x length x width x height in cm, joined with +": "cantidad x largo x ancho x alto en cm, unidos con +",
+    "Weight, kg": "Peso, kg", "LCL always; FCL at ATP, IPM, ICAVE or per-tonne inspections": "LCL siempre; FCL en ATP, IPM, ICAVE o inspecciones por tonelada",
+    "Over-width sides": "Lados con sobreancho", "Dangerous goods": "Carga peligrosa", "IMO class": "Clase IMO", "Over height": "Sobrealtura",
+    "Exchange rate USD→MXN": "Tipo de cambio USD→MXN", "only to add one combined total": "solo para sumar un total combinado",
+    "Floor time": "Hora de piso", "HH:MM, OCUPA only": "HH:MM, solo OCUPA", "Gate-out time": "Hora de salida",
+    "Add a charge of this terminal": "Agregar un cargo de esta terminal", "Units": "Unidades", "Add": "Agregar", "Extras": "Extras",
+    "exact names, joined with +, units with *": "nombres exactos, unidos con +, unidades con *",
+    "Calculate": "Calcular", "Calculating…": "Calculando…", "FCL example": "Ejemplo FCL", "LCL example": "Ejemplo LCL", "Clear": "Limpiar", "e.g. 3": "p. ej. 3",
+    "Fill in the shipment and press Calculate.": "Capture el embarque y pulse Calcular.", "The first load takes a few seconds while the calculator starts.": "La primera vez tarda unos segundos mientras inicia la calculadora.",
+    "Starting the calculator, the result follows in a few seconds…": "Iniciando la calculadora, el resultado sigue en unos segundos…",
+    "The calculator failed: ": "La calculadora falló: ", "Input error": "Error de captura", "Fix the field named above and calculate again.": "Corrija el campo indicado arriba (mensaje en inglés) y calcule de nuevo.",
+    "Incomplete": "Incompleto", "Estimate, rates to confirm": "Estimado, tarifas por confirmar", "Estimate": "Estimado",
+    "Copy result": "Copiar resultado", "Copy input.md": "Copiar input.md", "Copied": "Copiado", "Copy blocked, select the text instead": "Copia bloqueada, seleccione el texto",
+    "The totals leave out what is missing. Do not quote them as final.": "Los totales omiten lo que falta. No los cotice como finales.",
+    "Terminal, before IVA": "Terminal, antes de IVA", "Shipping line, before IVA": "Naviera, antes de IVA", "with IVA": "con IVA",
+    "input.md as the calculator read it": "input.md tal como lo leyó la calculadora",
+    "Example shipment: ": "Embarque de ejemplo: ", ". Change the fields for your own.": ". Cambie los campos por los suyos.",
+    "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days": "1 x 40HC en SSA Manzanillo, Maersk, 8 días de almacenaje pagados", "LCL at OCUPA, 2 t, 5 pieces": "LCL en OCUPA, 2 t, 5 bultos",
+    "No extras on file for ": "Sin extras registrados para ", " (no LCL rates)": " (sin tarifas LCL)",
+    "Notes, assumptions and error messages come from the calculator in English.": "Las notas, supuestos y mensajes de error vienen de la calculadora en inglés.",
+    "Español": "English"
+  };
+  const MD_ES = [
+    [/^## Totals$/m, "## Totales"], [/^## Days$/m, "## Días"], [/^## Detail$/m, "## Detalle"], [/^## Not priced$/m, "## Sin precio"],
+    [/^## Missing rates, with the highest rate on file for reference$/m, "## Tarifas faltantes, con la tarifa más alta registrada como referencia"],
+    [/^## Confirm before billing$/m, "## Confirmar antes de facturar"], [/^## Possible extras, not in the totals$/m, "## Posibles extras, fuera de los totales"], [/^## Assumptions$/m, "## Supuestos"],
+    [/^### Terminal handling$/m, "### Maniobras en terminal"], [/^### Empty return$/m, "### Devolución del vacío"], [/^### Terminal storage$/m, "### Almacenaje en terminal"],
+    [/^### Inspection and extras$/m, "### Inspección y extras"], [/^### Line local charges$/m, "### Cargos locales de la naviera"], [/^### Line demurrage$/m, "### Demoras de la naviera"],
+    [/^\| Terminal handling \|/m, "| Maniobras en terminal |"], [/^\| Empty return \|/m, "| Devolución del vacío |"], [/^\| Terminal storage \|/m, "| Almacenaje en terminal |"],
+    [/^\| Inspection and extras \|/m, "| Inspección y extras |"], [/^\| Line local charges \|/m, "| Cargos locales de la naviera |"], [/^\| Line demurrage \|/m, "| Demoras de la naviera |"],
+    [/\*\*Total before IVA\*\*/g, "**Total antes de IVA**"], [/\*\*Total with IVA\*\*/g, "**Total con IVA**"],
+    [/^\| Item \| Quantity \| Rate \| Amount \| Currency \| IVA \| Status \| Rate date \|$/gm, "| Concepto | Cantidad | Tarifa | Importe | Moneda | IVA | Estado | Fecha tarifa |"],
+    [/^\| Count \| Day 1 \| Free days \| Last free day \| Until \| Days charged \|$/m, "| Conteo | Día 1 | Días libres | Último día libre | Hasta | Días cobrados |"],
+    [/^\| Rate missing \| Highest on file, for reference \|$/m, "| Tarifa faltante | Más alta registrada, como referencia |"],
+    [/^\| Terminal storage \| (\d{4})/m, "| Almacenaje en terminal | $1"], [/^\| Line demurrage \| (\d{4})/m, "| Demoras de la naviera | $1"],
+    [/\| BILLED \|/g, "| FACTURADO |"], [/\| TARIFF \|/g, "| TARIFA |"], [/\| PUBLISHED \|/g, "| PUBLICADO |"], [/\| CHECK \|/g, "| VERIFICAR |"], [/\| CONFIRM \|/g, "| CONFIRMAR |"],
+    [/\| ASK \|/g, "| PREGUNTAR |"], [/\| MEDIUM certainty \|/g, "| Certeza MEDIA |"], [/\| LOW certainty \|/g, "| Certeza BAJA |"],
+    [/ container-day \|/g, " contenedor-día |"], [/ container \|/g, " contenedor |"], [/ bl \|/g, " BL |"], [/ event \|/g, " evento |"], [/ t or m3 x day \|/g, " t o m3 x día |"], [/ t or m3 \|/g, " t o m3 |"],
+    [/^\| Storage, paid days (\S+) \|/gm, "| Almacenaje, días pagados $1 |"], [/^\| Storage, paid day (\S+) on \|/gm, "| Almacenaje, día pagado $1 en adelante |"],
+    [/^\| Demurrage, day (\S+) rate \|/gm, "| Demoras, tarifa días $1 |"], [/^\| Documentation, destination \|/gm, "| Documentación, destino |"], [/^\| Terminal handling, destination \|/gm, "| Maniobra en terminal (THC), destino |"],
+    [/^\| Empty return, usual yard /gm, "| Devolución del vacío, patio habitual "], [/^\| Empty return, /gm, "| Devolución del vacío, "], [/; sometimes /g, "; a veces "], [/^\| IVA \|/gm, "| IVA |"],
+    [/^Billable quantity: /m, "Cantidad facturable: "], [/^This is an estimate, settled at the real invoice\.$/m, "Esto es un estimado; se liquida con la factura real."],
+    [/^\*\*Incomplete\.\*\* The totals leave out what is listed under Missing rates and Not priced\.$/m, "**Incompleto.** Los totales omiten lo listado en Tarifas faltantes y Sin precio."],
+    [/^Generated (\S+) by `_tools\/calculate\.py` from \[input\.md\]\(input\.md\)\. Do not edit: change the input and run it again\.$/m, "Generado el $1 por `_tools/calculate.py` a partir de input.md."],
+  ];
+  let lang = "en", statusKey = "Loading the calculator…", pyodide = null;
+  try { lang = localStorage.getItem("mx_lang") || (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"; lang = localStorage.getItem("mx_lang") || lang; } catch {}
+  const t = (s) => (lang === "es" ? ES[s] ?? s : s);
+  const textNodes = [];
+  (function collect(node) {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3 && n.nodeValue.trim()) textNodes.push([n, n.nodeValue]);
+      else if (n.nodeType === 1 && n.tagName !== "SCRIPT" && n.tagName !== "DATALIST" && n.id !== "result" && n.id !== "terminal" && n.id !== "extra_pick" && n.id !== "status") collect(n);
+    }
+  })(document.body);
+  const placeholders = [...document.querySelectorAll("[placeholder]")].map((e) => [e, e.placeholder]);
+  function applyLang() {
+    document.documentElement.lang = lang;
+    for (const [n, en] of textNodes) { const key = en.trim(); n.nodeValue = en.replace(key, t(key)); }
+    for (const [e, en] of placeholders) e.placeholder = t(en);
+    $("statusText").textContent = t(statusKey);
+    $("calc").textContent = t($("calc").disabled && pyodide ? "Calculating…" : "Calculate");
+    $("lang").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
+    document.title = t("Import charges calculator");
+  }
+  $("lang").addEventListener("click", () => {
+    lang = lang === "es" ? "en" : "es";
+    try { localStorage.setItem("mx_lang", lang); } catch {}
+    applyLang(); refresh();
+    if (lastResult) render(lastResult); else if ($("result").classList.contains("empty")) emptyResult();
+  });
+  const mdEs = (md) => (lang === "es" ? MD_ES.reduce((s, [re, to]) => s.replace(re, to), md) : md);
   const FIELDS = ["load", "terminal", "arrival_date", "floor_date", "gate_out_date", "container_type", "containers", "line", "bls", "free_days", "move",
     "delivery_date", "empty_return_date", "empty_yard", "client_returns_empty", "shipper_owned", "deconsolidation_date", "pieces", "volume_m3",
     "weight_kg", "dangerous", "imo_class", "over_height", "over_width_sides", "floor_time", "gate_out_time", "extras", "usd_mxn"];
@@ -213,7 +307,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     lcl: { load: "LCL", terminal: "OCUPA", arrival_date: "2026-11-27", gate_out_date: "2026-12-10", deconsolidation_date: "2026-12-01",
       pieces: "2 x 120x100x150 + 3 x 100x80x100", weight_kg: "2000", containers: "1", bls: "1" }
   };
-  let pyodide = null, lastInput = "", lastCharges = "", example = "";
+  let lastInput = "", lastCharges = "", example = "", lastResult = null;
 
   // --- form setup
   $("built").textContent = window.MX_BUILT;
@@ -226,7 +320,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     const pick = $("extra_pick"), term = $("terminal").value, src = load() === "LCL" ? O.lcl_extras : O.extras;
     pick.innerHTML = "";
     const mine = src.filter(([t]) => t === term).map(([, c]) => c);
-    if (!mine.length) pick.append(new Option("No extras on file for " + term, ""));
+    if (!mine.length) pick.append(new Option(t("No extras on file for ") + term, ""));
     for (const c of mine) pick.append(new Option(c, c));
   }
   function refresh() {
@@ -240,7 +334,7 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
     for (const opt of sel.options) {
       const has = !lcl || O.lcl_terminals.includes(opt.value);
       opt.disabled = !has;
-      opt.textContent = has ? opt.value : opt.value + " (no LCL rates)";
+      opt.textContent = has ? opt.value : opt.value + t(" (no LCL rates)");
     }
     fillExtras();
   }
@@ -268,9 +362,10 @@ pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: au
   $("ex_fcl").addEventListener("click", () => { setValues(EXAMPLES.fcl); example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days"; calculate(); });
   $("ex_lcl").addEventListener("click", () => { setValues(EXAMPLES.lcl); example = "LCL at OCUPA, 2 t, 5 pieces"; calculate(); });
   $("form").addEventListener("input", () => { example = ""; });
+  function emptyResult() { $("result").className = "empty"; $("result").innerHTML = `<div>${t("Fill in the shipment and press Calculate.")}</div>`; }
   $("clear").addEventListener("click", () => {
     setValues({ containers: "1", bls: "1", move: "CY_PORT", over_width_sides: "0" });
-    $("result").className = "empty"; $("result").innerHTML = "<div>Fill in the shipment and press Calculate.</div>";
+    lastResult = null; emptyResult();
   });
 
   function inputText() {
@@ -315,7 +410,7 @@ def run(text):
     const status = $("status"), text = $("statusText");
     try {
       pyodide = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
-      text.textContent = "Loading the database module…";
+      statusKey = "Loading the database module…"; text.textContent = t(statusKey);
       await pyodide.loadPackage("sqlite3");
       for (const [path, content] of Object.entries(F)) {
         const full = "/repo/" + path, dir = full.slice(0, full.lastIndexOf("/"));
@@ -323,32 +418,32 @@ def run(text):
         pyodide.FS.writeFile(full, content, { encoding: "utf8" });
       }
       pyodide.runPython(PY);
-      status.className = "ready"; text.textContent = "Calculator ready";
+      status.className = "ready"; statusKey = "Calculator ready"; text.textContent = t(statusKey);
       $("calc").disabled = false;
       if (pending) calculate();
     } catch (e) {
-      status.className = "error"; text.textContent = "The calculator could not start: " + (e.message || e);
+      status.className = "error"; text.textContent = t("The calculator could not start: ") + (e.message || e);
       console.error(e);
     }
   }
   let pending = false;
   async function calculate() {
-    if (!pyodide) { pending = true; $("result").className = ""; $("result").innerHTML = "<p class='note'>Starting the calculator, the result follows in a few seconds…</p>"; return; }
+    if (!pyodide) { pending = true; $("result").className = ""; $("result").innerHTML = `<p class="note">${t("Starting the calculator, the result follows in a few seconds…")}</p>`; return; }
     pending = false;
-    const btn = $("calc"); btn.disabled = true; btn.textContent = "Calculating…";
+    const btn = $("calc"); btn.disabled = true; btn.textContent = t("Calculating…");
     try {
       lastInput = inputText();
       const r = JSON.parse(pyodide.globals.get("run")(lastInput));
       render(r);
     } catch (e) {
-      $("result").className = ""; $("result").innerHTML = `<p class="error">The calculator failed: ${esc(e.message || String(e))}</p>`;
-    } finally { btn.disabled = false; btn.textContent = "Calculate"; }
+      $("result").className = ""; $("result").innerHTML = `<p class="error">${t("The calculator failed: ")}${esc(e.message || String(e))}</p>`;
+    } finally { btn.disabled = false; btn.textContent = t("Calculate"); }
   }
   $("form").addEventListener("submit", (e) => { e.preventDefault(); calculate(); });
 
   // --- rendering
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const FLAGS = /^(CHECK|CONFIRM|ASK|MEDIUM certainty|LOW certainty|ESTIMATE)/;
+  const FLAGS = /^(CHECK|CONFIRM|ASK|MEDIUM certainty|LOW certainty|ESTIMATE|VERIFICAR|CONFIRMAR|PREGUNTAR|Certeza)/;
   function inline(s) {
     s = esc(s).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     return s;
@@ -356,7 +451,7 @@ def run(text):
   function table(rows) {
     const cells = rows.filter((r) => !/^\|[-:| ]+\|$/.test(r)).map((r) => r.slice(1, -1).split("|").map((c) => c.trim()));
     const head = cells.shift();
-    const numeric = head.map((h) => /^(Rate|Amount|Quantity|MXN|USD|Days charged|Free days)$/.test(h));
+    const numeric = head.map((h) => /^(Rate|Amount|Quantity|MXN|USD|Days charged|Free days|Tarifa|Importe|Cantidad|Días cobrados|Días libres)$/.test(h));
     let html = "<div class='tbl'><table><thead><tr>" + head.map((h, i) => `<th class="${numeric[i] ? "num" : ""}">${inline(h)}</th>`).join("") + "</tr></thead><tbody>";
     for (const row of cells) {
       const total = /\*\*/.test(row[0]);
@@ -388,38 +483,40 @@ def run(text):
   }
   function render(r) {
     const box = $("result"); box.className = "";
-    lastCharges = r.charges;
+    lastCharges = r.charges; lastResult = r;
     if (!r.charges) {
-      box.innerHTML = `<div class="toolbar"><span class="verdict fail">Input error</span></div><p class="error">${esc(r.check || r.log)}</p><p class="note">Fix the field named above and calculate again.</p>`;
+      box.innerHTML = `<div class="toolbar"><span class="verdict fail">${t("Input error")}</span></div><p class="error">${esc(r.check || r.log)}</p><p class="note">${t("Fix the field named above and calculate again.")}</p>`;
       return;
     }
     const fail = r.check.startsWith("fail"), confirm = /## Confirm before billing/.test(r.charges);
     const before = pick(r.charges, "Total before IVA"), withIva = pick(r.charges, "Total with IVA");
-    const verdict = fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate";
+    const verdict = t(fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate");
     box.innerHTML = `
       <div class="toolbar">
         <span class="verdict ${fail ? "fail" : confirm ? "warn" : ""}">${verdict}</span>
-        <button type="button" class="small" id="copy_md">Copy result</button>
-        <button type="button" class="small" id="copy_in">Copy input.md</button>
+        <button type="button" class="small" id="copy_md">${t("Copy result")}</button>
+        <button type="button" class="small" id="copy_in">${t("Copy input.md")}</button>
       </div>
-      ${fail ? `<p class="error">${esc(r.check.replace(/^fail:\s*/, ""))}</p><p class="note">The totals leave out what is missing. Do not quote them as final.</p>` : ""}
-      ${example ? `<p class="note">Example shipment: ${esc(example)}. Change the fields for your own.</p>` : ""}
+      ${fail ? `<p class="error">${esc(r.check.replace(/^fail:\s*/, ""))}</p><p class="note">${t("The totals leave out what is missing. Do not quote them as final.")}</p>` : ""}
+      ${example ? `<p class="note">${t("Example shipment: ")}${esc(t(example))}${t(". Change the fields for your own.")}</p>` : ""}
       <div class="tiles">
-        <div class="tile"><span>Terminal, before IVA</span><b>MXN ${before[0]}</b><i>MXN ${withIva[0]} with IVA</i></div>
-        <div class="tile"><span>Shipping line, before IVA</span><b>USD ${before[1]}</b><i>USD ${withIva[1]} with IVA</i></div>
+        <div class="tile"><span>${t("Terminal, before IVA")}</span><b>MXN ${before[0]}</b><i>MXN ${withIva[0]} ${t("with IVA")}</i></div>
+        <div class="tile"><span>${t("Shipping line, before IVA")}</span><b>USD ${before[1]}</b><i>USD ${withIva[1]} ${t("with IVA")}</i></div>
       </div>
-      <div class="md">${markdown(r.charges)}</div>
-      <details><summary>input.md as the calculator read it</summary><pre>${esc(lastInput)}</pre></details>`;
+      <div class="md">${markdown(mdEs(r.charges))}</div>
+      ${lang === "es" ? `<p class="note">${t("Notes, assumptions and error messages come from the calculator in English.")}</p>` : ""}
+      <details><summary>${t("input.md as the calculator read it")}</summary><pre>${esc(lastInput)}</pre></details>`;
     $("copy_md").addEventListener("click", (e) => copy(e.target, lastCharges));
     $("copy_in").addEventListener("click", (e) => copy(e.target, lastInput));
   }
   async function copy(btn, text) {
     const was = btn.textContent;
-    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
-    catch { btn.textContent = "Copy blocked, select the text instead"; }
+    try { await navigator.clipboard.writeText(text); btn.textContent = t("Copied"); }
+    catch { btn.textContent = t("Copy blocked, select the text instead"); }
     setTimeout(() => (btn.textContent = was), 1800);
   }
 
+  applyLang();
   setValues(EXAMPLES.fcl);
   example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days";
   calculate();
