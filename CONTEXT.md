@@ -7,7 +7,7 @@ To calculate a shipment, use [shipments/CONTEXT.md](shipments/CONTEXT.md): a scr
 | Input | Needed for |
 |---|---|
 | Shipping line | Everything at the line, and the empty-return yard |
-| Port and terminal | Terminal costs. The line decides the terminal: if the user gives the line and port but not the terminal, suggest the usual one from `terminal-costs/data/line_terminals.csv` with its certainty |
+| Port and terminal | Terminal costs. The line decides the terminal: if the user gives the line and port but not the terminal, suggest it from `terminal-costs/data/line_terminals.csv` by the rules in `terminal-costs/line-terminals.md`; several terminals on current schedules means ask, not guess |
 | Container type, size and quantity | Everything. 40 HC counts as 40 |
 | Dangerous, oversized or refrigerated cargo | Surcharges |
 | Move: `CY_PORT`, `CY_RAIL`, `DOOR_TRUCK` or `DOOR_RAIL` | Demurrage. Use `CY_PORT` if collected at the port |

@@ -1,28 +1,80 @@
-port,line,terminal,certainty,note
-Manzanillo,Maersk,SSA,MEDIUM,Seen on shipments in this workspace. Draft list of 30 December 2026: confirm each row against arrival notices
-Manzanillo,Hapag-Lloyd,SSA,LOW,Draft from general knowledge
-Manzanillo,ZIM,SSA,LOW,Draft from general knowledge
-Manzanillo,MSC,CONTECON,LOW,Draft from general knowledge
-Manzanillo,CMA CGM,CONTECON,LOW,Draft from general knowledge
-Manzanillo,COSCO,CONTECON,LOW,Draft from general knowledge; sometimes TIMSA
-Manzanillo,Evergreen,CONTECON,LOW,Draft from general knowledge
-Manzanillo,ONE,CONTECON,LOW,Draft from general knowledge
-Manzanillo,Yang Ming,CONTECON,LOW,Draft from general knowledge
-Manzanillo,Wan Hai,CONTECON,LOW,Draft from general knowledge
-Manzanillo,HMM,CONTECON,LOW,Draft from general knowledge
-Manzanillo,PIL,CONTECON,LOW,Draft from general knowledge
-Manzanillo,T.S. Lines,OCUPA,LOW,Draft from general knowledge
-Manzanillo,Emirates (ESL),OCUPA,LOW,Draft from general knowledge
-Lazaro Cardenas,Maersk,APM,LOW,Draft from general knowledge
-Lazaro Cardenas,Hapag-Lloyd,APM,LOW,Draft from general knowledge
-Lazaro Cardenas,MSC,LCT,LOW,Draft from general knowledge
-Lazaro Cardenas,CMA CGM,LCT,LOW,Draft from general knowledge
-Lazaro Cardenas,COSCO,LCT,LOW,Draft from general knowledge
-Altamira,Maersk,ATP,LOW,Draft from general knowledge
-Altamira,Hapag-Lloyd,ATP,LOW,Draft from general knowledge
-Altamira,MSC,IPM,LOW,Draft from general knowledge
-Altamira,CMA CGM,IPM,LOW,Draft from general knowledge
-Veracruz,Maersk,ICAVE,LOW,Only terminal on file at Veracruz
-Veracruz,MSC,ICAVE,LOW,Only terminal on file at Veracruz
-Veracruz,Hapag-Lloyd,ICAVE,LOW,Only terminal on file at Veracruz
-Veracruz,CMA CGM,ICAVE,LOW,Only terminal on file at Veracruz
+port,line,terminal,evidence,checked,note
+Manzanillo,CMA CGM,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,CMA CGM,SSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,CMA CGM,APM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,CMA CGM,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,CMA CGM,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,CMA CGM,IPM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,COSCO,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,COSCO,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,COSCO,OCUPA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,COSCO,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,COSCO,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Evergreen,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Evergreen,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Evergreen,OCUPA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,Evergreen,LCT,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Veracruz,Evergreen,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Hapag-Lloyd,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Hapag-Lloyd,CONTECON,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,Hapag-Lloyd,APM,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,Hapag-Lloyd,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,Hapag-Lloyd,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Hapag-Lloyd,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,HMM,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,HMM,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,HMM,APM,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,HMM,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Maersk,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,Maersk,APM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Veracruz,Maersk,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Maersk,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Sealand,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,Sealand,APM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Veracruz,Sealand,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Sealand,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Hamburg Sud,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,Hamburg Sud,APM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Veracruz,Hamburg Sud,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Hamburg Sud,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,MSC,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,MSC,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,MSC,LCT,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,MSC,APM,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,MSC,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,MSC,IPM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Altamira,MSC,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,ONE,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,ONE,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,ONE,APM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Lazaro Cardenas,ONE,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,ONE,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,ONE,IPM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Altamira,ONE,ATP,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,OOCL,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,OOCL,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,OOCL,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Veracruz,OOCL,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,OOCL,IPM,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,PIL,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,PIL,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,PIL,OCUPA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,PIL,LCT,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Wan Hai,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Wan Hai,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Wan Hai,OCUPA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Wan Hai,SSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,Wan Hai,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Yang Ming,CONTECON,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,Yang Ming,TIMSA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,Yang Ming,OCUPA,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,Yang Ming,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Manzanillo,ZIM,SSA,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Veracruz,ZIM,ICAVE,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,ZIM,ATP,SCHEDULE,2026-12-30,Seen on a vessel schedule published 28-30 Dec 2026
+Manzanillo,BAL,CONTECON,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,BAL,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Seaboard,ATP,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,X-Press Feeders,ATP,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Altamira,Hugo Stinnes,ATP,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use
+Lazaro Cardenas,SPARX,LCT,LISTED,2026-12-30,The terminal lists the line; no call seen on a current schedule. Confirm before use

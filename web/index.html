@@ -142,7 +142,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
       <label><input type="radio" name="load" id="load_lcl" value="LCL"> Loose cargo (LCL)</label>
     </div>
     <label>Port <select id="port"></select></label>
-    <label>Terminal <small id="terminal_hint">suggested from the shipping line; change it if the arrival notice says otherwise</small><select id="terminal"></select></label>
+    <label>Terminal <small id="terminal_hint">suggested from the shipping line; the arrival notice decides</small><select id="terminal"><option value="">choose</option></select></label>
     <label>Arrival at port <input type="date" id="arrival_date"></label>
     <label>Floor date <small>container touched the ground; blank = arrival</small><input type="date" id="floor_date"></label>
     <label>Gate-out date <small>full container or cargo leaves the port</small><input type="date" id="gate_out_date"></label>
@@ -230,8 +230,9 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     "Leave blank what you do not know: the result says what that changes. Dates are the day the event happens at the port. No client names here.":
       "Deje en blanco lo que no sepa: el resultado dice qué cambia. Las fechas son el día en que ocurre el evento en el puerto. Sin nombres de clientes.",
     "Shipment": "Embarque", "Container and line": "Contenedor y naviera", "Loose cargo": "Carga suelta", "Weight and conditions": "Peso y condiciones", "Inspections and extras": "Inspecciones y extras",
-    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal", "Port": "Puerto", "suggested from the shipping line; change it if the arrival notice says otherwise": "sugerida por la naviera; cámbiela si el aviso de llegada dice otra cosa",
-    "Usual terminal of": "Terminal habitual de", "at": "en", "certainty": "certeza", "LOW": "BAJA", "MEDIUM": "MEDIA", "HIGH": "ALTA", "Change it if the arrival notice says otherwise.": "Cámbiela si el aviso de llegada dice otra cosa.", "No usual terminal on file for this line at this port: choose it.": "No hay terminal habitual registrada para esta naviera en este puerto: elíjala.",
+    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal", "Port": "Puerto", "choose": "elegir", "suggested from the shipping line; the arrival notice decides": "sugerida por la naviera; el aviso de llegada decide",
+    "at": "en", "and": "y", "calls at": "atraca en", "on a current vessel schedule": "en una programación de buques vigente", "Also listed at": "También listada en", "on current schedules. Choose it.": "en programaciones vigentes. Elíjala.",
+    "lists": "lista a", "list": "listan a", "no current call seen: confirm it": "sin arribo visto en una programación vigente: confírmela", "no current call seen: choose it": "sin arribo visto en una programación vigente: elíjala", "The arrival notice decides.": "El aviso de llegada decide.", "No terminal on file for this line at this port: choose it.": "No hay terminal registrada para esta naviera en este puerto: elíjala.",
     "Arrival at port": "Llegada al puerto", "Floor date": "Fecha de piso", "container touched the ground; blank = arrival": "el contenedor tocó piso; vacío = llegada",
     "Gate-out date": "Fecha de salida", "full container or cargo leaves the port": "el contenedor lleno o la carga sale del puerto",
     "Container type": "Tipo de contenedor", "Containers": "Contenedores", "Shipping line": "Naviera", "Bills of lading": "Bills of lading (BL)",
@@ -319,12 +320,20 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
   const portOf = (terminal) => Object.keys(O.ports).find((p) => O.ports[p].includes(terminal));
   let terminalManual = false;
   function suggest() {
+    // Follows terminal-costs/line-terminals.md: one terminal on a current schedule is suggested; several means the arrival notice decides.
     const port = $("port").value, line = $("line").value.trim().toLowerCase(), hint = $("terminal_hint");
-    if (load() === "LCL" || !line) { hint.textContent = t("suggested from the shipping line; change it if the arrival notice says otherwise"); return; }
-    const row = O.line_terminals.find(([p, l]) => p === port && l.toLowerCase() === line);
-    if (!row) { hint.textContent = t("No usual terminal on file for this line at this port: choose it."); return; }
-    if (!terminalManual) { $("terminal").value = row[2]; fillExtras(); }
-    hint.textContent = `${t("Usual terminal of")} ${row[1]} ${t("at")} ${port}, ${t("certainty")} ${t(row[3])}. ${t("Change it if the arrival notice says otherwise.")}`;
+    if (load() === "LCL" || !line) { hint.textContent = t("suggested from the shipping line; the arrival notice decides"); return; }
+    const rows = O.line_terminals.filter(([p, l]) => p === port && l.toLowerCase() === line);
+    if (!rows.length) { hint.textContent = t("No terminal on file for this line at this port: choose it."); return; }
+    const sched = rows.filter((r) => r[3] === "SCHEDULE").map((r) => r[2]), listed = rows.filter((r) => r[3] === "LISTED").map((r) => r[2]);
+    const name = rows[0][1], join = (xs) => xs.join(` ${t("and")} `);
+    let pick = null, text;
+    if (sched.length === 1) { pick = sched[0]; text = `${name} ${t("calls at")} ${pick} ${t("at")} ${port} ${t("on a current vessel schedule")}.` + (listed.length ? ` ${t("Also listed at")} ${join(listed)}.` : ""); }
+    else if (sched.length > 1) text = `${name} ${t("calls at")} ${join(sched)} ${t("at")} ${port} ${t("on current schedules. Choose it.")}`;
+    else if (listed.length === 1) { pick = listed[0]; text = `${pick} ${t("lists")} ${name}, ${t("no current call seen: confirm it")}.`; }
+    else text = `${join(listed)} ${t("list")} ${name} ${t("at")} ${port}, ${t("no current call seen: choose it")}.`;
+    if (pick && !terminalManual) { $("terminal").value = pick; fillExtras(); }
+    hint.textContent = text + " " + t("The arrival notice decides.");
   }
   $("port").addEventListener("change", () => { terminalManual = false; refresh(); suggest(); });
   $("line").addEventListener("input", () => { terminalManual = false; suggest(); });
@@ -348,13 +357,15 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     $("lbl_floor_time").style.display = ocupa ? "" : "none";
     $("lbl_gate_out_time").style.display = ocupa ? "" : "none";
     const sel = $("terminal"), here = O.ports[$("port").value] || O.terminals;
+    sel.options[0].textContent = t("choose");
     for (const opt of sel.options) {
+      if (!opt.value) continue;
       const has = !lcl || O.lcl_terminals.includes(opt.value);
       opt.disabled = !has || !here.includes(opt.value);
       opt.hidden = !here.includes(opt.value);
       opt.textContent = has ? opt.value : opt.value + t(" (no LCL rates)");
     }
-    if (sel.selectedOptions[0]?.hidden) sel.value = here.find((x) => !lcl || O.lcl_terminals.includes(x)) || "";
+    if (sel.selectedOptions[0]?.hidden) sel.value = "";
     fillExtras();
   }
   $("load_fcl").addEventListener("change", refresh);
@@ -378,7 +389,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     if (values.terminal) { $("port").value = portOf(values.terminal) || $("port").value; terminalManual = true; }
     else { terminalManual = false; }
     refresh();
-    if (!values.terminal) $("terminal").value = (O.ports[$("port").value] || O.terminals)[0];
+    if (!values.terminal) $("terminal").value = "";
     fillExtras(); suggest();
   }
   $("ex_fcl").addEventListener("click", () => { setValues(EXAMPLES.fcl); example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days"; calculate(); });
