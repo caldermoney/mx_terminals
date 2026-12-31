@@ -14,3 +14,9 @@ Evergreen,ASK_LINE,ASK,discharge,ASK,ASK,ASK,No daily rate on file
 T.S. Lines,ASK_LINE,ASK,ASK,ASK,ASK,USD 1000 dry; 1500 reefer,No daily rate on file
 Wan Hai,ASK_LINE,ASK,ASK,ASK,ASK,MXN 20000 dry; 30000 special or reefer,No daily rate on file
 HMM,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No daily rate on file
+OOCL,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file
+BAL,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file
+Seaboard,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file
+X-Press Feeders,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file
+Hugo Stinnes,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file
+SPARX,ASK_LINE,ASK,ASK,ASK,ASK,ASK,No demurrage rate or local charge on file

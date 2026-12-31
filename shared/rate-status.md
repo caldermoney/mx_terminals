@@ -12,6 +12,15 @@ Every rate row carries one of the values below. The calculator prints it in the 
 
 Terminals usually raise prices once a year, around July, by 10% to 16%. A `BILLED` or `TARIFF` rate older than 12 months counts as `CHECK`: the calculator downgrades it itself, from `since` or `last_billed`.
 
+### Dates
+
+The calculator compares each terminal rate with the gate-out date, and each published demurrage rate with the return date. The verdict is `fail: Dates: ...`, with the amounts still shown, in two cases:
+
+- **The shipment is older than the rate.** The start is `since`. A rate with only `last_billed` counts from the 1 July before it.
+- **The gate-out is after the terminal's next increase**, taken as the first 1 July after its newest rate date.
+
+Line local charges are not compared: their dates are only when each was first seen.
+
 ## Empty return by line: `certainty` in `../terminal-costs/data/empty_return_by_line.csv`
 
 | Value | Meaning | Printed as |

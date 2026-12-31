@@ -10,7 +10,8 @@ To calculate a shipment, use [shipments/CONTEXT.md](shipments/CONTEXT.md): a scr
 | Port and terminal | Terminal costs. If the user gives the line and port but not the terminal, pick it by the rules in `terminal-costs/line-terminals.md` |
 | Container type, size and quantity | Everything. 40 HC counts as 40 |
 | Dangerous, oversized or refrigerated cargo | Surcharges |
-| Move: `CY_PORT`, `CY_RAIL`, `DOOR_TRUCK` or `DOOR_RAIL` | Demurrage. Use `CY_PORT` if collected at the port |
+| Move: `CY_PORT`, `CY_RAIL`, `DOOR_TRUCK` or `DOOR_RAIL` | Demurrage, and whether the empty return applies. Use `CY_PORT` if collected at the port |
+| Who returns the empty, where, and whether the container is the shipper's own | Empty return. The cases are in `terminal-costs/rules.md` |
 | Free days in the booking confirmation | Demurrage. These are the shipping line's days, often 21 from Asia and 14 from Europe, but not always: read the booking. The 7 storage free days are separate, fixed by the customs law |
 | Floor date: the day the container touched the ground | Both day counts |
 | Planned gate-out date | Storage |
@@ -38,4 +39,5 @@ Before answering, confirm that:
 
 - The storage days and the demurrage days were counted separately.
 - Every container was multiplied, and per-BL charges were not.
+- The rates belong to the shipment's dates: see "Dates" in [shared/rate-status.md](shared/rate-status.md).
 - Each `CHECK`, `CONFIRM` or `ASK` rate is flagged to the reader.

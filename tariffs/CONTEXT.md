@@ -6,7 +6,7 @@ One file per terminal, import FCL and LCL only. All rates are MXN before IVA. Do
 
 | File | Price list | In force from | `use` |
 |---|---|---|---|
-| `SSA.csv` | TEC I public promotional rates | 2025-09-26 | `CHECK`: replaced in Sept 2026; prices known to be old were removed |
+| `SSA.csv` | TEC I public promotional rates | 2026-09-14 | `CURRENT` |
 | `OCUPA.csv` | Public promotional rates | 2026-09-14 | `CURRENT` |
 | `FRIMAN.csv` | SSA bonded warehouse for LCL, Manzanillo | 2026-12-01 | `CURRENT` |
 | `OFFDOCK.csv` | SSA external empty yard, Manzanillo | 2026-03-17 | `CURRENT` |

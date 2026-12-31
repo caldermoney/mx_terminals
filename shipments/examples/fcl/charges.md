@@ -1,6 +1,6 @@
 # fcl: estimated terminal and line charges
 
-Generated 2026-12-30 by `_tools/calculate.py` from [input.md](input.md). Do not edit: change the input and run it again.
+Generated 2026-12-31 by `_tools/calculate.py` from [input.md](input.md). Do not edit: change the input and run it again.
 
 ## Totals
 
@@ -70,6 +70,7 @@ Generated 2026-12-30 by `_tools/calculate.py` from [input.md](input.md). Do not 
 
 ## Possible extras, not in the totals
 
+- Washing the empty, if the yard asks for it: MXN 679.00 per container at SSA. Other yards charge up to 1,550
 - Maersk Equipment Handling Import: USD 30 per container
 - Maersk container guarantee, a refundable deposit: USD 1000 per container
 

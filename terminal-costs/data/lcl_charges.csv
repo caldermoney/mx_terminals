@@ -1,19 +1,19 @@
 terminal,charge,basis,rate_mxn,min_units,applies,status,last_billed,note
-SSA,Administration and control,TON_M3,146.32,9,IF_STORAGE,BILLED,2026-07-20,Inferred: every LCL shipment seen paid storage and this fee
+SSA,Administration and control,TON_M3,146.32,9,IF_STORAGE,BILLED,2026-07-20,Rule printed in the tariff: one charge for the whole stay after the free period
 SSA,Documentation,EVENT,599.5,,ALWAYS,BILLED,2026-07-20,
 SSA,"Delivery, warehouse to truck",TON_M3,624.32,9,ALWAYS,BILLED,2026-07-20,
 SSA,"Storage, paid days 1-15",TON_M3_DAY,179.85,9,IF_STORAGE,BILLED,2026-07-20,
 SSA,"Storage, paid days 16-45",TON_M3_DAY,196.04,9,IF_STORAGE,BILLED,2026-07-20,
-SSA,"Storage, dangerous goods",TON_M3_DAY,341.82,9,IF_STORAGE,CHECK,2026-05-04,Replaces the normal storage rate. Before the July 2026 increase
+SSA,"Storage, paid day 46 on",TON_M3_DAY,213.68,9,IF_STORAGE,TARIFF,2026-09-14,
 SSA,Inspection,TON_M3,609.09,9,IF_INSPECTION,BILLED,2026-07-09,
 SSA,Fumigation inspection,TON_M3,1218.18,9,IF_INSPECTION,BILLED,2026-07-09,
-SSA,Electronic data validation,EVENT,988.11,,IF_EVENT,BILLED,2026-07-01,
+SSA,Electronic data validation,EVENT,1165.97,,IF_EVENT,TARIFF,2026-09-14,Billed at 988.11 until 1 July 2026
 OCUPA,Administration and control,TON_M3,135.16,9,IF_STORAGE,BILLED,2026-09-10,Tariff: one charge for the whole stay after the free period
 OCUPA,Documentation,EVENT,599.5,,ALWAYS,BILLED,2026-09-09,
 OCUPA,Delivery,TON_M3,698.69,9,ALWAYS,BILLED,2026-09-09,Up to 35 t
 OCUPA,"Storage, paid days 1-15",TON_M3_DAY,179.85,9,IF_STORAGE,BILLED,2026-09-10,
-OCUPA,"Storage, paid days 16-45",TON_M3_DAY,196.04,9,IF_STORAGE,TARIFF,,
-OCUPA,"Storage, paid day 46 on",TON_M3_DAY,213.68,9,IF_STORAGE,TARIFF,,
+OCUPA,"Storage, paid days 16-45",TON_M3_DAY,196.04,9,IF_STORAGE,TARIFF,2026-09-14,
+OCUPA,"Storage, paid day 46 on",TON_M3_DAY,213.68,9,IF_STORAGE,TARIFF,2026-09-14,
 OCUPA,Visual inspection,TON_M3,698.69,9,IF_INSPECTION,BILLED,2026-09-01,
 OCUPA,"Extra labour, first shift",PERSON_SHIFT,1491.99,,IF_INSPECTION,BILLED,2026-09-01,
 OCUPA,Electronic data validation,EVENT,1600.0,,IF_EVENT,BILLED,2026-08-28,

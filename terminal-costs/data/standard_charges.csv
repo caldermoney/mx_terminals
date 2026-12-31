@@ -5,7 +5,8 @@ Manzanillo,SSA,DOCUMENTATION,Control electronico y documental,ANY,CONTAINER,950.
 Manzanillo,SSA,PORT_SECURITY,Recargo seguridad (ISPS/PBIP),ANY,CONTAINER,163.79,ALWAYS,BILLED,2024,2026-12-14,
 Manzanillo,SSA,WHARFAGE,Muellaje importacion 20,20,CONTAINER,307.46,ALWAYS,BILLED,2026-07-08,2026-11-02,
 Manzanillo,SSA,WHARFAGE,Muellaje importacion 40,40,CONTAINER,340.23,ALWAYS,BILLED,2026-07-08,2026-12-14,
-Manzanillo,SSA,ADMIN_FEE,Servicio de Administracion y Control 0-9999 DI,ANY,CONTAINER,4869.92,IF_STORAGE,BILLED,2026-07-24,2026-12-14,Once per container when at least 1 storage day is paid
+Manzanillo,SSA,WHARFAGE,"Muellaje importacion, mas de 20 pies",45,CONTAINER,340.23,ALWAYS,TARIFF,2026-09-14,,The list prints one rate for every container over 20 ft
+Manzanillo,SSA,ADMIN_FEE,Servicio de Administracion y Control 0-9999 DI,ANY,CONTAINER,4869.92,IF_STORAGE,BILLED,2026-07-24,2026-12-14,Rule printed in the tariff: one charge for the whole stay after the free period; charged again if the container re-enters
 Manzanillo,OCUPA,VESSEL_TO_YARD,Muelle-patio lleno,ANY,CONTAINER,4949.3,ALWAYS,BILLED,2026-07-08,2026-12-14,Doubled on Sundays and holidays; see extras.csv
 Manzanillo,OCUPA,YARD_TO_TRUCK,Entrega impo lleno,ANY,CONTAINER,3778.86,ALWAYS,BILLED,2026-07-08,2026-12-14,
 Manzanillo,OCUPA,DOCUMENTATION,Control electronico y documental,ANY,CONTAINER,950.0,ALWAYS,BILLED,2026-02-11,2026-12-14,

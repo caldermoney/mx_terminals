@@ -1,6 +1,6 @@
 # Import charges: how to calculate port terminal and shipping line costs in Mexico
 
-This workspace lets any AI model work out what a sea import costs at the port terminal and at the shipping line. It covers full containers (FCL) and loose cargo (LCL). Export is not covered. When the rates were last checked is in [shared/sources.md](shared/sources.md).
+This workspace lets any AI model work out what a sea import costs at the port terminal and at the shipping line. It covers full containers (FCL) and loose cargo (LCL). It does not cover export, ocean freight, origin charges, trucking or customs duties. When the rates were last checked is in [shared/sources.md](shared/sources.md).
 
 ## Where things live
 

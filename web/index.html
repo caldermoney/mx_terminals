@@ -166,7 +166,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     <label>Delivery date <small>only if return date unknown: return = delivery + 1</small><input type="date" id="delivery_date"></label>
     <label class="wide">Empty return yard <small>only if the return instruction names it</small><input id="empty_yard" list="dl_yards"></label>
     <label class="check"><input type="checkbox" id="client_returns_empty"> Client returns the empty</label>
-    <label class="check"><input type="checkbox" id="shipper_owned"> Shipper-owned container (no demurrage)</label>
+    <label class="check"><input type="checkbox" id="shipper_owned"> Shipper-owned container (no demurrage, no empty return)</label>
   </fieldset>
 
   <fieldset id="fs_lcl" class="hidden">
@@ -241,7 +241,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     "Empty return date": "Fecha de devolución del vacío", "the line receives the empty": "la naviera recibe el vacío",
     "Delivery date": "Fecha de entrega", "only if return date unknown: return = delivery + 1": "solo si no se sabe la devolución: devolución = entrega + 1",
     "Empty return yard": "Patio de devolución", "only if the return instruction names it": "solo si la instrucción de devolución lo nombra",
-    "Client returns the empty": "El cliente devuelve el vacío", "Shipper-owned container (no demurrage)": "Contenedor del embarcador (sin demoras)",
+    "Client returns the empty": "El cliente devuelve el vacío", "Shipper-owned container (no demurrage, no empty return)": "Contenedor del embarcador (sin demoras ni retorno de vacío)", "Rates of another period": "Tarifas de otro periodo", "The rates on file are not those of this shipment's dates. Do not quote these totals.": "Las tarifas registradas no son las de las fechas de este embarque. No cotice estos totales.",
     "Deconsolidation date": "Fecha de desconsolidación", "day 1 of LCL storage": "día 1 del almacenaje LCL", "Volume, m³": "Volumen, m³", "instead of pieces": "en lugar de bultos",
     "Pieces": "Bultos", "count x length x width x height in cm, joined with +": "cantidad x largo x ancho x alto en cm, unidos con +",
     "Weight, kg": "Peso, kg", "LCL always; FCL at ATP, IPM, ICAVE or per-tonne inspections": "LCL siempre; FCL en ATP, IPM, ICAVE o inspecciones por tonelada",
@@ -336,7 +336,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     hint.textContent = text + " " + t("The arrival notice decides.");
   }
   $("port").addEventListener("change", () => { terminalManual = false; refresh(); suggest(); });
-  $("line").addEventListener("input", () => { terminalManual = false; suggest(); });
+  $("line").addEventListener("input", suggest);
   $("terminal").addEventListener("change", () => { terminalManual = true; });
   for (const l of O.lines) $("dl_lines").append(new Option(l));
   for (const y of O.yard_names) $("dl_yards").append(new Option(y));
@@ -435,7 +435,7 @@ def run(text):
         sys.stdout, sys.stderr = old
     return json.dumps(dict(
         charges=charges, check=verdict, lines=c.lines, days=[[str(x) for x in d] for d in c.days],
-        missing=c.missing, confirm=list(dict.fromkeys(c.confirm)), notes=list(dict.fromkeys(c.notes)), possible=list(dict.fromkeys(c.possible)),
+        missing=c.missing, dates=c.dates, confirm=list(dict.fromkeys(c.confirm)), notes=list(dict.fromkeys(c.notes)), possible=list(dict.fromkeys(c.possible)),
         refs=[dict(message=r["message"], text=c.ref_text(r)) for r in c.refs], ref_mxn=c.ref_total("MXN"), ref_usd=c.ref_total("USD"),
         billable=getattr(c, "billable", None), fx=c.num("usd_mxn"), log=buf.getvalue()))
 `;
@@ -527,6 +527,7 @@ def run(text):
     }
     out.push("");
     for (const cur of ["MXN", "USD"]) { const x = totals(r, cur); if (x.before) out.push(`${cur}: ${money(x.before)} ${t("before IVA")}, ${t("IVA")} ${money(x.iva)}, ${money(x.total)} ${t("with IVA")}`); }
+    if (r.dates.length) out.push("", t("Rates of another period") + ": " + r.dates.join("; "));
     if (r.missing.length) out.push("", t("Incomplete") + ": " + r.missing.join("; "));
     out.push("", t("This is an estimate, settled at the real invoice."));
     return out.join("\n");
@@ -576,7 +577,7 @@ def run(text):
       return;
     }
     const fail = r.check.startsWith("fail"), confirm = r.confirm.length > 0;
-    const verdict = t(fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate");
+    const verdict = t(r.dates.length ? "Rates of another period" : fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate");
     const notes = [...r.notes, ...r.possible.map((x) => t("Possible extra, not in the totals") + ": " + x)];
     box.innerHTML = `
       <div class="toolbar">
@@ -586,7 +587,8 @@ def run(text):
         <button type="button" class="small" id="copy_md">${t("Copy full result")}</button>
       </div>
       ${example ? `<p class="note">${t("Example shipment: ")}${esc(t(example))}${t(". Change the fields for your own.")}</p>` : ""}
-      ${fail ? `<div class="warn-box"><b>${t("The totals leave out what is missing. Do not quote them as final.")}</b>${list(r.missing.filter((m) => !r.refs.some((x) => x.message === m)))}</div>` : ""}
+      ${r.dates.length ? `<div class="warn-box"><b>${t("The rates on file are not those of this shipment's dates. Do not quote these totals.")}</b>${list(r.dates)}</div>` : ""}
+      ${r.missing.length ? `<div class="warn-box"><b>${t("The totals leave out what is missing. Do not quote them as final.")}</b>${list(r.missing.filter((m) => !r.refs.some((x) => x.message === m)))}</div>` : ""}
       ${r.refs.length ? `<div class="warn-box"><b>${t("Missing rates")}</b><p class="note">${t("Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.")}</p>
         <div class="tbl"><table class="refs"><thead><tr><th>${t("Rate missing")}</th><th>${t("Highest on file, for reference")}</th></tr></thead><tbody>${r.refs.map((x) => `<tr><td>${esc(x.message)}</td><td>${esc(x.text)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
       <div class="tbl">${itemsTable(summary(r))}</div>

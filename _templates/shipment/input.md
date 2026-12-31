@@ -17,12 +17,12 @@ Dates are YYYY-MM-DD. Do not write client names here. Text after ` #` is ignored
 - line:                      # Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE, COSCO, Evergreen...
 - bls: 1
 - free_days:                 # demurrage free days from the shipping line, in the booking: often 21 from Asia and 14 from Europe, but check. Not the 7 storage free days, which the law fixes. Blank = the line's published standard, if any
-- move: CY_PORT              # CY_PORT, CY_RAIL, DOOR_TRUCK or DOOR_RAIL
+- move: CY_PORT              # CY_PORT, CY_RAIL, DOOR_TRUCK or DOOR_RAIL. Decides demurrage and whether the empty return applies
 - delivery_date:             # used only if empty_return_date is blank: return = delivery + 1 day
 - empty_return_date:         # the line receives the empty
-- empty_yard:                # only if the return instruction names it, as in empty_return_by_yard.csv
-- client_returns_empty: no
-- shipper_owned: no          # yes = no demurrage
+- empty_yard:                # only if the return instruction names it, as in empty_return_by_yard.csv. NONE = the line approved that it is not returned
+- client_returns_empty: no   # yes = no empty return charge
+- shipper_owned: no          # yes = no demurrage and no empty return
 
 ## LCL only
 
