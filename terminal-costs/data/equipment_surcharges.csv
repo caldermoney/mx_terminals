@@ -1,26 +1,32 @@
-terminal,condition,surcharge_pct,applies_to,seen_on_invoice,note
-SSA,DANGEROUS_GOODS,100,all moves and storage,no,
-SSA,REEFER,100,all moves and storage,no,
-SSA,OVERSIZED,100,all moves and storage,yes,"Moves of an out-of-gauge or open top container were billed at twice the rate. On storage: 100% for height, 100% for each side"
-SSA,SUNDAY_HOLIDAY,100,services on that day,no,A terminal notice says Sunday delivery of import containers carries no surcharge
-OCUPA,DANGEROUS_GOODS,100,all moves and storage,no,
-OCUPA,REEFER,100,all moves and storage,no,
-OCUPA,OVERSIZED,100,all moves and storage,no,"On storage: 100% for height, 100% for each side"
-OCUPA,SUNDAY_HOLIDAY,100,services on that day,yes,
-CONTECON,DANGEROUS_GOODS,100,all moves and storage,no,IMO class 1 and 7: 200%
-CONTECON,OVERSIZED,100,all moves and storage,no,"100% for height, 100% for each side"
-CONTECON,REEFER,,,no,No general surcharge printed; use the reefer items in the tariff
-TIMSA,DANGEROUS_GOODS,100,all moves and storage,no,
-TIMSA,OVERSIZED,100,all moves and storage,no,
-APM,DANGEROUS_GOODS,100,all moves and storage,no,
-APM,OVERSIZED,100,all moves and storage,no,
-APM,DAMAGED_OR_NOT_STACKABLE,200,storage,no,
-LCT,DANGEROUS_GOODS,100,all moves and storage,no,
-LCT,OVERSIZED,100,all moves and storage,no,
-LCT,OPEN_TOP_FLAT_RACK_ISOTANK,100,all moves and storage,no,Applies to the equipment type even when the cargo is in gauge
-ICAVE,DANGEROUS_GOODS,100,all moves and storage,no,
-ICAVE,SPECIAL_CARGO,100,all moves and storage,no,
-IPM,DANGEROUS_GOODS,50,packages only,no,"Outside packages, a flat charge applies; see extras.csv"
-IPM,OVERSIZED,50,packages only,no,
-IPM,OUTSIDE_08_23_SUNDAY_HOLIDAY,65,packages only,no,Confirm the hours in the package list
-ATP,ANY_SPECIAL,,,no,The registered tariff text on surcharges was not extracted. Ask ATP
+terminal,condition,surcharge_pct,applies_to,from_stay_day,seen_on_invoice,note
+SSA,DANGEROUS_GOODS,100,all moves and storage,,no,
+SSA,REEFER,100,all moves and storage,,no,
+SSA,OVERSIZED,100,all moves and storage,,yes,"Moves of an out-of-gauge or open top container were billed at twice the rate. On storage: 100% for height, 100% for each side"
+SSA,SUNDAY_HOLIDAY,100,services on that day,,no,A terminal notice says Sunday delivery of import containers carries no surcharge
+OCUPA,DANGEROUS_GOODS,100,all moves and storage,,no,
+OCUPA,REEFER,100,all moves and storage,,no,
+OCUPA,OVERSIZED,100,all moves and storage,,no,"On storage: 100% for height, 100% for each side"
+OCUPA,SUNDAY_HOLIDAY,100,services on that day,,yes,
+CONTECON,DANGEROUS_GOODS,100,all moves and storage,,no,IMO class 1 and 7: 200%
+CONTECON,OVERSIZED,100,all moves and storage,,no,"100% for height, 100% for each side"
+CONTECON,REEFER,,,,no,No general surcharge printed; use the reefer items in the tariff
+TIMSA,DANGEROUS_GOODS,100,all moves and storage,,no,
+TIMSA,OVERSIZED,100,all moves and storage,,no,
+APM,DANGEROUS_GOODS,100,all moves and storage,,no,
+APM,OVERSIZED,100,all moves and storage,,no,
+APM,DAMAGED_OR_NOT_STACKABLE,200,storage,,no,
+LCT,DANGEROUS_GOODS,100,all moves and storage,,no,
+LCT,OVERSIZED,100,all moves and storage,,no,
+LCT,OPEN_TOP_FLAT_RACK_ISOTANK,100,all moves and storage,,no,Applies to the equipment type even when the cargo is in gauge
+ICAVE,DANGEROUS_GOODS,100,all moves and storage,,no,
+ICAVE,SPECIAL_CARGO,100,all moves and storage,,no,
+IPM,DANGEROUS_GOODS,50,packages only,,no,"Outside packages, a flat charge applies; see extras.csv"
+IPM,OVERSIZED,50,packages only,,no,
+IPM,OUTSIDE_08_23_SUNDAY_HOLIDAY,65,packages only,,no,Confirm the hours in the package list
+ATP,ANY_SPECIAL,,,,no,The registered tariff text on surcharges was not extracted. Ask ATP
+SSA,LONG_STAY,200,"storage, containers",60,no,"Tariff rule 5.3.4. Day 1 is the day the container enters, so it starts on paid day 53. Also applied in a declared high-occupancy contingency (5.3.6)"
+OCUPA,LONG_STAY,200,"storage, containers",70,no,"From the terminal charges guide, read from the OCUPA tariff. Starts on paid day 63"
+SSA,LCL_DANGEROUS_GOODS,100,"LCL delivery, inspection and storage",,yes,Billed at exactly double in April and May 2026. Documentation and administration were not doubled
+OCUPA,LCL_DANGEROUS_GOODS,100,"LCL delivery, inspection and storage",,no,Printed in the tariff
+SSA,LCL_OVERSIZED,100,"LCL delivery, inspection and storage",,no,Printed in the tariff
+OCUPA,LCL_OVERSIZED,100,"LCL delivery, inspection and storage",,no,Printed in the tariff

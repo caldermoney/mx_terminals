@@ -1,6 +1,6 @@
 # Sources: which original files each part of the harness came from
 
-You do not need the original files to calculate. They are the evidence behind the rates, and they are kept outside this workspace because some hold client data. Written 30 December 2026.
+You do not need the original files to calculate. They are the evidence behind the rates, and they are kept outside this workspace because some hold client data. Rates checked 31 December 2026.
 
 ## Price lists (`terminal charges/Port rates/`)
 
@@ -8,8 +8,8 @@ You do not need the original files to calculate. They are the evidence behind th
 
 | Harness file | Original PDF |
 |---|---|
-| `tariffs/SSA.csv` | `Tarifas-Manzanillo.pdf` |
-| `terminal-costs/data/line_terminals.csv` | `terminal-costs/line-terminals.md`: vessel schedules and terminal line lists of 28-30 December 2026, with links in that file |
+| `tariffs/SSA.csv` | `Tarifas-Manzanillo.pdf`, in force 14 September 2026: https://www.ssamarine.mx/assets/pdf/Tarifas-Manzanillo.pdf. The rows come from the consolidated rate file; the headings and rules were checked in the PDF on 31 December 2026 |
+| `terminal-costs/data/line_terminals.csv` | Vessel schedules and terminal line lists: links and dates in the Sources table of `terminal-costs/line-terminals.md` |
 | `tariffs/OCUPA.csv` | `CONFIGURACIONES_Plantillas_PUBLICDOCS_2026-09-14 TM Tarifa publica promocional...pdf` |
 | `tariffs/FRIMAN.csv` | `CONFIGURACIONES_Plantillas_PUBLICDOCS_2026.11.25. LCL Tarifa promocional RE.pdf` |
 | `tariffs/OFFDOCK.csv` | `2026.03.17 Tarifas Maniobras-Patio Externo ING.pdf`; same content in `2026.03.17 ZLO-Off Dock Rates.pdf` |
@@ -28,7 +28,7 @@ Not used: `2026.07.01 Tarifas Maniobras-TEC ING.pdf` and `2026.07.01 Tarifas Man
 | Harness file | Came from |
 |---|---|
 | `terminal-costs/data/`, rows `BILLED` | `Terminal invoices 2024-2026.xlsx`: 671 terminal invoices. Depot and wash prices come from the terminal charges guide |
-| `terminal-costs/data/`, rows `TARIFF` | The price lists above. SSA storage comes from the tariff of 14 September 2026, read online; that PDF is not in the folder |
+| `terminal-costs/data/`, rows `TARIFF` | The price lists above. The SSA tariff of 14 September 2026 was read online; that PDF is not in the folder. OCUPA's long stay surcharge comes from the terminal charges guide |
 | `terminal-costs/rules.md`, `terminal-costs/lcl.md` | The terminal charges guide, corrected against the invoices and price lists |
 | `line-costs/data/demurrage_tariffs.csv` | `Demurrage quoting files/demurrage_tariffs.csv`: same current rates, without the expired ones |
 | `line-costs/data/line_rules.csv`, `line-costs/rules.md` | `demurrage-guide.md` and `demurrage_line_rules.csv`, corrected against the invoices |

@@ -1,6 +1,6 @@
 # Charge items: the names, units and usual amounts we quote and invoice
 
-Use this to turn calculated costs into quote lines. It covers sea imports. Item names come from the active charge catalog of 30 December 2026. Usual amounts come from 37 sea quotes (2 November to 28 December 2026), 52 sea invoices (30 October to 29 December) and 11 final cost reconciliations. No client data is included.
+Use this to turn calculated costs into quote lines. It covers sea imports. Item names come from the active charge catalog; its export date is in [sources.md](sources.md). Usual amounts come from 37 sea quotes (2 November to 28 December 2026), 52 sea invoices (30 October to 29 December) and 11 final cost reconciliations. No client data is included.
 
 These are selling amounts and habits, not costs. For the real cost, use `../terminal-costs/` and `../line-costs/`.
 
@@ -20,14 +20,14 @@ These are selling amounts and habits, not costs. For the real cost, use `../term
 | Previo / inspeccion en origen | Container | Our price | 530 for one container; 330 each for two or more | 0% |
 | Flete maritimo FCL | Container | Our price | Ask. See "Freight" | 0% |
 | Cargos de origen agente | Container | At cost | 175 | 0% |
-| Cargos de naviera (contenedor) | Container | At cost | 105 | 0% |
-| Cargos collect | Shipment | At cost | 110 | 16% |
+| Cargos de naviera (contenedor) | Container | At cost | **Calculate it** by line. Old habit: 105 | 0% |
+| Cargos collect | Shipment | At cost | **Calculate it** by line. Old habit: 110 | 16% |
 | Gestion logistica | Container in quotes, Shipment in the catalog | Our fee | 450; often 400 for two or more containers | 16% |
 | Seguro de Carga | Shipment | Our price | 0.5% of the invoice value, minimum 90 | 16% |
 | **MXN part** | | | | |
 | Maniobras de Terminal | Container | At cost | **Calculate it**: release charges, plus the administration fee if the quote has storage days. Old habit: 14,500 | 16% |
 | Retorno de Vacio | Container | At cost | **By shipping line**: 5,000 to 5,750 at Manzanillo, 5,500 if the line is not known | 16% |
-| Almacenaje en terminal | Container-day | At cost | 2,800 x containers x days. 3 days; 4 or 5 in some mid-December quotes | 16% |
+| Almacenaje en terminal | Container-day | At cost | **The terminal's real rate** for each day. Old habit: 2,800 x containers x days. 3 days; 4 or 5 in some mid-December quotes | 16% |
 | Previo en Destino | Container | Our price | 10,500 to 12,500, only if expected | 16% |
 | Gestion aduanal | Declaration | Our fee | 10,000; often 8,000 for two or more containers | 16% |
 | Entrega a destino | Shipment | Our price | See "Delivery" | 16% |
@@ -76,7 +76,7 @@ Also active, with little or no use seen: Cargos de terminal en origen / transito
 |---|---|
 | Release charges, administration fee, cleaning | Maniobras de Terminal |
 | Empty return | Retorno de Vacio |
-| Daily storage | Almacenaje en terminal |
+| Daily storage, with its long stay surcharge | Almacenaje en terminal |
 | DESYCON, previo ocular, extra labour for an inspection | Previo en Destino |
 | Line charges per container | Cargos de naviera (contenedor) |
 | Line charges per BL | Cargos collect |
@@ -84,7 +84,7 @@ Also active, with little or no use seen: Cargos de terminal en origen / transito
 
 ## Two rules set on 30 December 2026
 
-1. **Retorno de Vacio is its own line** in every FCL quote, one per container. Take the price from `../terminal-costs/data/empty_return_by_line.csv`, and the higher figure if there is a range. Leave it out only if the client returns the container.
+1. **Retorno de Vacio is its own line** in every FCL quote where it applies, one per container. Take the price from `../terminal-costs/data/empty_return_by_line.csv`, and the higher figure if there is a range. Leave it out only in the cases listed under Empty return in `../terminal-costs/rules.md`, such as when the client returns the container or the line delivers to the door.
 2. **Add the administration fee to Maniobras de Terminal whenever the quote has storage days.** One per container, from the `ADMIN_FEE` row in `../terminal-costs/data/standard_charges.csv`. Comment for the line: "Incluye cargo de administracion de la terminal, aplicable solo si se genera almacenaje".
 
 Example, one 40 ft at SSA with Hapag-Lloyd and 3 storage days, MXN before IVA:
@@ -153,4 +153,6 @@ Some repeat clients are invoiced at real cost instead of the estimate.
 
 In 2 of 3 LCL reconciliations, Maniobras also ended above the estimate: 15,503 against 7,500, and 22,480 against 14,500.
 
-The flat line charges, USD 105 per container plus 110, do not cover every line. They fall short with Maersk and T.S. Lines, and with CMA CGM from two containers. Calculate the line's real charges in `../line-costs/` and warn if they are higher.
+What the rates give today, 40 ft at Manzanillo: about 15,000 to 15,800 per container with no storage and no inspection, now as two lines of about 10,000 for Maniobras and 5,000 to 5,750 for Retorno de Vacio; and 2,828 to 3,128 a day for paid days 1 to 3, plus the administration fee once, against the habitual 2,800.
+
+The flat line charges, USD 105 per container plus 110, do not cover every line. They fall short with Maersk and T.S. Lines, and with CMA CGM from two containers. Quote the line's real charges from `../line-costs/`, as decided in [quoting-policy.md](quoting-policy.md).

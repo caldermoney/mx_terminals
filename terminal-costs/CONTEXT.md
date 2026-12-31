@@ -16,7 +16,7 @@ Load only when needed:
 - `data/extras.csv` for inspections, cleaning, appointment changes and reefer connection
 - `data/equipment_surcharges.csv` for dangerous, oversized or refrigerated cargo, special equipment, Sundays and holidays
 - `data/lcl_charges.csv` and `lcl.md` for loose cargo
-- `data/line_terminals.csv` and `line-terminals.md` when the user names the line but not the terminal: where each line calls at each port. One `SCHEDULE` terminal: suggest it. Several: do not guess, ask for the terminal or quote each one. `LISTED` means the terminal lists the line but no current call was seen: confirm it
+- `data/line_terminals.csv` and `line-terminals.md` when the user names the line but not the terminal: where each line calls at each port, and the rules for picking one
 
 In long files, read only the rows of the terminal you need.
 
@@ -24,8 +24,8 @@ In long files, read only the rows of the terminal you need.
 
 1. Loose cargo: go to `lcl.md` and stop here.
 2. Add every `ALWAYS` row for the terminal and size. Rows with basis `TON` multiply by cargo weight.
-3. Add one empty return per container.
-4. Count paid storage days. If there are any, price each day at its own step, then add every `IF_STORAGE` row.
+3. Add one empty return per container, if it applies: the table under Empty return in `rules.md`.
+4. Count paid storage days. If there are any, price each day at its own step, add the long stay surcharge if it is reached, then add every `IF_STORAGE` row.
 5. Add inspection charges if one is expected.
 6. Apply surcharges.
 

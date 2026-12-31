@@ -1,4 +1,4 @@
-# example-fcl: estimated terminal and line charges
+# 2026-12-01-mzo-ssa-40hc: estimated terminal and line charges
 
 Generated 2026-12-30 by `_tools/calculate.py` from [input.md](input.md). Do not edit: change the input and run it again.
 
@@ -77,5 +77,6 @@ Generated 2026-12-30 by `_tools/calculate.py` from [input.md](input.md). Do not 
 
 - Public holidays are not detected. A holiday move can carry a surcharge.
 - Empty return ranges from 5,000 to 5,750 MXN; the higher figure is used.
+- free_days not given: Maersk's published standard of 7 days used. The booking may give more.
 
 This is an estimate, settled at the real invoice.

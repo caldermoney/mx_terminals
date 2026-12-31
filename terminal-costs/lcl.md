@@ -8,7 +8,10 @@ Rates are in `data/lcl_charges.csv`, for SSA and OCUPA at Manzanillo. For other 
 2. Free storage is 7 days. Day 1 is the **deconsolidation date**, not the day the container touched the floor.
 3. Storage = billable quantity x paid days x daily rate. Each day is priced at its own step.
 4. Add every `ALWAYS` row, and every `IF_STORAGE` row when at least one day is paid.
-5. `TON_M3` rows multiply by billable quantity. `EVENT` rows are flat.
+5. Dangerous or oversized cargo doubles delivery, inspection and storage, not documentation or administration. SSA billed it this way for dangerous cargo; the rest is from the tariffs. The rows are `LCL_...` in `data/equipment_surcharges.csv`.
+6. SSA quotes case by case over 35 t or m3, or for a piece over 3.5 t or with a side over 1.4 m.
+7. SSA's printed rule 13 charges every day at the rate of the last step reached. In July 2026 it billed step by step, so step by step is used here.
+8. `TON_M3` rows multiply by billable quantity. `EVENT` rows are flat.
 
 ## Example
 

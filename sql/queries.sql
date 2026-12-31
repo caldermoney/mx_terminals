@@ -21,8 +21,8 @@ SELECT ROUND(SUM(rate_mxn) * :containers, 2) AS amount, GROUP_CONCAT(charge || '
 FROM standard_charges WHERE terminal = :terminal AND applies = 'ALWAYS' AND basis = 'CONTAINER' AND size_ft IN ('ANY', CAST(:size AS TEXT));
 
 -- name: release_by_weight
--- :terminal :tonnes (total cargo weight)
-SELECT charge, rate_mxn, ROUND(rate_mxn * :tonnes, 2) AS amount FROM standard_charges
+-- :terminal :tonnes (total cargo weight; charged in whole tonnes, rounded up)
+SELECT charge, rate_mxn, ROUND(rate_mxn * (CAST(:tonnes AS INTEGER) + (:tonnes > CAST(:tonnes AS INTEGER))), 2) AS amount FROM standard_charges
 WHERE terminal = :terminal AND applies = 'ALWAYS' AND basis = 'TON';
 
 -- name: demurrage
