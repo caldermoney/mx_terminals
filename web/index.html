@@ -1,305 +1,321 @@
 <!DOCTYPE html>
-<html lang="en" id="html">
+<html lang="es" id="html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Import charges calculator</title>
+<title>Calculadora de importación</title>
 <meta name="claude:search" content="Calculator for what a sea import into Mexico costs at the port terminal and at the shipping line. Fill in the terminal, container, line and dates of a shipment, FCL or LCL, and get the terminal handling, storage, empty return, line local charges and demurrage in MXN and USD before IVA, with the status of every rate. Also known as the port charges, demurrage or almacenaje estimator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Form on the left, result on the right; one column on a phone. Steel and signal colours of a container yard. */
-  --paper: #f4f5f3;
-  --panel: #ffffff;
-  --ink: #1c2430;
-  --muted: #5d6877;
-  --rule: #d6dbe0;
-  --accent: #1f5f8b;
-  --accent-ink: #ffffff;
-  --good: #2e7d4f;
-  --warn: #b26a00;
-  --bad: #b3261e;
-  --tint: #e9eef3;
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+  /* Transvecto brand for internal tools: see CONTEXT.md. Orange only on the main button, the active tab and the focus ring. */
+  --page: #F2F2F2; --card: #FFFFFF; --ink: #0A0A0A; --ink-2: #2D2D2D; --muted: #545454; --rule: #E5E5E5; --hover: #F2F2F2; --float: #FFFFFF;
+  --orange: #F26B1F; --on-orange: #FFFFFF; --green: #22C55E; --amber: #FACC15; --red: #EF4444;
+  --radius: 8px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #151a20; --panel: #1d242c; --ink: #e8ecf0; --muted: #9aa6b3; --rule: #333d48;
-    --accent: #6fb0e0; --accent-ink: #0f1a24; --good: #6fc08e; --warn: #e3a94a; --bad: #ef7b73; --tint: #242d37;
+    --page: #0A0A0A; --card: #0A0A0A; --ink: #F2F2F2; --ink-2: #F2F2F2; --muted: #A3A3A3; --rule: #2D2D2D; --hover: #171717; --float: #171717; --on-orange: #0A0A0A;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #151a20; --panel: #1d242c; --ink: #e8ecf0; --muted: #9aa6b3; --rule: #333d48;
-  --accent: #6fb0e0; --accent-ink: #0f1a24; --good: #6fc08e; --warn: #e3a94a; --bad: #ef7b73; --tint: #242d37;
+  --page: #0A0A0A; --card: #0A0A0A; --ink: #F2F2F2; --ink-2: #F2F2F2; --muted: #A3A3A3; --rule: #2D2D2D; --hover: #171717; --float: #171717; --on-orange: #0A0A0A;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font: 15px/1.5 var(--body); padding: 0 16px 48px; }
-header { max-width: 1240px; margin: 0 auto; padding: 28px 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; border-bottom: 1px solid var(--rule); }
-h1 { font: 700 26px/1.15 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-header p { margin: 0; color: var(--muted); }
-#lang { align-self: center; }
-#status { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-#status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warn); }
-#status.ready .dot { background: var(--good); }
-#status.error .dot { background: var(--bad); }
-main { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: 24px; padding-top: 20px; align-items: start; }
-@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
-form, #result { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
-form { padding: 18px 20px 20px; min-width: 0; }
-fieldset { border: 0; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; }
-fieldset.hidden { display: none; }
-legend { font: 600 12px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 12px; display: block; width: 100%; grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 14px; }
-fieldset:first-of-type legend { border-top: 0; padding-top: 0; }
-label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
-label.wide { grid-column: 1 / -1; }
-label small { color: var(--muted); font-size: 12px; }
-input, select, textarea { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; padding: 7px 9px; width: 100%; min-width: 0; }
-input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-input[type="number"] { font-variant-numeric: tabular-nums; }
-.radio { grid-column: 1 / -1; display: flex; gap: 8px; }
-.radio label { flex: 1; flex-direction: row; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--rule); border-radius: 5px; padding: 8px; cursor: pointer; color: var(--ink); font-weight: 500; }
-.radio label:has(input:checked) { border-color: var(--accent); background: var(--tint); }
-.radio input { width: auto; margin: 0; }
-.check { flex-direction: row; align-items: center; gap: 8px; color: var(--ink); padding-top: 22px; }
-.check input { width: auto; margin: 0; }
-.extras { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; gap: 8px; align-items: end; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-button { font: 500 14px/1 var(--body); padding: 10px 14px; border-radius: 5px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
-button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
-button:disabled { opacity: 0.55; cursor: wait; }
-button.small { padding: 7px 10px; font-size: 13px; }
-#result { padding: 20px 24px 24px; min-height: 320px; }
-#result.empty { color: var(--muted); display: grid; place-items: center; text-align: center; }
-.verdict { display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--tint); }
-.verdict::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
-.verdict.fail::before { background: var(--bad); }
-.verdict.warn::before { background: var(--warn); }
-.tiles-unused { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
-.tile { background: var(--tint); border-radius: 6px; padding: 10px 12px; }
-.tile span { display: block; font-size: 12px; color: var(--muted); }
-.tile b { display: block; font: 600 22px/1.2 var(--display); font-variant-numeric: tabular-nums; margin-top: 2px; }
-.tile i { font-style: normal; font-size: 12px; color: var(--muted); }
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-.toolbar .verdict { margin-right: auto; }
-#result h2 { font: 600 15px/1.3 var(--display); margin: 22px 0 8px; }
-.switch { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); cursor: pointer; }
-.switch input { width: auto; margin: 0; }
-.tbl { overflow-x: auto; margin: 6px 0 10px; }
-table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { font-weight: 600; color: var(--muted); font-size: 12px; white-space: nowrap; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-tr.group td { font: 600 12px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--tint); padding-top: 9px; padding-bottom: 9px; }
-tr.item td { font-weight: 500; }
-tr.part td { font-size: 12.5px; color: var(--muted); border-bottom-color: transparent; padding-top: 3px; padding-bottom: 3px; }
-tr.part td:first-child { padding-left: 24px; }
-tr.part + tr.item td, tr.part + tr.group td { border-top: 1px solid var(--rule); }
-.dim { display: block; font-size: 11.5px; color: var(--muted); }
+body { background: var(--page); color: var(--ink); font: 400 15px/22px Inter, system-ui, sans-serif; padding: 0 24px 64px; }
+.hidden { display: none !important; }
+header, main { max-width: 1240px; margin: 0 auto; }
+header { padding: 24px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+header > div:first-child { margin-right: auto; }
+h1 { font: 600 28px/32px Inter, system-ui, sans-serif; margin: 0; }
+h2 { font: 600 22px/28px Inter, system-ui, sans-serif; margin: 0; }
+h3 { font: 600 18px/24px Inter, system-ui, sans-serif; margin: 32px 0 8px; }
+.sub, .note, small { font-size: 13px; line-height: 18px; color: var(--muted); font-weight: 400; }
+.sub, .note { margin: 0; }
+.note { max-width: 72ch; }
+main { display: grid; grid-template-columns: minmax(320px, 448px) minmax(0, 1fr); gap: 24px; align-items: start; }
+form, #result { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 32px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+legend { font: 600 18px/24px Inter, system-ui, sans-serif; padding: 0; margin-bottom: 16px; }
+.wide { grid-column: 1 / -1; }
+
+/* tabs: the active one in black with a thin orange line */
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--rule); margin-bottom: 24px; }
+.tabs label { padding: 8px 0; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-2); cursor: pointer; }
+.tabs label:has(input:checked) { border-color: var(--orange); color: var(--ink); font-weight: 600; }
+.tabs label:has(input:focus-visible) { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > span { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--ink); }
+input, select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; height: 40px; width: 100%; min-width: 0; }
+input::placeholder { color: var(--muted); opacity: 1; }
+input:focus, select:focus, button:focus-visible, summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--red); }
+.field .err { color: var(--ink); font-weight: 500; }
+.check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+.check input { width: 16px; height: 16px; margin: 3px 0 0; flex: none; accent-color: var(--ink); }
+.check small { display: block; }
+
+button { font: 500 15px/22px Inter, system-ui, sans-serif; min-height: 40px; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+button:hover { background: var(--hover); }
+button.primary { background: var(--orange); border-color: var(--orange); color: var(--on-orange); font-weight: 600; }
+button:disabled { opacity: .55; cursor: wait; }
+button.small { font-size: 13px; line-height: 18px; min-height: 32px; padding: 6px 12px; }
+svg.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.extras { display: grid; grid-template-columns: minmax(0, 1fr) 80px auto; gap: 8px; align-items: end; }
+.chips { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.chips li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--rule); padding: 4px 0; }
+.chips li span { margin-right: auto; }
+.chips button { border-color: transparent; padding: 0; width: 40px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 901px) { .actions { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--rule); margin: 0 -24px -24px; padding: 16px 24px; border-radius: 0 0 var(--radius) var(--radius); } }
+.actions .primary { flex: 1 0 100%; }
+
+.pill { display: inline-block; font-size: 11px; line-height: 14px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: #F2F2F2; color: #2D2D2D; white-space: nowrap; }
+.pill.green, .pill.amber, .pill.red { color: #0A0A0A; }
+.pill.green { background: var(--green); } .pill.amber { background: var(--amber); } .pill.red { background: var(--red); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.toolbar button { margin-left: auto; }
+.box { border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px; margin: 16px 0; }
+.box.error { border-color: var(--red); margin: 0; }
+.box b { font-weight: 600; }
+.box p { margin: 4px 0 0; }
+.box button { margin-top: 16px; }
+.empty { min-height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; color: var(--muted); }
+.empty svg { width: 20px; height: 20px; }
+.empty p { margin: 0; max-width: 40ch; }
+.bone { height: 16px; border-radius: 6px; background: var(--rule); margin: 16px 0; }
+@media (prefers-reduced-motion: no-preference) { .bone { animation: pulse 1.6s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .45; } } }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+th { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+.num { text-align: right; white-space: nowrap; }
+tr.group td { font-weight: 600; padding-top: 24px; }
+tr.part td { font-size: 13px; line-height: 18px; color: var(--muted); }
+tr.part td:first-child { padding-left: 16px; }
+.dim { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
 tr.total td { font-weight: 600; }
-tr.ref td { color: var(--muted); font-style: italic; }
-table.totals, table.days { width: auto; min-width: 60%; }
-table.refs td { white-space: normal; }
-.warn-box { border: 1px solid var(--warn); border-radius: 6px; padding: 10px 14px; margin: 10px 0 14px; }
-.warn-box b { color: var(--warn); }
-.warn-box p { margin: 4px 0 6px; }
-#result ul { margin: 6px 0; padding-left: 20px; max-width: 80ch; }
-#result li { margin: 3px 0; }
-#result code { font-size: 13px; background: var(--tint); padding: 1px 4px; border-radius: 3px; }
-.status { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 3px; background: var(--tint); color: var(--ink); }
-.status.flag { color: var(--warn); outline: 1px solid var(--warn); background: transparent; }
-details { margin-top: 10px; }
-summary { cursor: pointer; color: var(--muted); font-size: 13px; }
-pre { background: var(--tint); padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; }
-.error { color: var(--bad); font-weight: 500; }
-.note { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
-fieldset .note { grid-column: 1 / -1; margin: 0; }
-.note a { color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) { button { transition: background .15s, opacity .15s; } }
+tr.ref td { color: var(--muted); }
+#result ul { margin: 8px 0; padding-left: 24px; max-width: 72ch; }
+#result li { margin: 4px 0; }
+details { border-top: 1px solid var(--rule); }
+details:first-of-type { margin-top: 32px; }
+summary { cursor: pointer; padding: 12px 0; font-weight: 500; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--float); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 16px; z-index: 3; }
+
+@media (max-width: 900px) {
+  body { padding: 0 16px 96px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  form, #result { padding: 16px; }
+  /* the main button stays within reach of the thumb */
+  #calc { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 2; min-height: 48px; }
+  #toast { bottom: 80px; width: max-content; max-width: calc(100vw - 32px); }
+  .actions button:not(.primary) { flex: 1 0 auto; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 22px; line-height: 28px; }
+  input, select { font-size: 16px; }
+  .extras { grid-template-columns: minmax(0, 1fr) auto; }
+  .extras .field:first-child { grid-column: 1 / -1; }
+  .iva { display: none; }  /* IVA is in the totals */
+  table.stack thead { display: none; }
+  table.stack tr { display: block; border-bottom: 1px solid var(--rule); padding: 8px 0; }
+  table.stack td { display: flex; justify-content: space-between; gap: 16px; border: 0; padding: 4px 0; text-align: right; }
+  table.stack td::before { content: attr(data-l); color: var(--muted); font-size: 13px; text-align: left; flex: none; }
+  table.stack td:first-child { font-weight: 600; text-align: left; }
+  table.stack td:first-child::before { content: none; }
+  .toolbar button { margin-left: 0; }
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>Import charges calculator</h1>
-  <p>Terminal and shipping line charges for a sea import into Mexico. Rates as of <span id="built">—</span>.</p>
-  <div id="status"><span class="dot"></span><span id="statusText">Loading the calculator…</span></div>
-  <button type="button" class="small" id="lang" aria-label="Cambiar a español">Español</button>
+  <div>
+    <h1>Import calculator</h1>
+    <p class="sub"><span>Transvecto Logistics</span></p>
+  </div>
+  <span id="status" class="sub" role="status"><span id="statusText">Loading the calculator…</span></span>
+  <button type="button" class="small" id="lang">Español</button>
 </header>
 <main>
-<form id="form" autocomplete="off">
-  <p class="note">Leave blank what you do not know: the result says what that changes. Dates are the day the event happens at the port. No client names here.</p>
-
+<form id="form" autocomplete="off" novalidate>
+  <div class="tabs" role="radiogroup">
+    <label><input type="radio" name="load" id="load_fcl" value="FCL" checked>Full container (FCL)</label>
+    <label><input type="radio" name="load" id="load_lcl" value="LCL">Loose cargo (LCL)</label>
+  </div>
   <fieldset>
     <legend>Shipment</legend>
-    <div class="radio">
-      <label><input type="radio" name="load" id="load_fcl" value="FCL" checked> Full container (FCL)</label>
-      <label><input type="radio" name="load" id="load_lcl" value="LCL"> Loose cargo (LCL)</label>
-    </div>
-    <label>Port <select id="port"></select></label>
-    <label>Terminal <small id="terminal_hint">suggested from the shipping line; the arrival notice decides</small><select id="terminal"><option value="">choose</option></select></label>
-    <label>Arrival at port <input type="date" id="arrival_date"></label>
-    <label>Floor date <small>container touched the ground; blank = arrival</small><input type="date" id="floor_date"></label>
-    <label>Gate-out date <small>full container or cargo leaves the port</small><input type="date" id="gate_out_date"></label>
-    <p class="note wide">Two kinds of free days: terminal storage has 7 free days from the floor date (LCL: from deconsolidation), set by the customs law. The shipping line gives demurrage free days in the booking, entered below.</p>
+    <p class="note wide">Leave blank what you do not know and the result will say what is missing. Do not write client names.</p>
+    <label class="field" id="lbl_line"><span>Shipping line</span><input id="line" list="dl_lines" placeholder="Maersk"></label>
+    <label class="field"><span>Port</span><select id="port"></select></label>
+    <label class="field wide"><span>Terminal</span><select id="terminal"><option value="">choose</option></select><small id="terminal_hint">The arrival notice decides.</small></label>
+    <label class="field"><span>Arrival at port</span><input type="date" id="arrival_date"></label>
+    <label class="field"><span>Gate-out date</span><input type="date" id="gate_out_date"><small>The cargo leaves the port</small></label>
+    <label class="field"><span>Floor date</span><input type="date" id="floor_date"><small>The container touched the ground. Blank = arrival</small></label>
+    <label class="field" id="lbl_deconsolidation"><span>Deconsolidation date</span><input type="date" id="deconsolidation_date"><small>Day 1 of storage</small></label>
+    <p class="note wide">Terminal storage has 7 free days, set by law. Demurrage free days are separate: the shipping line gives them in the booking.</p>
   </fieldset>
 
   <fieldset id="fs_fcl">
-    <legend>Container and line</legend>
-    <label>Container type <input id="container_type" list="dl_types" placeholder="40HC"></label>
-    <label>Containers <input type="number" id="containers" min="1" step="1" value="1"></label>
-    <label>Shipping line <input id="line" list="dl_lines" placeholder="Maersk"></label>
-    <label>Bills of lading <input type="number" id="bls" min="1" step="1" value="1"></label>
-    <label>Demurrage free days, shipping line <small>from the booking; often 21 from Asia and 14 from Europe, but check. Blank = line standard</small><input type="number" id="free_days" min="0" step="1"></label>
-    <label>Move <select id="move">
-      <option value="CY_PORT">CY_PORT, collected at the port</option>
-      <option value="CY_RAIL">CY_RAIL</option>
-      <option value="DOOR_TRUCK">DOOR_TRUCK</option>
-      <option value="DOOR_RAIL">DOOR_RAIL</option>
+    <legend>Container</legend>
+    <label class="field"><span>Container type</span><input id="container_type" list="dl_types" placeholder="40HC"></label>
+    <label class="field"><span>Containers</span><input type="number" id="containers" min="1" step="1" value="1"></label>
+    <label class="field"><span>Bills of lading</span><input type="number" id="bls" min="1" step="1" value="1"></label>
+    <label class="field"><span>Demurrage free days</span><input type="number" id="free_days" min="0" step="1"><small>In the booking. Blank = line standard</small></label>
+    <label class="field wide"><span>Move</span><select id="move">
+      <option value="CY_PORT">We collect it at the port</option>
+      <option value="CY_RAIL">The line takes it inland by rail</option>
+      <option value="DOOR_TRUCK">The line delivers to the door, by truck</option>
+      <option value="DOOR_RAIL">The line delivers to the door, by rail</option>
     </select></label>
-    <label>Empty return date <small>the line receives the empty</small><input type="date" id="empty_return_date"></label>
-    <label>Delivery date <small>only if return date unknown: return = delivery + 1</small><input type="date" id="delivery_date"></label>
-    <label class="wide">Empty return yard <small>only if the return instruction names it</small><input id="empty_yard" list="dl_yards"></label>
-    <label class="check"><input type="checkbox" id="client_returns_empty"> Client returns the empty</label>
-    <label class="check"><input type="checkbox" id="shipper_owned"> Shipper-owned container (no demurrage, no empty return)</label>
+    <label class="field"><span>Empty return date</span><input type="date" id="empty_return_date"><small>The line receives the empty</small></label>
+    <label class="field"><span>Delivery date</span><input type="date" id="delivery_date"><small>Only if you do not know the return date</small></label>
+    <label class="field wide"><span>Empty return yard</span><input id="empty_yard" list="dl_yards"><small>Only if the return instruction names it. Write NONE if the line approved that it is not returned</small></label>
+    <label class="check wide"><input type="checkbox" id="client_returns_empty"><span>Client returns the empty</span></label>
+    <label class="check wide"><input type="checkbox" id="shipper_owned"><span><span>Shipper-owned container</span><small>No demurrage and no empty return</small></span></label>
   </fieldset>
 
   <fieldset id="fs_lcl" class="hidden">
-    <legend>Loose cargo</legend>
-    <label>Deconsolidation date <small>day 1 of LCL storage</small><input type="date" id="deconsolidation_date"></label>
-    <label>Volume, m³ <small>instead of pieces</small><input type="number" id="volume_m3" min="0" step="0.001"></label>
-    <label class="wide">Pieces <small>count x length x width x height in cm, joined with +</small><input id="pieces" placeholder="2 x 120x100x150 + 1 x 80x60x50"></label>
+    <legend>Pieces</legend>
+    <label class="field wide"><span>Pieces, in cm</span><input id="pieces" placeholder="2 x 120x100x150 + 1 x 80x60x50"><small>Count x length x width x height, joined with +</small></label>
+    <label class="field"><span>Volume, m³</span><input type="number" id="volume_m3" min="0" step="0.001"><small>Instead of pieces</small></label>
   </fieldset>
 
   <fieldset>
-    <legend>Weight and conditions</legend>
-    <label>Weight, kg <small id="weight_hint">LCL always; FCL at ATP, IPM, ICAVE or per-tonne inspections</small><input type="number" id="weight_kg" min="0" step="1"></label>
-    <label>Over-width sides <select id="over_width_sides"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
-    <label class="check"><input type="checkbox" id="dangerous"> Dangerous goods</label>
-    <label>IMO class <input id="imo_class" placeholder="e.g. 3"></label>
-    <label class="check"><input type="checkbox" id="over_height"> Over height</label>
-    <label>Exchange rate USD→MXN <small>only to add one combined total</small><input type="number" id="usd_mxn" min="0" step="0.0001"></label>
-    <label id="lbl_floor_time">Floor time <small>HH:MM, OCUPA only</small><input type="time" id="floor_time"></label>
-    <label id="lbl_gate_out_time">Gate-out time <small>HH:MM, OCUPA only</small><input type="time" id="gate_out_time"></label>
+    <legend>Cargo</legend>
+    <label class="field"><span>Weight, kg</span><input type="number" id="weight_kg" min="0" step="1"><small id="weight_hint">For loose cargo, Altamira, Veracruz and inspections by tonne</small></label>
+    <label class="field"><span>Exchange rate, MXN per USD</span><input type="number" id="usd_mxn" min="0" step="0.0001"><small>Only to add one total in MXN</small></label>
+    <label class="field"><span>Over-width sides</span><select id="over_width_sides"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+    <label class="field" id="lbl_imo"><span>IMO class</span><input id="imo_class" placeholder="3"></label>
+    <label class="check wide"><input type="checkbox" id="over_height"><span>Over height</span></label>
+    <label class="check wide"><input type="checkbox" id="dangerous"><span>Dangerous goods</span></label>
+    <label class="field" id="lbl_floor_time"><span>Floor time</span><input type="time" id="floor_time"><small>OCUPA counts days from this hour</small></label>
+    <label class="field" id="lbl_gate_out_time"><span>Gate-out time</span><input type="time" id="gate_out_time"></label>
   </fieldset>
 
   <fieldset>
     <legend>Inspections and extras</legend>
-    <div class="extras">
-      <label>Add a charge of this terminal <select id="extra_pick"></select></label>
-      <label>Units <input type="number" id="extra_units" min="1" step="1" value="1"></label>
-      <button type="button" class="small" id="extra_add">Add</button>
+    <div class="extras wide">
+      <label class="field"><span>Charge</span><select id="extra_pick"></select></label>
+      <label class="field"><span>Quantity</span><input type="number" id="extra_units" min="1" step="1" value="1"></label>
+      <button type="button" id="extra_add">Add</button>
     </div>
-    <label class="wide">Extras <small>exact names, joined with +, units with *</small><input id="extras" placeholder="DESYCON + Extra labour, first shift * 2"></label>
+    <small class="wide">For charges by day, the quantity is the number of days.</small>
+    <ul class="chips wide" id="extra_list"></ul>
+    <input type="hidden" id="extras">
   </fieldset>
 
   <div class="actions">
     <button type="submit" class="primary" id="calc" disabled>Calculate</button>
-    <button type="button" id="ex_fcl">FCL example</button>
-    <button type="button" id="ex_lcl">LCL example</button>
-    <button type="button" id="clear">Clear</button>
+    <button type="button" class="small" id="ex_fcl">See FCL example</button>
+    <button type="button" class="small" id="ex_lcl">See LCL example</button>
+    <button type="button" class="small" id="clear">Clear fields</button>
   </div>
   <datalist id="dl_types"><option value="20DC"><option value="40DC"><option value="40HC"><option value="45HC"><option value="20RF"><option value="40RF"><option value="40NOR"><option value="20OT"><option value="40OT"><option value="20FR"><option value="40FR"></datalist>
   <datalist id="dl_lines"></datalist>
   <datalist id="dl_yards"></datalist>
 </form>
 
-<section id="result" class="empty" aria-live="polite">
-  <div>Fill in the shipment and press Calculate.<br>The first load takes a few seconds while the calculator starts.</div>
-</section>
+<section id="result" aria-live="polite"></section>
 </main>
+<div id="toast" role="status" class="hidden"></div>
 
 <script src="bundle.js"></script>
+<script src="es.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
   const O = window.MX_OPTIONS, F = window.MX_FILES;
 
-  // --- language. UI strings are keyed by their English text; status words and quote items are handled in render().
+  // --- language. The page opens in Spanish. UI strings are keyed by their English text; what the calculator writes is translated in es.js.
   const ES = {
-    "Import charges calculator": "Calculadora de gastos de importación",
-    "Terminal and shipping line charges for a sea import into Mexico. Rates as of": "Gastos de terminal portuaria y naviera para una importación marítima en México. Tarifas al",
-    "Loading the calculator…": "Cargando la calculadora…", "Loading the database module…": "Cargando el módulo de base de datos…", "Calculator ready": "Calculadora lista",
-    "The calculator could not start: ": "La calculadora no pudo iniciar: ",
-    "Leave blank what you do not know: the result says what that changes. Dates are the day the event happens at the port. No client names here.":
-      "Deje en blanco lo que no sepa: el resultado dice qué cambia. Las fechas son el día en que ocurre el evento en el puerto. Sin nombres de clientes.",
-    "Shipment": "Embarque", "Container and line": "Contenedor y naviera", "Loose cargo": "Carga suelta", "Weight and conditions": "Peso y condiciones", "Inspections and extras": "Inspecciones y extras",
-    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal", "Port": "Puerto", "choose": "elegir", "suggested from the shipping line; the arrival notice decides": "sugerida por la naviera; el aviso de llegada decide",
-    "at": "en", "and": "y", "calls at": "atraca en", "on a current vessel schedule": "en una programación de buques vigente", "Also listed at": "También listada en", "on current schedules. Choose it.": "en programaciones vigentes. Elíjala.",
-    "lists": "lista a", "list": "listan a", "no current call seen: confirm it": "sin arribo visto en una programación vigente: confírmela", "no current call seen: choose it": "sin arribo visto en una programación vigente: elíjala", "The arrival notice decides.": "El aviso de llegada decide.", "No terminal on file for this line at this port: choose it.": "No hay terminal registrada para esta naviera en este puerto: elíjala.",
-    "Arrival at port": "Llegada al puerto", "Floor date": "Fecha de piso", "container touched the ground; blank = arrival": "el contenedor tocó piso; vacío = llegada",
-    "Gate-out date": "Fecha de salida", "full container or cargo leaves the port": "el contenedor lleno o la carga sale del puerto",
-    "Container type": "Tipo de contenedor", "Containers": "Contenedores", "Shipping line": "Naviera", "Bills of lading": "Bills of lading (BL)",
-    "Free days": "Días libres", "Demurrage free days, shipping line": "Días libres de demoras, naviera", "from the booking; often 21 from Asia and 14 from Europe, but check. Blank = line standard": "del booking; suelen ser 21 desde Asia y 14 desde Europa, pero verifique. Vacío = estándar de la naviera",
-    "Two kinds of free days: terminal storage has 7 free days from the floor date (LCL: from deconsolidation), set by the customs law. The shipping line gives demurrage free days in the booking, entered below.": "Hay dos tipos de días libres: el almacenaje en terminal tiene 7 días libres desde la fecha de piso (LCL: desde la desconsolidación), fijados por la Ley Aduanera. La naviera da días libres de demoras en el booking, que se capturan abajo.", "Move": "Movimiento", "CY_PORT, collected at the port": "CY_PORT, se recoge en el puerto",
-    "Empty return date": "Fecha de devolución del vacío", "the line receives the empty": "la naviera recibe el vacío",
-    "Delivery date": "Fecha de entrega", "only if return date unknown: return = delivery + 1": "solo si no se sabe la devolución: devolución = entrega + 1",
-    "Empty return yard": "Patio de devolución", "only if the return instruction names it": "solo si la instrucción de devolución lo nombra",
-    "Client returns the empty": "El cliente devuelve el vacío", "Shipper-owned container (no demurrage, no empty return)": "Contenedor del embarcador (sin demoras ni retorno de vacío)", "Rates of another period": "Tarifas de otro periodo", "The rates on file are not those of this shipment's dates. Do not quote these totals.": "Las tarifas registradas no son las de las fechas de este embarque. No cotice estos totales.",
-    "Deconsolidation date": "Fecha de desconsolidación", "day 1 of LCL storage": "día 1 del almacenaje LCL", "Volume, m³": "Volumen, m³", "instead of pieces": "en lugar de bultos",
-    "Pieces": "Bultos", "count x length x width x height in cm, joined with +": "cantidad x largo x ancho x alto en cm, unidos con +",
-    "Weight, kg": "Peso, kg", "LCL always; FCL at ATP, IPM, ICAVE or per-tonne inspections": "LCL siempre; FCL en ATP, IPM, ICAVE o inspecciones por tonelada",
+    "Import calculator": "Calculadora de importación", "Transvecto Logistics": "Transvecto Logistics", "Rates as of": "Tarifas al",
+    "Loading the calculator…": "Cargando la calculadora…", "Loading the database module…": "Cargando las tarifas…",
+    "The calculator did not load": "La calculadora no cargó", "Check your connection and try again.": "Revisa tu conexión y vuelve a intentarlo.", "Try again": "Reintentar",
+    "Leave blank what you do not know and the result will say what is missing. Do not write client names.": "Deja en blanco lo que no sepas y el resultado te dirá qué falta. No escribas nombres de clientes.",
+    "Shipment": "Embarque", "Container": "Contenedor", "Cargo": "Carga", "Inspections and extras": "Inspecciones y extras",
+    "Full container (FCL)": "Contenedor completo (FCL)", "Loose cargo (LCL)": "Carga suelta (LCL)", "Terminal": "Terminal", "Port": "Puerto", "choose": "Elige una terminal",
+    "at": "en", "and": "y", "calls at": "atraca en", "on a current vessel schedule": "según la programación de buques vigente", "Also listed at": "También aparece en", "on current schedules. Choose it.": "según las programaciones vigentes. Elige una.",
+    "lists": "incluye a", "list": "incluyen a", "no current call seen: confirm it": "pero no vi un arribo vigente. Confírmala", "no current call seen: choose it": "pero no vi un arribo vigente. Elige una", "The arrival notice decides.": "Manda el aviso de llegada.", "No terminal on file for this line at this port: choose it.": "No hay terminal registrada para esta naviera en este puerto. Elige una.",
+    "Arrival at port": "Llegada al puerto", "Floor date": "Fecha de piso", "The container touched the ground. Blank = arrival": "El contenedor tocó piso. En blanco, la de llegada",
+    "Gate-out date": "Fecha de salida", "The cargo leaves the port": "La carga sale del puerto",
+    "Terminal storage has 7 free days, set by law. Demurrage free days are separate: the shipping line gives them in the booking.": "El almacenaje en terminal tiene 7 días libres por ley. Los días libres de demoras son otros: los da la naviera en el booking.",
+    "Container type": "Tipo de contenedor", "Containers": "Contenedores", "Shipping line": "Naviera", "Bills of lading": "Bills of lading",
+    "Demurrage free days": "Días libres de demoras", "In the booking. Blank = line standard": "Vienen en el booking. En blanco, el estándar de la naviera",
+    "Move": "Entrega", "We collect it at the port": "Lo recogemos en el puerto", "The line takes it inland by rail": "La naviera lo lleva por tren a un patio interior", "The line delivers to the door, by truck": "La naviera entrega a domicilio, en camión", "The line delivers to the door, by rail": "La naviera entrega a domicilio, por tren",
+    "Empty return date": "Devolución del vacío", "The line receives the empty": "La naviera recibe el vacío", "Delivery date": "Fecha de entrega", "Only if you do not know the return date": "Solo si no sabes la de devolución",
+    "Empty return yard": "Patio de devolución", "Only if the return instruction names it. Write NONE if the line approved that it is not returned": "Solo si la instrucción de devolución lo dice. Escribe NONE si la naviera aprobó no devolverlo",
+    "Client returns the empty": "El cliente devuelve el vacío", "Shipper-owned container": "Contenedor del embarcador", "No demurrage and no empty return": "Sin demoras ni retorno de vacío",
+    "Deconsolidation date": "Fecha de desconsolidación", "Day 1 of storage": "Día 1 del almacenaje", "Volume, m³": "Volumen, m³", "Instead of pieces": "En lugar de los bultos",
+    "Pieces": "Bultos", "Pieces, in cm": "Bultos, en cm", "Count x length x width x height, joined with +": "Cantidad x largo x ancho x alto, unidos con +",
+    "Weight, kg": "Peso, kg", "For loose cargo, Altamira, Veracruz and inspections by tonne": "Para carga suelta, Altamira, Veracruz e inspecciones por tonelada",
     "Over-width sides": "Lados con sobreancho", "Dangerous goods": "Carga peligrosa", "IMO class": "Clase IMO", "Over height": "Sobrealtura",
-    "Exchange rate USD→MXN": "Tipo de cambio USD→MXN", "only to add one combined total": "solo para sumar un total combinado",
-    "Floor time": "Hora de piso", "HH:MM, OCUPA only": "HH:MM, solo OCUPA", "Gate-out time": "Hora de salida",
-    "Add a charge of this terminal": "Agregar un cargo de esta terminal", "Units": "Unidades", "Add": "Agregar", "Extras": "Extras",
-    "exact names, joined with +, units with *": "nombres exactos, unidos con +, unidades con *",
-    "Calculate": "Calcular", "Calculating…": "Calculando…", "FCL example": "Ejemplo FCL", "LCL example": "Ejemplo LCL", "Clear": "Limpiar", "e.g. 3": "p. ej. 3",
-    "Fill in the shipment and press Calculate.": "Capture el embarque y pulse Calcular.", "The first load takes a few seconds while the calculator starts.": "La primera vez tarda unos segundos mientras inicia la calculadora.",
-    "Starting the calculator, the result follows in a few seconds…": "Iniciando la calculadora, el resultado sigue en unos segundos…",
-    "The calculator failed: ": "La calculadora falló: ", "Input error": "Error de captura", "Fix the field named above and calculate again.": "Corrija el campo indicado arriba (mensaje en inglés) y calcule de nuevo.",
-    "Incomplete": "Incompleto", "Estimate, rates to confirm": "Estimado, tarifas por confirmar", "Estimate": "Estimado",
-    "Copy result": "Copiar resultado", "Copy input.md": "Copiar input.md", "Copied": "Copiado", "Copy blocked, select the text instead": "Copia bloqueada, seleccione el texto",
-    "The totals leave out what is missing. Do not quote them as final.": "Los totales omiten lo que falta. No los cotice como finales.",
-    "Terminal, before IVA": "Terminal, antes de IVA", "Shipping line, before IVA": "Naviera, antes de IVA", "with IVA": "con IVA",
-    "input.md as the calculator read it": "input.md tal como lo leyó la calculadora",
-    "Example shipment: ": "Embarque de ejemplo: ", ". Change the fields for your own.": ". Cambie los campos por los suyos.",
-    "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days": "1 x 40HC en SSA Manzanillo, Maersk, 8 días de almacenaje pagados", "LCL at OCUPA, 2 t, 5 pieces": "LCL en OCUPA, 2 t, 5 bultos",
-    "No extras on file for ": "Sin extras registrados para ", " (no LCL rates)": " (sin tarifas LCL)",
-    "Notes, assumptions and error messages come from the calculator in English.": "Las notas, supuestos y mensajes de error vienen de la calculadora en inglés.",
+    "Exchange rate, MXN per USD": "Tipo de cambio, MXN por USD", "Only to add one total in MXN": "Solo para sumar un total en MXN",
+    "Floor time": "Hora de piso", "OCUPA counts days from this hour": "OCUPA cuenta los días desde esta hora", "Gate-out time": "Hora de salida",
+    "Charge": "Cargo", "Quantity": "Cantidad", "Add": "Agregar", "Remove": "Quitar", "For charges by day, the quantity is the number of days.": "En los cargos por día, la cantidad es el número de días.",
+    "Calculate": "Calcular", "Calculating…": "Calculando…", "See FCL example": "Ver ejemplo FCL", "See LCL example": "Ver ejemplo LCL", "Clear fields": "Limpiar campos",
+    "No result yet. Fill in the shipment and calculate its charges.": "Todavía no hay un cálculo. Llena los datos del embarque y calcula sus gastos.",
+    "Could not calculate": "No se pudo calcular", "Something failed in the calculator. Try again.": "Algo falló en la calculadora. Vuelve a intentarlo.", "Check this field": "Revisa este dato",
+    "Result": "Resultado", "Incomplete": "Incompleto", "Rates to confirm": "Por confirmar", "Complete": "Completo", "Rates of another period": "Tarifas de otro periodo",
+    "The rates on file are not those of this shipment's dates. Do not quote these totals.": "Las tarifas registradas no son las de las fechas de este embarque. No cotices estos totales.",
+    "Something is missing. Do not quote these totals as final.": "Falta información. No cotices estos totales como finales.",
+    "Copied": "Copiado", "Your browser blocked the copy": "Tu navegador no permitió copiar",
+    "Example shipment: ": "Embarque de ejemplo: ", ". Change the fields for your own.": ". Cambia los datos por los tuyos.",
+    "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days": "1 x 40HC en SSA Manzanillo, Maersk, 8 días de almacenaje pagados", "LCL at OCUPA, 2 t, 5 pieces": "carga suelta en OCUPA, 2 t, 5 bultos",
+    "No charges on file": "Sin cargos registrados", "Choose a terminal first": "Elige primero la terminal", " (no LCL rates)": " (sin tarifas de carga suelta)",
     "Handling": "Maniobras", "Storage": "Almacenaje", "Demurrage": "Demoras", "Line charges": "Cargos de naviera",
-    "Item": "Concepto", "Currency": "Moneda", "Before IVA": "Antes de IVA", "IVA": "IVA", "With IVA": "Con IVA", "before IVA": "antes de IVA",
-    "Show breakdown": "Ver desglose", "Copy summary": "Copiar resumen", "Copy full result": "Copiar resultado completo",
-    "Totals": "Totales", "Subtotal before IVA": "Subtotal antes de IVA", "Total with IVA": "Total con IVA", "All in MXN at": "Todo en MXN a", "With the reference rates, before IVA": "Con las tarifas de referencia, antes de IVA",
-    "Days": "Días", "Count": "Conteo", "Day 1": "Día 1", "Last free day": "Último día libre", "Until": "Hasta", "Days charged": "Días cobrados",
-    "Terminal storage": "Almacenaje en terminal", "Line demurrage": "Demoras de la naviera", "Terminal storage, free days set by law": "Almacenaje en terminal, días libres por ley", "Line demurrage, free days from the shipping line": "Demoras de la naviera, días libres de la naviera", "Billable quantity": "Cantidad facturable",
-    "Rates to confirm": "Tarifas por confirmar", "Notes and assumptions": "Notas y supuestos", "Full calculator output": "Resultado completo de la calculadora",
-    "Possible extra, not in the totals": "Posible extra, fuera de los totales", "Missing rates": "Tarifas faltantes", "Rate missing": "Tarifa faltante", "Highest on file, for reference": "Más alta registrada, como referencia",
-    "Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.": "Junto a cada una, la tarifa más cara de la misma categoría registrada. Es una referencia, no una cotización, y no está en los totales.",
-    "This is an estimate, settled at the real invoice.": "Esto es un estimado; se liquida con la factura real.",
+    "Item": "Concepto", "Before IVA": "Antes de IVA", "IVA": "IVA", "With IVA": "Con IVA", "before IVA": "antes de IVA", "with IVA": "con IVA",
+    "Show breakdown": "Ver desglose", "Copy summary": "Copiar resumen", "Copy detail, in English": "Copiar detalle, en inglés", "Copy input.md": "Copiar input.md",
+    "Totals": "Totales", "Charges": "Cargos", "All in MXN at": "Todo en MXN a", "With the reference rates, before IVA": "Con las tarifas de referencia, antes de IVA",
+    "Days": "Días", "Count": "Cuenta", "Day 1": "Día 1", "Free days": "Días libres", "Last free day": "Último día libre", "Until": "Hasta", "Days charged": "Días cobrados",
+    "Terminal storage": "Almacenaje en terminal", "Line demurrage": "Demoras de la naviera", "Billable quantity": "Cantidad que se cobra",
+    "To confirm": "Por confirmar", "Notes": "Notas", "Possible extras, not in the totals": "Posibles extras, fuera de los totales",
+    "Missing rates": "Tarifas que faltan", "Rate missing": "Falta", "Highest on file, for reference": "La más alta registrada",
+    "The highest rate on file is a reference. It is not a quote and it is not in the totals.": "La más alta registrada es una referencia. No es una cotización ni está en los totales.",
+    "This is an estimate, settled at the real invoice.": "Es un estimado. Se liquida con la factura real.",
     "Español": "English"
   };
-  let lang = "en", statusKey = "Loading the calculator…", pyodide = null;
-  try { lang = localStorage.getItem("mx_lang") || (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"; lang = localStorage.getItem("mx_lang") || lang; } catch {}
+  let lang = "es", statusKey = "Loading the calculator…", pyodide = null;
+  try { lang = localStorage.getItem("mx_lang") || "es"; } catch {}
   const t = (s) => (lang === "es" ? ES[s] ?? s : s);
+  const X = window.MX_ES, es = () => lang === "es";
+  const MONTHS = { es: "ene feb mar abr may jun jul ago sep oct nov dic".split(" "), en: "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ") };
+  // 2026-12-10 is shown as 10 dic 2026, and 2026-12 as dic 2026
+  const dates = (s) => String(s ?? "").replace(/\b(20\d\d)-(0[1-9]|1[0-2])(?:-(\d\d))?\b/g, (_, y, m, d) => `${d ? +d + " " : ""}${MONTHS[lang][m - 1]} ${y}`);
+  const say = (s) => dates(es() ? X.message(s) : s), nameOf = (s) => dates(es() ? X.name(s) : s), unitOf = (s) => (es() ? X.unit(s) : s);
+  const PORTS = { "Lazaro Cardenas": "Lázaro Cárdenas" };
   const textNodes = [];
   (function collect(node) {
     for (const n of node.childNodes) {
       if (n.nodeType === 3 && n.nodeValue.trim()) textNodes.push([n, n.nodeValue]);
-      else if (n.nodeType === 1 && n.tagName !== "SCRIPT" && n.tagName !== "DATALIST" && n.id !== "result" && n.id !== "terminal" && n.id !== "extra_pick" && n.id !== "status") collect(n);
+      else if (n.nodeType === 1 && n.tagName !== "SCRIPT" && n.tagName !== "DATALIST" && n.id !== "result" && n.id !== "terminal" && n.id !== "extra_pick" && n.id !== "port" && n.id !== "status" && n.id !== "toast") collect(n);
     }
   })(document.body);
-  const placeholders = [...document.querySelectorAll("[placeholder]")].map((e) => [e, e.placeholder]);
   function applyLang() {
     document.documentElement.lang = lang;
     for (const [n, en] of textNodes) { const key = en.trim(); n.nodeValue = en.replace(key, t(key)); }
-    for (const [e, en] of placeholders) e.placeholder = t(en);
-    $("statusText").textContent = t(statusKey);
+    showStatus();
+    for (const o of $("port").options) o.textContent = es() ? PORTS[o.value] || o.value : o.value;
     $("calc").textContent = t($("calc").disabled && pyodide ? "Calculating…" : "Calculate");
     $("lang").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
-    document.title = t("Import charges calculator");
+    document.title = t("Import calculator");
   }
   $("lang").addEventListener("click", () => {
     lang = lang === "es" ? "en" : "es";
     try { localStorage.setItem("mx_lang", lang); } catch {}
-    applyLang(); refresh();
-    if (lastResult) render(lastResult); else if ($("result").classList.contains("empty")) emptyResult();
+    applyLang(); refresh(); suggest();
+    if (lastResult) render(lastResult); else if ($("result").querySelector(".empty")) emptyResult(); else if (pending) loadingResult();
   });
   const FIELDS = ["load", "terminal", "arrival_date", "floor_date", "gate_out_date", "container_type", "containers", "line", "bls", "free_days", "move",
     "delivery_date", "empty_return_date", "empty_yard", "client_returns_empty", "shipper_owned", "deconsolidation_date", "pieces", "volume_m3",
@@ -313,7 +329,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
   let lastInput = "", lastCharges = "", example = "", lastResult = null;
 
   // --- form setup
-  $("built").textContent = window.MX_BUILT;
+  function showStatus() { $("statusText").textContent = statusKey ? t(statusKey) : `${t("Rates as of")} ${dates(window.MX_BUILT)}`; }
   for (const t of O.terminals) $("terminal").append(new Option(t, t));
   for (const port of Object.keys(O.ports)) $("port").append(new Option(port, port));
   if (O.ports.Manzanillo) $("port").value = "Manzanillo";
@@ -322,16 +338,17 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
   function suggest() {
     // Follows terminal-costs/line-terminals.md: one terminal on a current schedule is suggested; several means the arrival notice decides.
     const port = $("port").value, line = $("line").value.trim().toLowerCase(), hint = $("terminal_hint");
-    if (load() === "LCL" || !line) { hint.textContent = t("suggested from the shipping line; the arrival notice decides"); return; }
+    if (load() === "LCL" || !line) { hint.textContent = t("The arrival notice decides."); return; }
     const rows = O.line_terminals.filter(([p, l]) => p === port && l.toLowerCase() === line);
     if (!rows.length) { hint.textContent = t("No terminal on file for this line at this port: choose it."); return; }
     const sched = rows.filter((r) => r[3] === "SCHEDULE").map((r) => r[2]), listed = rows.filter((r) => r[3] === "LISTED").map((r) => r[2]);
+    const at = es() ? PORTS[port] || port : port;
     const name = rows[0][1], join = (xs) => xs.join(` ${t("and")} `);
     let pick = null, text;
-    if (sched.length === 1) { pick = sched[0]; text = `${name} ${t("calls at")} ${pick} ${t("at")} ${port} ${t("on a current vessel schedule")}.` + (listed.length ? ` ${t("Also listed at")} ${join(listed)}.` : ""); }
-    else if (sched.length > 1) text = `${name} ${t("calls at")} ${join(sched)} ${t("at")} ${port} ${t("on current schedules. Choose it.")}`;
+    if (sched.length === 1) { pick = sched[0]; text = `${name} ${t("calls at")} ${pick} ${t("at")} ${at} ${t("on a current vessel schedule")}.` + (listed.length ? ` ${t("Also listed at")} ${join(listed)}.` : ""); }
+    else if (sched.length > 1) text = `${name} ${t("calls at")} ${join(sched)} ${t("at")} ${at} ${t("on current schedules. Choose it.")}`;
     else if (listed.length === 1) { pick = listed[0]; text = `${pick} ${t("lists")} ${name}, ${t("no current call seen: confirm it")}.`; }
-    else text = `${join(listed)} ${t("list")} ${name} ${t("at")} ${port}, ${t("no current call seen: choose it")}.`;
+    else text = `${join(listed)} ${t("list")} ${name} ${t("at")} ${at}, ${t("no current call seen: choose it")}.`;
     if (pick && !terminalManual) { $("terminal").value = pick; fillExtras(); }
     hint.textContent = text + " " + t("The arrival notice decides.");
   }
@@ -343,17 +360,35 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
 
   function load() { return $("load_lcl").checked ? "LCL" : "FCL"; }
   function fillExtras() {
-    const pick = $("extra_pick"), term = $("terminal").value, src = load() === "LCL" ? O.lcl_extras : O.extras;
+    const pick = $("extra_pick"), term = $("terminal").value, src = load() === "LCL" ? O.lcl_extras : O.extras, was = pick.value;
     pick.innerHTML = "";
     const mine = src.filter(([t]) => t === term).map(([, c]) => c);
-    if (!mine.length) pick.append(new Option(t("No extras on file for ") + term, ""));
-    for (const c of mine) pick.append(new Option(c, c));
+    if (!mine.length) pick.append(new Option(t(term ? "No charges on file" : "Choose a terminal first"), ""));
+    for (const c of mine) pick.append(new Option(nameOf(c), c));
+    if (mine.includes(was)) pick.value = was;
+    $("extra_add").disabled = !mine.length;
+    showExtras();
   }
+  // #extras keeps the text the calculator reads: exact names joined with +, units with *
+  const extras = () => $("extras").value.split(" + ").map((x) => x.trim()).filter(Boolean);
+  function showExtras() {
+    $("extra_list").innerHTML = extras().map((x, i) => {
+      const [, name, n] = /^(.*?)(?:\s*\*\s*([\d.]+))?$/.exec(x), text = nameOf(name) + (n ? ` x ${n}` : "");
+      return `<li><span>${esc(text)}</span><button type="button" data-i="${i}" aria-label="${esc(`${t("Remove")} ${text}`)}">${ICON.x}</button></li>`;
+    }).join("");
+  }
+  $("extra_list").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("extras").value = extras().filter((_, i) => i !== +b.dataset.i).join(" + "); showExtras(); example = "";
+  });
   function refresh() {
     const lcl = load() === "LCL";
     $("fs_fcl").classList.toggle("hidden", lcl);
     $("fs_lcl").classList.toggle("hidden", !lcl);
     const ocupa = $("terminal").value === "OCUPA" && !lcl;
+    $("lbl_line").classList.toggle("hidden", lcl);
+    $("lbl_deconsolidation").classList.toggle("hidden", !lcl);
+    $("lbl_imo").classList.toggle("hidden", !$("dangerous").checked);
     $("lbl_floor_time").style.display = ocupa ? "" : "none";
     $("lbl_gate_out_time").style.display = ocupa ? "" : "none";
     const sel = $("terminal"), here = O.ports[$("port").value] || O.terminals;
@@ -368,8 +403,9 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     if (sel.selectedOptions[0]?.hidden) sel.value = "";
     fillExtras();
   }
-  $("load_fcl").addEventListener("change", refresh);
-  $("load_lcl").addEventListener("change", refresh);
+  for (const id of ["load_fcl", "load_lcl"]) $(id).addEventListener("change", () => { refresh(); suggest(); });
+  $("dangerous").addEventListener("change", refresh);
+  $("extras").addEventListener("input", showExtras);
   $("terminal").addEventListener("change", refresh);
   $("extra_add").addEventListener("click", () => {
     const name = $("extra_pick").value, n = parseInt($("extra_units").value || "1", 10);
@@ -382,7 +418,7 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
   function setValues(values) {
     for (const id of FIELDS) {
       if (id === "load") { ($("load_" + (values.load || "FCL").toLowerCase())).checked = true; continue; }
-      const el = $(id), v = values[id] ?? "";
+      const el = $(id), v = values[id] ?? (id === "over_width_sides" ? "0" : "");
       if (el.type === "checkbox") el.checked = v === "yes";
       else el.value = v;
     }
@@ -392,13 +428,34 @@ fieldset .note { grid-column: 1 / -1; margin: 0; }
     if (!values.terminal) $("terminal").value = "";
     fillExtras(); suggest();
   }
-  $("ex_fcl").addEventListener("click", () => { setValues(EXAMPLES.fcl); example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days"; calculate(); });
-  $("ex_lcl").addEventListener("click", () => { setValues(EXAMPLES.lcl); example = "LCL at OCUPA, 2 t, 5 pieces"; calculate(); });
-  $("form").addEventListener("input", () => { example = ""; });
-  function emptyResult() { $("result").className = "empty"; $("result").innerHTML = `<div>${t("Fill in the shipment and press Calculate.")}</div>`; }
+  $("ex_fcl").addEventListener("click", () => { setValues(EXAMPLES.fcl); example = "1 x 40HC at SSA Manzanillo, Maersk, 8 paid storage days"; calculate(true); });
+  $("ex_lcl").addEventListener("click", () => { setValues(EXAMPLES.lcl); example = "LCL at OCUPA, 2 t, 5 pieces"; calculate(true); });
+  $("form").addEventListener("input", (e) => { example = ""; if (e.target.hasAttribute("aria-invalid")) markField(); });
+  const ICON = {
+    x: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    calculator: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>',
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function emptyResult() { $("result").innerHTML = `<div class="empty">${ICON.calculator}<p>${t("No result yet. Fill in the shipment and calculate its charges.")}</p></div>`; }
+  function loadingResult() {
+    $("result").innerHTML = `<p class="note">${t("Loading the calculator…")}</p>` + [40, 100, 100, 72, 100, 56].map((w) => `<div class="bone" style="width:${w}%"></div>`).join("");
+  }
+  function errorResult(title, text, retry) {
+    $("result").innerHTML = `<div class="box error" role="alert"><b>${esc(title)}</b><p>${esc(text)}</p>${retry ? `<button type="button" id="retry">${t("Try again")}</button>` : ""}</div>`;
+    if (retry) $("retry").addEventListener("click", retry);
+  }
+  // the message goes under its field too
+  function markField(id, text) {
+    for (const e of document.querySelectorAll("[aria-invalid]")) { e.removeAttribute("aria-invalid"); e.removeAttribute("aria-describedby"); }
+    document.querySelector(".err")?.remove();
+    const el = id && $(id); if (!el || el.type === "radio") return;
+    const p = document.createElement("small"); p.className = "err"; p.id = "field_err"; p.textContent = text;
+    el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", "field_err"); (el.closest(".field") || el.parentNode).append(p);
+    el.focus();
+  }
   $("clear").addEventListener("click", () => {
     setValues({ containers: "1", bls: "1", move: "CY_PORT", over_width_sides: "0" });
-    lastResult = null; emptyResult();
+    lastResult = null; pending = false; markField(); emptyResult();
   });
 
   function inputText() {
@@ -440,39 +497,45 @@ def run(text):
         billable=getattr(c, "billable", None), fx=c.num("usd_mxn"), log=buf.getvalue()))
 `;
   async function boot() {
-    const status = $("status"), text = $("statusText");
     try {
-      pyodide = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
-      statusKey = "Loading the database module…"; text.textContent = t(statusKey);
-      await pyodide.loadPackage("sqlite3");
+      statusKey = "Loading the calculator…"; showStatus();
+      if (!window.loadPyodide) await new Promise((ok, no) => {
+        const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"; s.onload = ok; s.onerror = () => no(new Error("pyodide.js")); document.head.append(s);
+      });
+      const py = await loadPyodide({ indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/" });
+      statusKey = "Loading the database module…"; showStatus();
+      await py.loadPackage("sqlite3");
       for (const [path, content] of Object.entries(F)) {
         const full = "/repo/" + path, dir = full.slice(0, full.lastIndexOf("/"));
-        pyodide.FS.mkdirTree(dir);
-        pyodide.FS.writeFile(full, content, { encoding: "utf8" });
+        py.FS.mkdirTree(dir);
+        py.FS.writeFile(full, content, { encoding: "utf8" });
       }
-      pyodide.runPython(PY);
-      status.className = "ready"; statusKey = "Calculator ready"; text.textContent = t(statusKey);
+      py.runPython(PY);
+      pyodide = py; statusKey = ""; showStatus();
       $("calc").disabled = false;
       if (pending) calculate();
     } catch (e) {
-      status.className = "error"; text.textContent = t("The calculator could not start: ") + (e.message || e);
+      statusKey = "The calculator did not load"; showStatus();
+      errorResult(t("The calculator did not load"), t("Check your connection and try again."), () => { pending = true; loadingResult(); boot(); });
       console.error(e);
     }
   }
   let pending = false;
-  async function calculate() {
-    if (!pyodide) { pending = true; $("result").className = ""; $("result").innerHTML = `<p class="note">${t("Starting the calculator, the result follows in a few seconds…")}</p>`; return; }
+  async function calculate(asked) {
+    if (!pyodide) { pending = true; loadingResult(); return; }
     pending = false;
     const btn = $("calc"); btn.disabled = true; btn.textContent = t("Calculating…");
+    await new Promise((r) => setTimeout(r, 30)); // lets the button show it is working
     try {
       lastInput = inputText();
-      const r = JSON.parse(pyodide.globals.get("run")(lastInput));
-      render(r);
+      render(JSON.parse(pyodide.globals.get("run")(lastInput)), asked);
+      if (asked && !lastResult.error && matchMedia("(max-width: 900px)").matches) $("result").scrollIntoView({ block: "start" });
     } catch (e) {
-      $("result").className = ""; $("result").innerHTML = `<p class="error">${t("The calculator failed: ")}${esc(e.message || String(e))}</p>`;
+      console.error(e);
+      errorResult(t("Could not calculate"), t("Something failed in the calculator. Try again."), () => calculate(true));
     } finally { btn.disabled = false; btn.textContent = t("Calculate"); }
   }
-  $("form").addEventListener("submit", (e) => { e.preventDefault(); calculate(); });
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); calculate(true); });
 
   // --- grouping: every calculated row goes to one quote item of shared/charge-items.md, and the items to four groups
   const GROUPS = [
@@ -496,9 +559,13 @@ def run(text):
   }
   const money = (x) => x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ivaOf = (l) => (l.iva === "ASK" ? 0 : l.amount * l.iva / 100);
-  const STATUS_ES = { BILLED: "FACTURADO", TARIFF: "TARIFA", PUBLISHED: "PUBLICADO", CHECK: "VERIFICAR", CONFIRM: "CONFIRMAR", ASK: "PREGUNTAR", "MEDIUM certainty": "Certeza MEDIA", "LOW certainty": "Certeza BAJA" };
-  const FLAGS = /^(CHECK|CONFIRM|ASK|MEDIUM certainty|LOW certainty|ESTIMATE)/;
-  const status = (s) => `<span class="status ${FLAGS.test(s) ? "flag" : ""}">${esc(lang === "es" ? STATUS_ES[s] || s : s)}</span>`;
+  // rate status, defined in shared/rate-status.md: [Spanish, English]
+  const STATUS = { BILLED: ["Facturada", "Billed"], TARIFF: ["En tarifa", "Tariff"], PUBLISHED: ["Publicada", "Published"], CHECK: ["Por verificar", "Check"], NOTICE: ["Aviso de naviera", "Line notice"], LINE_NOTICE: ["Aviso de naviera", "Line notice"],
+    OLD_LIST: ["Lista vieja", "Old list"], INFERRED: ["Inferida", "Inferred"], "MEDIUM certainty": ["Certeza media", "Medium certainty"], "LOW certainty": ["Certeza baja", "Low certainty"] };
+  const status = (s) => `<span class="pill ${/^(BILLED|TARIFF|PUBLISHED)$/.test(s) ? "" : "amber"}">${esc((STATUS[s] || [s, s])[es() ? 0 : 1])}</span>`;
+  // catalog names of shared/charge-items.md, shown with their accents
+  const ITEM = { "Retorno de Vacio": "Retorno de Vacío", "Servicio miscelaneo (describir)": "Servicio misceláneo (describir)" };
+  const itemName = (s) => ITEM[s] || s;
   let showBreakdown = false;
   try { showBreakdown = localStorage.getItem("mx_breakdown") === "1"; } catch {}
 
@@ -522,95 +589,85 @@ def run(text):
   function summaryText(r) {
     const out = [];
     for (const g of summary(r)) {
-      out.push(t(g.group).toUpperCase());
-      for (const it of g.items) out.push(`  ${it.name}: ${it.currency} ${money(it.before)}` + (it.iva ? ` + IVA ${money(it.iva)}` : ""));
+      out.push(t(g.group));
+      for (const it of g.items) out.push(`  ${itemName(it.name)}: ${it.currency} ${money(it.before)}` + (it.iva ? ` + IVA ${money(it.iva)}` : ""));
     }
     out.push("");
     for (const cur of ["MXN", "USD"]) { const x = totals(r, cur); if (x.before) out.push(`${cur}: ${money(x.before)} ${t("before IVA")}, ${t("IVA")} ${money(x.iva)}, ${money(x.total)} ${t("with IVA")}`); }
-    if (r.dates.length) out.push("", t("Rates of another period") + ": " + r.dates.join("; "));
-    if (r.missing.length) out.push("", t("Incomplete") + ": " + r.missing.join("; "));
+    if (r.dates.length) out.push("", t("Rates of another period") + ": " + r.dates.map(say).join(" "));
+    if (r.missing.length) out.push("", t("Incomplete") + ": " + r.missing.map(say).join("; "));
     out.push("", t("This is an estimate, settled at the real invoice."));
     return out.join("\n");
   }
 
   // --- rendering
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const inline = (s) => esc(s).replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
-  const list = (items) => `<ul>${items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+  const list = (items) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const head = (cols) => `<thead><tr>${cols.map(([l, c]) => `<th class="${c || ""}">${t(l)}</th>`).join("")}</tr></thead>`;
   function itemsTable(groups) {
-    let html = `<table class="items"><thead><tr><th>${t("Item")}</th><th>${t("Currency")}</th><th class="num">${t("Before IVA")}</th><th class="num">${t("IVA")}</th><th class="num">${t("With IVA")}</th></tr></thead><tbody>`;
+    let html = `<table class="items">${head([["Item"], ["Before IVA", "num"], ["IVA", "num iva"], ["With IVA", "num iva"]])}<tbody>`;
+    const cells = (cur, a, b) => `<td class="num">${cur} ${money(a)}</td><td class="num iva">${b}</td>`;
     for (const g of groups) {
-      const sub = {};
-      for (const it of g.items) sub[it.currency] = (sub[it.currency] || 0) + it.before;
-      html += `<tr class="group"><td colspan="2">${t(g.group)}</td><td class="num" colspan="3">${Object.entries(sub).map(([c, v]) => `${c} ${money(v)}`).join(" · ")}</td></tr>`;
+      html += `<tr class="group"><td colspan="4">${t(g.group)}</td></tr>`;
       for (const it of g.items) {
-        html += `<tr class="item"><td>${esc(it.name)}</td><td>${it.currency}</td><td class="num">${money(it.before)}</td><td class="num">${money(it.iva)}</td><td class="num">${money(it.before + it.iva)}</td></tr>`;
-        if (showBreakdown) for (const l of it.lines) {
-          html += `<tr class="part"><td>${esc(l.item)}<span class="dim">${esc(`${+l.qty.toFixed(3)} ${l.unit}`)} × ${money(l.rate)}</span></td><td>${status(l.status)}<span class="dim">${esc(l.when || "")}</span></td><td class="num">${money(l.amount)}</td><td class="num">${l.iva === "ASK" ? "ASK" : money(ivaOf(l))}</td><td class="num">${money(l.amount + ivaOf(l))}</td></tr>`;
-        }
+        html += `<tr><td>${esc(itemName(it.name))}</td>${cells(it.currency, it.before, money(it.iva))}<td class="num iva">${money(it.before + it.iva)}</td></tr>`;
+        if (showBreakdown) for (const l of it.lines) html += `<tr class="part"><td>${esc(nameOf(l.item))}<span class="dim">${esc(`${+l.qty.toFixed(3)} ${unitOf(l.unit)} x ${money(l.rate)}`)}</span>${status(l.status)} ${esc(dates(l.when))}</td>`
+          + `${cells(l.currency, l.amount, l.iva === "ASK" ? t("To confirm") : money(ivaOf(l)))}<td class="num iva">${money(l.amount + ivaOf(l))}</td></tr>`;
       }
     }
     return html + "</tbody></table>";
   }
   function totalsTable(r) {
-    const m = totals(r, "MXN"), u = totals(r, "USD");
-    let html = `<table class="totals"><thead><tr><th></th><th class="num">MXN</th><th class="num">USD</th></tr></thead><tbody>
-      <tr><td>${t("Subtotal before IVA")}</td><td class="num">${money(m.before)}</td><td class="num">${money(u.before)}</td></tr>
-      <tr><td>${t("IVA")}</td><td class="num">${money(m.iva)}</td><td class="num">${money(u.iva)}</td></tr>
-      <tr class="total"><td>${t("Total with IVA")}</td><td class="num">${money(m.total)}</td><td class="num">${money(u.total)}</td></tr>`;
-    if (r.fx) html += `<tr class="total"><td>${t("All in MXN at")} ${r.fx}</td><td class="num">${money(m.total + u.total * r.fx)}</td><td></td></tr>`;
-    if (r.refs.length && (r.ref_mxn || r.ref_usd)) html += `<tr class="ref"><td>${t("With the reference rates, before IVA")}</td><td class="num">${money(m.before + r.ref_mxn)}</td><td class="num">${money(u.before + r.ref_usd)}</td></tr>`;
+    const m = totals(r, "MXN"), u = totals(r, "USD"), row = (label, a, b, c = "") => `<tr class="${c}"><td>${label}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`;
+    let html = `<table><thead><tr><th></th><th class="num">MXN</th><th class="num">USD</th></tr></thead><tbody>`
+      + row(t("Before IVA"), money(m.before), money(u.before)) + row(t("IVA"), money(m.iva), money(u.iva)) + row(t("With IVA"), money(m.total), money(u.total), "total");
+    if (r.fx) html += row(`${t("All in MXN at")} ${r.fx}`, money(m.total + u.total * r.fx), "", "total");
+    if (r.refs.length && (r.ref_mxn || r.ref_usd)) html += row(t("With the reference rates, before IVA"), money(m.before + r.ref_mxn), money(u.before + r.ref_usd), "ref");
     return html + "</tbody></table>";
   }
-  const DAYS_LABEL = { "Terminal storage": "Terminal storage, free days set by law", "Line demurrage": "Line demurrage, free days from the shipping line" };
   function daysTable(r) {
-    if (!r.days.length) return "";
-    const head = ["Count", "Day 1", "Free days", "Last free day", "Until", "Days charged"];
-    return `<table class="days"><thead><tr>${head.map((h, i) => `<th class="${i === 2 || i === 5 ? "num" : ""}">${t(h)}</th>`).join("")}</tr></thead><tbody>` +
-      r.days.map((d) => `<tr>${d.map((v, i) => `<td class="${i === 2 || i === 5 ? "num" : ""}">${esc(i === 0 ? t(DAYS_LABEL[v] || v) : v)}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+    const cols = ["Count", "Day 1", "Free days", "Last free day", "Until", "Days charged"], num = (i) => (i === 2 || i === 5 ? "num" : "");
+    return `<table class="stack">${head(cols.map((c, i) => [c, num(i)]))}<tbody>${r.days.map((d) => `<tr>${d.map((v, i) => `<td class="${num(i)}" data-l="${t(cols[i])}">${esc(i ? dates(v) : t(v))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
-  function render(r) {
-    const box = $("result"); box.className = "";
+  function render(r, asked) {
+    const box = $("result");
     lastResult = r; lastCharges = r.charges || "";
     if (r.error) {
-      box.innerHTML = `<div class="toolbar"><span class="verdict fail">${t("Input error")}</span></div><p class="error">${esc(r.error)}</p><p class="note">${t("Fix the field named above and calculate again.")}</p>`;
+      const text = say(r.error), field = X.field(r.error);
+      errorResult(t("Check this field"), text);
+      if (asked) markField(field, text);
       return;
     }
-    const fail = r.check.startsWith("fail"), confirm = r.confirm.length > 0;
-    const verdict = t(r.dates.length ? "Rates of another period" : fail ? "Incomplete" : confirm ? "Estimate, rates to confirm" : "Estimate");
-    const notes = [...r.notes, ...r.possible.map((x) => t("Possible extra, not in the totals") + ": " + x)];
+    if (asked) markField();
+    const more = (title, items) => (items.length ? `<details><summary>${t(title)} (${items.length})</summary>${list([...new Set(items.map(say))])}</details>` : "");
+    const [label, color] = r.dates.length ? ["Rates of another period", "red"] : r.check.startsWith("fail") ? ["Incomplete", "red"] : r.confirm.length ? ["Rates to confirm", "amber"] : ["Complete", "green"];
+    const loose = r.missing.filter((m) => !r.refs.some((x) => x.message === m));
     box.innerHTML = `
-      <div class="toolbar">
-        <span class="verdict ${fail ? "fail" : confirm ? "warn" : ""}">${verdict}</span>
-        <label class="switch"><input type="checkbox" id="breakdown" ${showBreakdown ? "checked" : ""}> ${t("Show breakdown")}</label>
-        <button type="button" class="small" id="copy_sum">${t("Copy summary")}</button>
-        <button type="button" class="small" id="copy_md">${t("Copy full result")}</button>
-      </div>
-      ${example ? `<p class="note">${t("Example shipment: ")}${esc(t(example))}${t(". Change the fields for your own.")}</p>` : ""}
-      ${r.dates.length ? `<div class="warn-box"><b>${t("The rates on file are not those of this shipment's dates. Do not quote these totals.")}</b>${list(r.dates)}</div>` : ""}
-      ${r.missing.length ? `<div class="warn-box"><b>${t("The totals leave out what is missing. Do not quote them as final.")}</b>${list(r.missing.filter((m) => !r.refs.some((x) => x.message === m)))}</div>` : ""}
-      ${r.refs.length ? `<div class="warn-box"><b>${t("Missing rates")}</b><p class="note">${t("Beside each, the most expensive rate of the same category on file. It is a reference, not a quote, and not in the totals.")}</p>
-        <div class="tbl"><table class="refs"><thead><tr><th>${t("Rate missing")}</th><th>${t("Highest on file, for reference")}</th></tr></thead><tbody>${r.refs.map((x) => `<tr><td>${esc(x.message)}</td><td>${esc(x.text)}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
-      <div class="tbl">${itemsTable(summary(r))}</div>
-      <h2>${t("Totals")}</h2>
-      <div class="tbl">${totalsTable(r)}</div>
-      <h2>${t("Days")}</h2>
-      <div class="tbl">${daysTable(r)}</div>
-      ${r.billable ? `<p class="note">${t("Billable quantity")}: ${esc(r.billable)}</p>` : ""}
-      ${confirm ? `<details><summary>${t("Rates to confirm")} (${r.confirm.length})</summary>${list(r.confirm)}</details>` : ""}
-      ${notes.length ? `<details><summary>${t("Notes and assumptions")} (${notes.length})</summary>${list(notes)}</details>` : ""}
-      <details><summary>${t("Full calculator output")}</summary><pre>${esc(r.charges)}</pre></details>
-      <details><summary>${t("input.md as the calculator read it")}</summary><pre>${esc(lastInput)}</pre></details>
-      <p class="note">${t("This is an estimate, settled at the real invoice.")}${lang === "es" ? " " + t("Notes, assumptions and error messages come from the calculator in English.") : ""}</p>`;
-    $("breakdown").addEventListener("change", (e) => { showBreakdown = e.target.checked; try { localStorage.setItem("mx_breakdown", showBreakdown ? "1" : "0"); } catch {} render(r); });
-    $("copy_sum").addEventListener("click", (e) => copy(e.target, summaryText(r)));
-    $("copy_md").addEventListener("click", (e) => copy(e.target, lastCharges));
+      <div class="toolbar"><h2>${t("Result")}</h2><span class="pill ${color}">${t(label)}</span>
+        <button type="button" class="small" id="copy_sum">${t("Copy summary")}</button></div>
+      <p class="note">${example ? esc(t("Example shipment: ") + t(example) + t(". Change the fields for your own.")) : t("This is an estimate, settled at the real invoice.")}</p>
+      ${r.dates.length ? `<div class="box"><b>${t("The rates on file are not those of this shipment's dates. Do not quote these totals.")}</b>${list(r.dates.map(say))}</div>` : ""}
+      ${r.missing.length ? `<div class="box"><b>${t("Something is missing. Do not quote these totals as final.")}</b>${loose.length ? list(loose.map(say)) : ""}</div>` : ""}
+      <h3>${t("Totals")}</h3>${totalsTable(r)}
+      ${r.refs.length ? `<h3>${t("Missing rates")}</h3><p class="note">${t("The highest rate on file is a reference. It is not a quote and it is not in the totals.")}</p>
+        <table class="stack">${head([["Rate missing"], ["Highest on file, for reference"]])}<tbody>${r.refs.map((x) => `<tr><td>${esc(say(x.message))}</td><td data-l="${t("Highest on file, for reference")}">${esc(say(x.text))}</td></tr>`).join("")}</tbody></table>` : ""}
+      <div class="toolbar" style="margin-top:32px"><h3 style="margin:0 auto 0 0">${t("Charges")}</h3><label class="check"><input type="checkbox" id="breakdown" ${showBreakdown ? "checked" : ""}><span>${t("Show breakdown")}</span></label></div>
+      ${itemsTable(summary(r))}
+      ${r.days.length ? `<h3>${t("Days")}</h3>${daysTable(r)}` : ""}
+      ${r.billable ? `<p class="note" style="margin-top:8px">${t("Billable quantity")}: ${esc(say(r.billable))}</p>` : ""}
+      ${more("To confirm", r.confirm)}${more("Possible extras, not in the totals", r.possible)}${more("Notes", r.notes)}
+      <div class="foot"><button type="button" class="small" id="copy_md">${t("Copy detail, in English")}</button><button type="button" class="small" id="copy_in">${t("Copy input.md")}</button></div>
+      ${example ? `<p class="note">${t("This is an estimate, settled at the real invoice.")}</p>` : ""}`;
+    $("breakdown").addEventListener("change", (e) => { showBreakdown = e.target.checked; try { localStorage.setItem("mx_breakdown", showBreakdown ? "1" : "0"); } catch {} render(r); $("breakdown").focus(); });
+    $("copy_sum").addEventListener("click", () => copy(summaryText(r)));
+    $("copy_md").addEventListener("click", () => copy(lastCharges));
+    $("copy_in").addEventListener("click", () => copy(lastInput));
   }
-  async function copy(btn, text) {
-    const was = btn.textContent;
-    try { await navigator.clipboard.writeText(text); btn.textContent = t("Copied"); }
-    catch { btn.textContent = t("Copy blocked, select the text instead"); }
-    setTimeout(() => (btn.textContent = was), 1800);
+  let toastTimer;
+  async function copy(text) {
+    let said = "Copied";
+    try { await navigator.clipboard.writeText(text); } catch { said = "Your browser blocked the copy"; }
+    $("toast").textContent = t(said); $("toast").classList.remove("hidden");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.add("hidden"), 2400);
   }
 
   applyLang();
